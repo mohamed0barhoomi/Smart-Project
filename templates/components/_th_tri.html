@@ -1,0 +1,4 @@
+{% comment %}
+  En-tête de colonne triable. Paramètres : cle (nom du tri dans l'URL), libelle, classe (facultatif).
+  1er clic : ordre croissant (?tri=cle) ; 2e clic : décroissant (?tri=-cle). Les filtres sont conservés.
+{% endcomment %}{% with desc="-"|add:cle %}<th{% if classe %} class="{{ classe }}"{% endif %}{% if tri == cle %} aria-sort="ascending"{% elif tri == desc %} aria-sort="descending"{% endif %}><a class="th-tri{% if tri == cle or tri == desc %} is-active{% endif %}" href="{% if tri == cle %}{% querystring tri=desc page=None %}{% else %}{% querystring tri=cle page=None %}{% endif %}" title="Trier par {{ libelle|lower }}">{{ libelle }}<span class="th-fleche" aria-hidden="true">{% if tri == cle %}▲{% elif tri == desc %}▼{% else %}↕{% endif %}</span></a></th>{% endwith %}

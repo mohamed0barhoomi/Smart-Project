@@ -1,11 +1,18 @@
 from datetime import date, timedelta
+from decimal import Decimal
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import ProtectedError
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
-from UtilisateursApp.views import admin_requis, paginer
+from django.db.models import Count, Q, Sum
+from django.http import Http404
+
+from UtilisateursApp.listes import lire_choix, lire_date, lire_decimal, trier, veut_pdf
+from UtilisateursApp.pdf import numero_facture, pdf_facture, pdf_liste
+from UtilisateursApp.views import admin_requis, est_admin, paginer
 
 from .forms import AbonnementStatutForm, PaiementForm, PlanForm
 from .models import (Paiement, SubscriptionPlan, UserSubscription, abonnement_en_cours,
@@ -16,8 +23,39 @@ CARTE_REFUSEE = "4000000000000002"
 
 @admin_requis
 def listPlans(request):
-    plans = SubscriptionPlan.objects.all()
-    return render(request, 'abonnement/plan_list.html', {"liste": paginer(request, plans)})
+    plans = SubscriptionPlan.objects.annotate(
+        nb_abonnes=Count('abonnements', filter=Q(abonnements__status='ACTIVE', abonnements__payment_status='PAID')))
+    recherche = request.GET.get('q', '').strip()
+    proposes = request.GET.get('actif', '') if request.GET.get('actif') in ('1', '0') else ''
+    prix_min, prix_max = lire_decimal(request, 'prix_min'), lire_decimal(request, 'prix_max')
+    filtres = []
+    if recherche:
+        plans = plans.filter(Q(name__icontains=recherche) | Q(description__icontains=recherche))
+        filtres.append(f"Recherche « {recherche} »")
+    if proposes:
+        plans = plans.filter(is_active=proposes == '1')
+        filtres.append("Proposés aux clients" if proposes == '1' else "Désactivés")
+    if prix_min is not None:
+        plans = plans.filter(price__gte=prix_min)
+        filtres.append(f"Prix minimum : {prix_min} DT")
+    if prix_max is not None:
+        plans = plans.filter(price__lte=prix_max)
+        filtres.append(f"Prix maximum : {prix_max} DT")
+    plans, tri = trier(request, plans, {"nom": "name", "prix": "price", "duree": "duration_days",
+                                        "abonnes": "nb_abonnes", "statut": "is_active"}, 'prix')
+
+    if veut_pdf(request):
+        lignes = [[p.name, f"{p.price} DT", f"{p.duration_days} jours", f"{p.price / p.duration_days:.2f} DT",
+                   str(p.nb_abonnes), "Proposé" if p.is_active else "Désactivé"] for p in plans]
+        return pdf_liste("Plans d'abonnement", ["Plan", "Prix", "Durée", "Prix / jour", "Abonnés actifs", "Statut"],
+                         lignes, "plans", filtres, colonnes_droite=(1, 3, 4))
+
+    return render(request, 'abonnement/plan_list.html', {
+        "liste": paginer(request, plans), "tri": tri, "recherche": recherche, "actif": proposes,
+        "prix_min": request.GET.get('prix_min', '') if prix_min is not None else '',
+        "prix_max": request.GET.get('prix_max', '') if prix_max is not None else '',
+        "filtre": bool(filtres),
+    })
 
 
 @admin_requis
@@ -141,8 +179,21 @@ def monAbonnement(request):
         "en_attente": changement_en_attente(request.user),
         "jours_restants": jours_restants,
         "historique": historique,
-        "paiements": Paiement.objects.filter(subscription__user=request.user).select_related('subscription__plan'),
+        **historique_paiements(request),
     })
+
+
+def historique_paiements(request):
+    """Historique des paiements du client, avec recherche, filtres et tri."""
+    filtres = []
+    tous = Paiement.objects.filter(subscription__user=request.user).select_related('subscription__plan')
+    paiements, valeurs = filtrer_paiements(request, tous, filtres)
+    paiements, tri = trier(request, paiements, COLONNES_PAIEMENTS, '-date')
+    return {
+        "paiements": paiements, "a_des_paiements": tous.exists(), "tri": tri, **valeurs,
+        "statuts": Paiement.STATUS_CHOICES, "filtre": bool(filtres),
+        "total_depense": total_paye(tous),
+    }
 
 
 @login_required
@@ -162,13 +213,54 @@ def annulerAbonnement(request):
 def listAbonnements(request):
     mettre_a_jour_expirations()
     abonnements = UserSubscription.objects.select_related('user', 'plan')
-    statut = request.GET.get('statut')
-    if statut in dict(UserSubscription.STATUS_CHOICES):
+    recherche = request.GET.get('q', '').strip()
+    statut = lire_choix(request, 'statut', UserSubscription.STATUS_CHOICES)
+    paiement_statut = lire_choix(request, 'paiement', UserSubscription.PAYMENT_CHOICES)
+    plan = request.GET.get('plan', '')
+    plan = plan if plan.isdigit() and SubscriptionPlan.objects.filter(pk=plan).exists() else ''
+    debut_du, fin_au = lire_date(request, 'debut_du'), lire_date(request, 'fin_au')
+    filtres = []
+    if recherche:
+        for mot in recherche.split():
+            abonnements = abonnements.filter(Q(user__username__icontains=mot) | Q(user__email__icontains=mot)
+                                             | Q(user__first_name__icontains=mot) | Q(user__last_name__icontains=mot)
+                                             | Q(plan__name__icontains=mot))
+        filtres.append(f"Recherche « {recherche} »")
+    if statut:
         abonnements = abonnements.filter(status=statut)
+        filtres.append(f"Statut : {dict(UserSubscription.STATUS_CHOICES)[statut]}")
+    if paiement_statut:
+        abonnements = abonnements.filter(payment_status=paiement_statut)
+        filtres.append(f"Paiement : {dict(UserSubscription.PAYMENT_CHOICES)[paiement_statut]}")
+    if plan:
+        abonnements = abonnements.filter(plan_id=plan)
+        filtres.append(f"Plan : {SubscriptionPlan.objects.get(pk=plan).name}")
+    if debut_du:
+        abonnements = abonnements.filter(start_date__gte=debut_du)
+        filtres.append(f"Début à partir du {debut_du:%d/%m/%Y}")
+    if fin_au:
+        abonnements = abonnements.filter(end_date__lte=fin_au)
+        filtres.append(f"Fin avant le {fin_au:%d/%m/%Y}")
+    abonnements, tri = trier(request, abonnements, {
+        "client": "user__username", "plan": "plan__name", "prix": "plan__price", "debut": "start_date",
+        "fin": "end_date", "statut": "status", "paiement": "payment_status", "creation": "created_at"}, '-creation')
+
+    if veut_pdf(request):
+        lignes = [[a.user.username, a.user.email, a.plan.name, f"{a.plan.price} DT", f"{a.start_date:%d/%m/%Y}",
+                   f"{a.end_date:%d/%m/%Y}" if a.end_date else "—", a.get_status_display(),
+                   a.get_payment_status_display()] for a in abonnements]
+        return pdf_liste("Abonnements des clients",
+                         ["Client", "E-mail", "Plan", "Prix", "Début", "Fin", "Statut", "Paiement"],
+                         lignes, "abonnements", filtres, colonnes_droite=(3,))
+
     return render(request, 'abonnement/abonnement_list.html', {
-        "liste": paginer(request, abonnements),
-        "statuts": UserSubscription.STATUS_CHOICES,
-        "statut": statut,
+        "liste": paginer(request, abonnements), "tri": tri,
+        "statuts": UserSubscription.STATUS_CHOICES, "paiements_choix": UserSubscription.PAYMENT_CHOICES,
+        "plans": SubscriptionPlan.objects.order_by('name'),
+        "recherche": recherche, "statut": statut, "paiement": paiement_statut, "plan": plan,
+        "debut_du": request.GET.get('debut_du', '') if debut_du else '',
+        "fin_au": request.GET.get('fin_au', '') if fin_au else '',
+        "filtre": bool(filtres),
     })
 
 
@@ -203,14 +295,98 @@ def deleteAbonnement(request, pk):
     return render(request, 'abonnement/abonnement_delete.html', {"abonnement": abonnement})
 
 
+def filtrer_paiements(request, paiements, filtres):
+    """Filtres communs à la liste admin et à l'historique du client."""
+    recherche = request.GET.get('q', '').strip()
+    statut = lire_choix(request, 'statut', Paiement.STATUS_CHOICES)
+    methode = lire_choix(request, 'methode', Paiement.METHOD_CHOICES)
+    du, au = lire_date(request, 'du'), lire_date(request, 'au')
+    montant_min, montant_max = lire_decimal(request, 'montant_min'), lire_decimal(request, 'montant_max')
+    if recherche:
+        for mot in recherche.split():
+            paiements = paiements.filter(Q(subscription__user__username__icontains=mot)
+                                         | Q(subscription__user__email__icontains=mot)
+                                         | Q(subscription__plan__name__icontains=mot))
+        filtres.append(f"Recherche « {recherche} »")
+    if statut:
+        paiements = paiements.filter(status=statut)
+        filtres.append(f"Statut : {dict(Paiement.STATUS_CHOICES)[statut]}")
+    if methode:
+        paiements = paiements.filter(method=methode)
+        filtres.append(f"Méthode : {dict(Paiement.METHOD_CHOICES)[methode]}")
+    if du:
+        paiements = paiements.filter(date__date__gte=du)
+        filtres.append(f"Depuis le {du:%d/%m/%Y}")
+    if au:
+        paiements = paiements.filter(date__date__lte=au)
+        filtres.append(f"Jusqu'au {au:%d/%m/%Y}")
+    if montant_min is not None:
+        paiements = paiements.filter(amount__gte=montant_min)
+        filtres.append(f"Montant minimum : {montant_min} DT")
+    if montant_max is not None:
+        paiements = paiements.filter(amount__lte=montant_max)
+        filtres.append(f"Montant maximum : {montant_max} DT")
+    valeurs = {"recherche": recherche, "statut": statut, "methode": methode,
+               "du": request.GET.get('du', '') if du else '', "au": request.GET.get('au', '') if au else '',
+               "montant_min": request.GET.get('montant_min', '') if montant_min is not None else '',
+               "montant_max": request.GET.get('montant_max', '') if montant_max is not None else ''}
+    return paiements, valeurs
+
+
+def total_paye(paiements):
+    """Somme des paiements au statut « Payé », arrondie au centime."""
+    total = paiements.filter(status='PAID').aggregate(t=Sum('amount'))['t'] or Decimal('0')
+    return Decimal(total).quantize(Decimal('0.01'))
+
+
+COLONNES_PAIEMENTS = {"date": "date", "montant": "amount", "client": "subscription__user__username",
+                      "plan": "subscription__plan__name", "methode": "method", "statut": "status"}
+
+
 @admin_requis
 def listPaiements(request):
-    paiements = Paiement.objects.select_related('subscription__user', 'subscription__plan')
-    statut = request.GET.get('statut')
-    if statut in dict(Paiement.STATUS_CHOICES):
-        paiements = paiements.filter(status=statut)
+    filtres = []
+    paiements, valeurs = filtrer_paiements(
+        request, Paiement.objects.select_related('subscription__user', 'subscription__plan'), filtres)
+    paiements, tri = trier(request, paiements, COLONNES_PAIEMENTS, '-date')
+    total_encaisse = total_paye(paiements)
+
+    if veut_pdf(request):
+        lignes = [[f"{p.date:%d/%m/%Y %H:%M}", p.subscription.user.username, p.subscription.user.email,
+                   p.subscription.plan.name, p.get_method_display(), p.get_status_display(), f"{p.amount} DT"]
+                  for p in paiements]
+        return pdf_liste("Paiements", ["Date", "Client", "E-mail", "Plan", "Méthode", "Statut", "Montant"],
+                         lignes, "paiements", filtres, resume=f"Total encaissé (statut Payé) : {total_encaisse} DT",
+                         colonnes_droite=(6,))
+
     return render(request, 'abonnement/paiement_list.html', {
-        "liste": paginer(request, paiements),
-        "statuts": Paiement.STATUS_CHOICES,
-        "statut": statut,
+        "liste": paginer(request, paiements), "tri": tri, **valeurs,
+        "statuts": Paiement.STATUS_CHOICES, "methodes": Paiement.METHOD_CHOICES,
+        "total_encaisse": total_encaisse, "filtre": bool(filtres),
     })
+
+
+@login_required
+def facturePaiement(request, pk):
+    """Facture PDF d'un paiement payé ou remboursé : visible par son client et par l'admin."""
+    paiement = get_object_or_404(Paiement.objects.select_related('subscription__user', 'subscription__plan'),
+                                 pk=pk, status__in=['PAID', 'REFUNDED'])
+    if paiement.subscription.user != request.user and not est_admin(request.user):
+        raise Http404
+    return pdf_facture(paiement)
+
+
+@admin_requis
+@require_POST
+def rembourserPaiement(request, pk):
+    """Rembourse un paiement reçu : le paiement passe à « Remboursé » et l'abonnement payé est annulé."""
+    paiement = get_object_or_404(Paiement, pk=pk, status='PAID')
+    paiement.status = 'REFUNDED'
+    paiement.save()
+    abonnement = paiement.subscription
+    if abonnement.status == 'ACTIVE':
+        abonnement.status = 'CANCELLED'
+        abonnement.save()
+    messages.success(request, f"Le paiement de {paiement.amount} DT a été remboursé à "
+                              f"{abonnement.user.username}. Son abonnement est annulé.")
+    return redirect('abonnement:paiement_list')

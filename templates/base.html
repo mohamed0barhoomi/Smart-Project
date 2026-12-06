@@ -84,7 +84,9 @@
             {# Depuis Django 5, la déconnexion doit se faire en POST #}
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
-                <button type="submit" class="link-button">Quitter</button>
+                <button type="submit" class="btn-logout" title="Se déconnecter" aria-label="Se déconnecter">
+                    {% include "components/_icon.html" with name="logout" %}
+                </button>
             </form>
         </div>
     </aside>

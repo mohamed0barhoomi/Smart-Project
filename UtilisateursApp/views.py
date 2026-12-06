@@ -10,13 +10,20 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import NoReverseMatch, reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_POST
+from django.conf import settings
 
-from AbonnementsApp.models import abonnement_en_cours, nb_abonnements_actifs, revenus_du_mois
+from AbonnementsApp.models import (Paiement, abonnement_en_cours, mettre_a_jour_expirations,
+                                   nb_abonnements_actifs, revenus_du_mois)
+from AbonnementsApp.statistiques import alertes_admin, repartition_par_plan, revenus_par_mois
 from Estimation_App.models import Estimation
 
-from .forms import (ConnexionForm, InscriptionForm, MotDePasseForm, ProfilForm,
+from . import otp
+from .forms import (CodeOTPForm, ConnexionForm, InscriptionForm, MotDePasseForm, ProfilForm,
                     ReinitialiserMotDePasseForm, UtilisateurCreateForm, UtilisateurUpdateForm)
+from .listes import lire_choix, lire_date, trier, veut_pdf
 from .models import User
+from .pdf import pdf_fiche_utilisateur, pdf_liste
 
 
 def est_admin(user):
@@ -70,11 +77,13 @@ def connexion(request):
 
     form = ConnexionForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        user = authenticate(request,
-                            username=form.cleaned_data['username'],
-                            password=form.cleaned_data['password'])
+        identifiant = form.cleaned_data['username'].strip()
+        if "@" in identifiant:   # connexion avec l'adresse e-mail
+            compte = User.objects.filter(email__iexact=identifiant).first()
+            identifiant = compte.username if compte else identifiant
+        user = authenticate(request, username=identifiant, password=form.cleaned_data['password'])
         if user is None:
-            form.add_error(None, "Nom d'utilisateur ou mot de passe incorrect.")
+            form.add_error(None, "E-mail (ou nom d'utilisateur) ou mot de passe incorrect.")
         else:
             login(request, user)
             suivant = request.GET.get('next')
@@ -91,27 +100,100 @@ def deconnexion(request):
     return redirect('utilisateur:login')
 
 
+def _nom_utilisateur_libre(email):
+    """Crée un nom d'utilisateur à partir de l'e-mail (ali.ben@gmail.com -> ali.ben, puis ali.ben2...)."""
+    base = "".join(c for c in email.split("@")[0] if c.isalnum() or c in "._-")[:140] or "client"
+    nom, numero = base, 1
+    while User.objects.filter(username__iexact=nom).exists():
+        numero += 1
+        nom = f"{base}{numero}"
+    return nom
+
+
 @never_cache
 def inscription(request):
+    """Étape 1 : formulaire. Si tout est valide, on envoie un code par e-mail (le compte n'est pas encore créé)."""
     if request.user.is_authenticated:
         return redirect('utilisateur:dashboard')
 
-    form = InscriptionForm(request.POST or None)
+    form = InscriptionForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
-        data = form.cleaned_data
-        user = User.objects.create_user(
-            username=data['username'],
-            email=data['email'],
-            password=data['password1'],
-            first_name=data['first_name'],
-            last_name=data['last_name'],
-            role='USER',   # une inscription crée toujours un client (seul l'administrateur donne le rôle ADMIN)
-        )
-        login(request, user)
-        messages.success(request, "Bienvenue ! Votre compte a été créé avec succès.")
-        return redirect('utilisateur:dashboard')
+        try:
+            otp.demarrer(request, form.cleaned_data)
+        except Exception as e:   # serveur SMTP injoignable, identifiants e-mail faux...
+            print(f"[OTP] envoi impossible -> {e}")
+            otp.terminer(request)
+            form.add_error(None, "Impossible d'envoyer l'e-mail de confirmation pour le moment. Réessayez dans quelques minutes.")
+        else:
+            return redirect('utilisateur:inscription_verifier')
 
     return render(request, 'auth/inscription.html', {"form": form})
+
+
+@never_cache
+def inscriptionVerifier(request):
+    """Étape 2 : saisie du code. Le compte est créé et activé seulement si le code est correct."""
+    attente = otp.en_attente(request)
+    if attente is None:
+        messages.error(request, "Votre inscription a expiré. Remplissez à nouveau le formulaire.")
+        return redirect('utilisateur:inscription')
+
+    form = CodeOTPForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        valide, erreur = otp.verifier(request, form.cleaned_data['code'])
+        if not valide:
+            form.add_error('code', erreur)
+        elif User.objects.filter(email__iexact=attente["email"]).exists():
+            otp.terminer(request)
+            messages.error(request, "Cette adresse e-mail vient d'être utilisée pour un autre compte.")
+            return redirect('utilisateur:inscription')
+        else:
+            otp.terminer(request)
+            user = User.objects.create(
+                username=_nom_utilisateur_libre(attente["email"]),
+                email=attente["email"],
+                password=attente["password"],          # déjà haché par make_password
+                first_name=attente["first_name"],
+                last_name=attente["last_name"],
+                telephone=attente["telephone"],
+                role='USER',                           # une inscription crée toujours un client
+                is_active=True,
+            )
+            login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+            messages.success(request, "Adresse e-mail confirmée : votre compte est créé. Bienvenue !")
+            return redirect('utilisateur:dashboard')
+
+    return render(request, 'auth/inscription_code.html', {
+        "form": form,
+        "email": attente["email"],
+        "attente_renvoi": otp.secondes_avant_renvoi(request),
+        "minutes": settings.OTP_DUREE_MINUTES,
+        "mode_console": settings.EMAIL_BACKEND.endswith("console.EmailBackend"),
+    })
+
+
+@require_POST
+def inscriptionRenvoyer(request):
+    if otp.en_attente(request) is None:
+        return redirect('utilisateur:inscription')
+    attente = otp.secondes_avant_renvoi(request)
+    if attente:
+        messages.error(request, f"Patientez encore {attente} secondes avant de demander un nouveau code.")
+    else:
+        try:
+            otp.renvoyer(request)
+            messages.success(request, "Un nouveau code vous a été envoyé.")
+        except Exception as e:
+            print(f"[OTP] envoi impossible -> {e}")
+            messages.error(request, "Impossible d'envoyer l'e-mail pour le moment. Réessayez dans quelques minutes.")
+    return redirect('utilisateur:inscription_verifier')
+
+
+@require_POST
+def inscriptionAnnuler(request):
+    """« Modifier mon adresse » : on abandonne l'inscription en attente."""
+    otp.terminer(request)
+    return redirect('utilisateur:inscription')
 
 
 MODULES_CLIENT = [
@@ -151,6 +233,9 @@ def dashboard(request):
             "nb_abonnements_actifs": nb_abonnements_actifs(),
             "revenus_du_mois": revenus_du_mois(),
             "derniers": User.objects.order_by('-date_joined')[:5],
+            **revenus_par_mois(),
+            **repartition_par_plan(),
+            "alertes": alertes_admin(),
         })
     modules = [m for m in MODULES_CLIENT if m["url"] and _url_existe(m["url"])]
     return render(request, 'dashboard/client.html', {
@@ -172,6 +257,7 @@ def modifierProfil(request):
         "first_name": user.first_name,
         "last_name": user.last_name,
         "email": user.email,
+        "telephone": user.telephone,
     })
 
     if request.method == "POST" and form.is_valid():
@@ -179,6 +265,7 @@ def modifierProfil(request):
         user.first_name = data['first_name']
         user.last_name = data['last_name']
         user.email = data['email']
+        user.telephone = data['telephone']
         user.save()
         messages.success(request, "Votre profil a été mis à jour.")
         return redirect('utilisateur:profil')
@@ -202,27 +289,74 @@ def changerMotDePasse(request):
 @admin_requis
 def listUtilisateurs(request):
     utilisateurs = User.objects.all()
+    colonnes = {"nom": "username", "email": "email", "role": "role", "statut": "is_active",
+                "inscription": "date_joined", "connexion": "last_login"}
     if _projets_disponibles():
         utilisateurs = utilisateurs.annotate(nb_projets=Count('projets'))
-    utilisateurs = utilisateurs.order_by('-date_joined')
+        colonnes["projets"] = "nb_projets"
+
+    # Filtres (tous combinables)
     recherche = request.GET.get('q', '').strip()
-    role = request.GET.get('role', '')
-    actif = request.GET.get('actif', '')
+    role = lire_choix(request, 'role', User.ROLE_CHOICES)
+    actif = request.GET.get('actif', '') if request.GET.get('actif') in ('1', '0') else ''
+    abonne = request.GET.get('abonne', '') if request.GET.get('abonne') in ('1', '0') else ''
+    du, au = lire_date(request, 'du'), lire_date(request, 'au')
+    filtres = []   # texte lisible des filtres, affiché dans le PDF
+
     if recherche:
-        utilisateurs = utilisateurs.filter(Q(username__icontains=recherche) | Q(first_name__icontains=recherche)
-                                           | Q(last_name__icontains=recherche) | Q(email__icontains=recherche))
-    if role in dict(User.ROLE_CHOICES):
+        # Chaque mot doit apparaître quelque part (ex. « ali ben » trouve Ali Ben Salah)
+        for mot in recherche.split():
+            utilisateurs = utilisateurs.filter(Q(username__icontains=mot) | Q(first_name__icontains=mot)
+                                               | Q(last_name__icontains=mot) | Q(email__icontains=mot))
+        filtres.append(f"Recherche « {recherche} »")
+    if role:
         utilisateurs = utilisateurs.filter(role=role)
-    if actif in ('1', '0'):
+        filtres.append(f"Rôle : {dict(User.ROLE_CHOICES)[role]}")
+    if actif:
         utilisateurs = utilisateurs.filter(is_active=actif == '1')
+        filtres.append("Comptes actifs" if actif == '1' else "Comptes désactivés")
+    if abonne:
+        mettre_a_jour_expirations()
+        avec_abonnement = Q(abonnements__status='ACTIVE', abonnements__payment_status='PAID')
+        if abonne == '1':
+            utilisateurs = utilisateurs.filter(avec_abonnement).distinct()
+            filtres.append("Avec abonnement actif")
+        else:
+            utilisateurs = utilisateurs.exclude(avec_abonnement)
+            filtres.append("Sans abonnement actif")
+    if du:
+        utilisateurs = utilisateurs.filter(date_joined__date__gte=du)
+        filtres.append(f"Inscrits depuis le {du:%d/%m/%Y}")
+    if au:
+        utilisateurs = utilisateurs.filter(date_joined__date__lte=au)
+        filtres.append(f"Inscrits jusqu'au {au:%d/%m/%Y}")
+
+    utilisateurs, tri = trier(request, utilisateurs, colonnes, '-inscription')
+
+    if veut_pdf(request):
+        lignes = [[u.username, u.get_full_name() or "—", u.email, u.get_role_display(),
+                   "Actif" if u.is_active else "Désactivé", f"{u.date_joined:%d/%m/%Y}",
+                   f"{u.last_login:%d/%m/%Y}" if u.last_login else "Jamais"] for u in utilisateurs]
+        return pdf_liste("Liste des utilisateurs",
+                         ["Utilisateur", "Nom complet", "E-mail", "Rôle", "Statut", "Inscrit le", "Dernière connexion"],
+                         lignes, "utilisateurs", filtres)
+
     return render(request, 'utilisateur/list.html', {
         "liste": paginer(request, utilisateurs),
         "roles": User.ROLE_CHOICES,
-        "recherche": recherche,
-        "role": role,
-        "actif": actif,
-        "filtre": bool(recherche or role or actif),
+        "recherche": recherche, "role": role, "actif": actif, "abonne": abonne,
+        "du": request.GET.get('du', '') if du else '', "au": request.GET.get('au', '') if au else '',
+        "tri": tri,
+        "avec_projets": "projets" in colonnes,
+        "filtre": bool(filtres),
     })
+
+
+@admin_requis
+def ficheUtilisateurPDF(request, pk):
+    utilisateur = get_object_or_404(User, pk=pk)
+    paiements = list(Paiement.objects.filter(subscription__user=utilisateur).select_related('subscription__plan'))
+    return pdf_fiche_utilisateur(utilisateur, abonnement_en_cours(utilisateur), paiements, _nb_projets(utilisateur))
 
 
 @admin_requis
@@ -263,6 +397,7 @@ def createUtilisateur(request):
             password=data['password1'],
             first_name=data['first_name'],
             last_name=data['last_name'],
+            telephone=data['telephone'],
             role=data['role'],
         )
         messages.success(request, "L'utilisateur a été ajouté.")
@@ -279,6 +414,7 @@ def updateUtilisateur(request, pk):
         "first_name": utilisateur.first_name,
         "last_name": utilisateur.last_name,
         "email": utilisateur.email,
+        "telephone": utilisateur.telephone,
         "role": utilisateur.role,
         "is_active": utilisateur.is_active,
     })
@@ -292,6 +428,7 @@ def updateUtilisateur(request, pk):
         utilisateur.first_name = data['first_name']
         utilisateur.last_name = data['last_name']
         utilisateur.email = data['email']
+        utilisateur.telephone = data['telephone']
         utilisateur.role = data['role']
         utilisateur.is_active = data['is_active']
         utilisateur.save()

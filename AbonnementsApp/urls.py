@@ -3,7 +3,7 @@ from django.urls import path
 from .views import (listPlans, detailPlan, createPlan, updatePlan, deletePlan,
                     listOffres, souscrire, paiement, monAbonnement, annulerAbonnement,
                     listAbonnements, detailAbonnement, updateAbonnement, deleteAbonnement,
-                    listPaiements)
+                    listPaiements, rembourserPaiement, facturePaiement)
 
 app_name = "abonnement"
 
@@ -21,6 +21,7 @@ urlpatterns = [
     path('paiement/<int:pk>/', paiement, name='paiement'),
     path('mon_abonnement/', monAbonnement, name='mon_abonnement'),
     path('mon_abonnement/annuler/', annulerAbonnement, name='annuler'),
+    path('facture/<int:pk>/', facturePaiement, name='facture'),
 
     # Suivi des abonnements (administrateur)
     path('liste/', listAbonnements, name='abonnement_list'),
@@ -28,4 +29,5 @@ urlpatterns = [
     path('liste/<int:pk>/modifier/', updateAbonnement, name='abonnement_update'),
     path('liste/<int:pk>/supprimer/', deleteAbonnement, name='abonnement_delete'),
     path('paiements/', listPaiements, name='paiement_list'),
+    path('paiements/<int:pk>/rembourser/', rembourserPaiement, name='paiement_rembourser'),
 ]

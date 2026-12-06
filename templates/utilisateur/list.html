@@ -9,6 +9,7 @@
         <p class="muted">{{ liste.paginator.count }} compte{{ liste.paginator.count|pluralize }}{% if filtre %} trouvé{{ liste.paginator.count|pluralize }}{% else %} sur la plateforme{% endif %}.</p>
     </div>
     <div class="page-actions">
+        {% include "components/_bouton_pdf.html" %}
         <a href="{% url 'utilisateur:utilisateur_create' %}" class="btn btn-primary">
             {% include "components/_icon.html" with name="plus" %}Ajouter un utilisateur
         </a>
@@ -17,9 +18,10 @@
 
 <section class="panel">
     <form method="get" class="filters" role="search">
+        <input type="hidden" name="tri" value="{{ tri }}">
         <div class="search">
             {% include "components/_icon.html" with name="search" %}
-            <input type="search" name="q" value="{{ recherche }}" placeholder="Rechercher par nom ou e-mail" aria-label="Rechercher par nom ou e-mail">
+            <input type="search" name="q" value="{{ recherche }}" placeholder="Nom, prénom, e-mail..." aria-label="Rechercher par nom, prénom ou e-mail">
         </div>
         <select name="role" aria-label="Filtrer par rôle">
             <option value="">Tous les rôles</option>
@@ -30,8 +32,17 @@
         <select name="actif" aria-label="Filtrer par statut">
             <option value="">Tous les statuts</option>
             <option value="1"{% if actif == '1' %} selected{% endif %}>Actifs</option>
-            <option value="0"{% if actif == '0' %} selected{% endif %}>Inactifs</option>
+            <option value="0"{% if actif == '0' %} selected{% endif %}>Désactivés</option>
         </select>
+        <select name="abonne" aria-label="Filtrer par abonnement">
+            <option value="">Abonnés ou non</option>
+            <option value="1"{% if abonne == '1' %} selected{% endif %}>Avec abonnement actif</option>
+            <option value="0"{% if abonne == '0' %} selected{% endif %}>Sans abonnement</option>
+        </select>
+        <span class="filtre-groupe">Inscrits du
+            <input type="date" name="du" value="{{ du }}" aria-label="Inscrits à partir du">
+            au <input type="date" name="au" value="{{ au }}" aria-label="Inscrits jusqu'au">
+        </span>
         <button type="submit" class="btn btn-secondary btn-sm">Filtrer</button>
         {% if filtre %}<a href="{% url 'utilisateur:utilisateur_list' %}" class="btn btn-ghost btn-sm">Réinitialiser</a>{% endif %}
     </form>
@@ -40,10 +51,12 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>Utilisateur</th>
-                    <th>Rôle</th>
-                    <th>Statut</th>
-                    <th>Inscrit le</th>
+                    {% include "components/_th_tri.html" with cle="nom" libelle="Utilisateur" %}
+                    {% include "components/_th_tri.html" with cle="role" libelle="Rôle" %}
+                    {% include "components/_th_tri.html" with cle="statut" libelle="Statut" %}
+                    {% if avec_projets %}{% include "components/_th_tri.html" with cle="projets" libelle="Projets" %}{% endif %}
+                    {% include "components/_th_tri.html" with cle="inscription" libelle="Inscrit le" %}
+                    {% include "components/_th_tri.html" with cle="connexion" libelle="Dernière connexion" %}
                     <th class="col-actions">Actions</th>
                 </tr>
             </thead>
@@ -61,7 +74,9 @@
                         {% if u.is_active %}<span class="badge badge-dot badge-success">Actif</span>
                         {% else %}<span class="badge badge-dot badge-muted">Inactif</span>{% endif %}
                     </td>
+                    {% if avec_projets %}<td>{{ u.nb_projets }}</td>{% endif %}
                     <td class="nowrap">{{ u.date_joined|date:"d/m/Y" }}</td>
+                    <td class="nowrap">{{ u.last_login|date:"d/m/Y H:i"|default:"Jamais" }}</td>
                     <td class="col-actions">
                         <div class="row-actions">
                             <a href="{% url 'utilisateur:utilisateur_detail' u.pk %}" class="btn btn-ghost btn-sm btn-icon" title="Voir" aria-label="Voir {{ u.username }}">{% include "components/_icon.html" with name="open" %}</a>
@@ -83,7 +98,7 @@
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="5" class="empty-cell">
+                    <td colspan="{% if avec_projets %}7{% else %}6{% endif %}" class="empty-cell">
                         <div class="empty-state">
                             <div class="empty-icon">{% include "components/_icon.html" with name="users" %}</div>
                             {% if filtre %}

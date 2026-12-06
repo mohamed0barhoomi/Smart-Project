@@ -1,9 +1,12 @@
 from django.urls import path
+
+from . import faceid
 from .views import (accueil, connexion, deconnexion, inscription, dashboard,
+                    inscriptionVerifier, inscriptionRenvoyer, inscriptionAnnuler,
                     profil, modifierProfil, changerMotDePasse,
                     listUtilisateurs, detailUtilisateur, createUtilisateur,
                     updateUtilisateur, deleteUtilisateur, toggleActifUtilisateur,
-                    reinitialiserMotDePasse)
+                    reinitialiserMotDePasse, ficheUtilisateurPDF)
 
 app_name = "utilisateur"
 
@@ -13,6 +16,14 @@ urlpatterns = [
     path('connexion/', connexion, name='login'),
     path('deconnexion/', deconnexion, name='logout'),
     path('inscription/', inscription, name='inscription'),
+    path('inscription/code/', inscriptionVerifier, name='inscription_verifier'),
+    path('inscription/code/renvoyer/', inscriptionRenvoyer, name='inscription_renvoyer'),
+    path('inscription/annuler/', inscriptionAnnuler, name='inscription_annuler'),
+
+    # Connexion Face ID (reconnaissance faciale par webcam)
+    path('faceid/connexion/', faceid.connexionVisage, name='faceid_login'),
+    path('faceid/enregistrer/', faceid.enregistrerVisage, name='faceid_register'),
+    path('faceid/supprimer/', faceid.supprimerVisage, name='faceid_delete'),
 
     # Tableau de bord
     path('dashboard/', dashboard, name='dashboard'),
@@ -30,4 +41,5 @@ urlpatterns = [
     path('utilisateur_delete/<int:pk>/', deleteUtilisateur, name='utilisateur_delete'),
     path('utilisateur_toggle/<int:pk>/', toggleActifUtilisateur, name='utilisateur_toggle'),
     path('utilisateur_password/<int:pk>/', reinitialiserMotDePasse, name='utilisateur_password'),
+    path('utilisateur_pdf/<int:pk>/', ficheUtilisateurPDF, name='utilisateur_pdf'),
 ]

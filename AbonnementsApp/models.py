@@ -64,6 +64,7 @@ class Paiement(models.Model):
         ("PENDING", "En attente"),
         ("PAID", "Payé"),
         ("FAILED", "Échoué"),
+        ("REFUNDED", "Remboursé"),
     ]
 
     subscription = models.ForeignKey(UserSubscription, on_delete=models.CASCADE,

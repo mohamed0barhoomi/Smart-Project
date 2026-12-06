@@ -6,30 +6,47 @@
     <div>
         <span class="eyebrow">Gestion</span>
         <h1>Abonnements des clients</h1>
-        <p class="muted">{{ liste.paginator.count }} abonnement{{ liste.paginator.count|pluralize }}{% if statut %} avec ce statut{% endif %}.</p>
+        <p class="muted">{{ liste.paginator.count }} abonnement{{ liste.paginator.count|pluralize }}{% if filtre %} trouvé{{ liste.paginator.count|pluralize }}{% endif %}.</p>
     </div>
+    <div class="page-actions">{% include "components/_bouton_pdf.html" %}</div>
 </div>
 
 <section class="panel">
-    <div class="panel-head">
-        <h2 class="section-title">Liste des abonnements</h2>
-        <nav class="segmented" aria-label="Filtrer par statut">
-            <a href="{% url 'abonnement:abonnement_list' %}"{% if not statut %} class="is-active"{% endif %}>Tous</a>
-            {% for code, libelle in statuts %}
-                <a href="?statut={{ code }}"{% if statut == code %} class="is-active"{% endif %}>{{ libelle }}</a>
-            {% endfor %}
-        </nav>
-    </div>
+    <form method="get" class="filters" role="search">
+        <input type="hidden" name="tri" value="{{ tri }}">
+        <div class="search">
+            {% include "components/_icon.html" with name="search" %}
+            <input type="search" name="q" value="{{ recherche }}" placeholder="Client, e-mail ou plan" aria-label="Rechercher un abonnement">
+        </div>
+        <select name="statut" aria-label="Filtrer par statut">
+            <option value="">Tous les statuts</option>
+            {% for code, libelle in statuts %}<option value="{{ code }}"{% if statut == code %} selected{% endif %}>{{ libelle }}</option>{% endfor %}
+        </select>
+        <select name="paiement" aria-label="Filtrer par paiement">
+            <option value="">Tous les paiements</option>
+            {% for code, libelle in paiements_choix %}<option value="{{ code }}"{% if paiement == code %} selected{% endif %}>{{ libelle }}</option>{% endfor %}
+        </select>
+        <select name="plan" aria-label="Filtrer par plan">
+            <option value="">Tous les plans</option>
+            {% for p in plans %}<option value="{{ p.pk }}"{% if plan == p.pk|stringformat:"s" %} selected{% endif %}>{{ p.name }}</option>{% endfor %}
+        </select>
+        <span class="filtre-groupe">Début dès le
+            <input type="date" name="debut_du" value="{{ debut_du }}" aria-label="Début à partir du">
+            Fin avant le <input type="date" name="fin_au" value="{{ fin_au }}" aria-label="Fin avant le">
+        </span>
+        <button type="submit" class="btn btn-secondary btn-sm">Filtrer</button>
+        {% if filtre %}<a href="{% url 'abonnement:abonnement_list' %}" class="btn btn-ghost btn-sm">Réinitialiser</a>{% endif %}
+    </form>
     <div class="table-wrap">
         <table class="table">
             <thead>
                 <tr>
-                    <th>Client</th>
-                    <th>Plan</th>
-                    <th>Début</th>
-                    <th>Fin</th>
-                    <th>Statut</th>
-                    <th>Paiement</th>
+                    {% include "components/_th_tri.html" with cle="client" libelle="Client" %}
+                    {% include "components/_th_tri.html" with cle="plan" libelle="Plan" %}
+                    {% include "components/_th_tri.html" with cle="debut" libelle="Début" %}
+                    {% include "components/_th_tri.html" with cle="fin" libelle="Fin" %}
+                    {% include "components/_th_tri.html" with cle="statut" libelle="Statut" %}
+                    {% include "components/_th_tri.html" with cle="paiement" libelle="Paiement" %}
                     <th class="col-actions">Actions</th>
                 </tr>
             </thead>
@@ -63,8 +80,14 @@
                     <td colspan="7" class="empty-cell">
                         <div class="empty-state">
                             <div class="empty-icon">{% include "components/_icon.html" with name="card" %}</div>
+                            {% if filtre %}
+                            <h3>Aucun résultat</h3>
+                            <p>Aucun abonnement ne correspond à ces critères.</p>
+                            <a href="{% url 'abonnement:abonnement_list' %}" class="btn btn-secondary btn-sm">Réinitialiser les filtres</a>
+                            {% else %}
                             <h3>Aucun abonnement</h3>
                             <p>Les souscriptions des clients apparaîtront ici.</p>
+                            {% endif %}
                         </div>
                     </td>
                 </tr>

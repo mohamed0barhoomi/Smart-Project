@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Mon profil{% endblock %}
 {% block content %}
 <div class="page-head">
@@ -30,8 +31,43 @@
         <div><dt>Prénom</dt><dd>{{ user.first_name|default:"—" }}</dd></div>
         <div><dt>Nom</dt><dd>{{ user.last_name|default:"—" }}</dd></div>
         <div><dt>E-mail</dt><dd>{{ user.email }}</dd></div>
+        <div><dt>Téléphone</dt><dd>{{ user.telephone|default:"—" }}</dd></div>
         <div><dt>Membre depuis</dt><dd>{{ user.date_joined|date:'d/m/Y' }}</dd></div>
     </dl>
 </section>
 
+<section class="panel">
+    <div class="panel-head">
+        <h2 class="section-title">Connexion Face ID</h2>
+        {% if user.visage %}<span class="badge badge-dot badge-success">Activé</span>{% else %}<span class="badge badge-dot badge-muted">Désactivé</span>{% endif %}
+    </div>
+    <div class="panel-body" data-faceid="enregistrement" data-url="{% url 'utilisateur:faceid_register' %}" data-modeles="{% static 'faceapi/model' %}">
+        <p class="muted small">Connectez-vous avec votre visage grâce à la webcam. Aucune photo n'est enregistrée :
+            seule une empreinte numérique de votre visage est gardée.</p>
+        {% if user.visage %}
+        <p class="small">Visage enregistré le {{ user.visage.created_at|date:"d/m/Y H:i" }}{% if user.visage.last_used %} · dernière connexion le {{ user.visage.last_used|date:"d/m/Y H:i" }}{% endif %}.</p>
+        {% endif %}
+        <div class="faceid-camera" hidden style="max-width: 320px; margin: 12px 0;">
+            <video playsinline muted style="width: 100%; border-radius: 12px; transform: scaleX(-1);"></video>
+        </div>
+        {% csrf_token %}
+        <div class="page-actions" style="margin-top: 12px; justify-content: flex-start;">
+            <button type="button" class="btn btn-primary faceid-action">
+                {% include "components/_icon.html" with name="lock" %}{% if user.visage %}Réenregistrer mon visage{% else %}Activer Face ID{% endif %}
+            </button>
+            {% if user.visage %}
+            <button type="submit" form="form-faceid-supprimer" class="btn btn-ghost">Désactiver Face ID</button>
+            {% endif %}
+        </div>
+        <p class="faceid-statut small" role="status"></p>
+    </div>
+    {% if user.visage %}
+    <form id="form-faceid-supprimer" method="post" action="{% url 'utilisateur:faceid_delete' %}" onsubmit="return confirm('Désactiver Face ID ?');">{% csrf_token %}</form>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'faceapi/face-api.min.js' %}"></script>
+<script src="{% static 'js/faceid.js' %}"></script>
 {% endblock %}

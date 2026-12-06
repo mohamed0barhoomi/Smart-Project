@@ -112,11 +112,16 @@ class PagesDesignTests(TestCase):
         self.assertNotContains(self.client.get(reverse('utilisateur:profil_update')), 'company_name')
 
     def test_inscription_cree_toujours_un_client(self):
-        donnees = {'username': 'nouveau', 'email': 'nouveau@gmail.com', 'password1': 'MotDePasse!123',
-                   'password2': 'MotDePasse!123', 'role': 'ADMIN'}   # un rôle injecté par le navigateur est ignoré
-        reponse = self.client.post(reverse('utilisateur:inscription'), donnees)
+        import re
+        from django.core import mail
+        donnees = {'first_name': 'Nour', 'last_name': 'Ben', 'email': 'nouveau@gmail.com',
+                   'password1': 'MotDePasse!123', 'password2': 'MotDePasse!123',
+                   'role': 'ADMIN'}   # un rôle injecté par le navigateur est ignoré
+        self.client.post(reverse('utilisateur:inscription'), donnees)
+        code = re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
+        reponse = self.client.post(reverse('utilisateur:inscription_verifier'), {'code': code})
         self.assertRedirects(reponse, reverse('utilisateur:dashboard'), fetch_redirect_response=False)
-        self.assertEqual(User.objects.get(username='nouveau').role, 'USER')
+        self.assertEqual(User.objects.get(email='nouveau@gmail.com').role, 'USER')
 
     def test_erreurs_formulaire_en_rouge(self):
         reponse = self.client.post(reverse('utilisateur:login'), {'username': '', 'password': ''})
@@ -221,7 +226,9 @@ class DesignEtape5Tests(TestCase):
         self.assertEqual(str(reponse.context['revenus_du_mois']), '49.90')
         for texte in ['Utilisateurs', 'Abonnements actifs', 'Revenus du mois', '49,90']:
             self.assertContains(reponse, texte)
-        self.assertNotContains(reponse, 'Entreprises')
+        # Plus de statistique « Entreprises » sur le tableau de bord (un seul type de client) ;
+        # le lien « Entreprises » du menu (CRUD de l'équipe) reste autorisé.
+        self.assertNotContains(reponse, '<div class="stat-label">Entreprises</div>', html=False)
 
     def test_badges_couleurs(self):
         reponse = self.client.get(reverse('abonnement:paiement_list'))
@@ -491,3 +498,226 @@ class BoutonRetourApresDeconnexionTests(TestCase):
     def test_script_de_rechargement_present(self):
         self.client.force_login(self.user)
         self.assertContains(self.client.get(reverse('utilisateur:dashboard')), 'evenement.persisted')
+
+
+
+class FaceIdTests(TestCase):
+    """US-30 : connexion Face ID par webcam. Le navigateur envoie l'empreinte (128 nombres) du visage."""
+
+    def setUp(self):
+        from .models import VisageUtilisateur
+        self.user = User.objects.create_user('client1', 'client1@gmail.com', 'MotDePasse!123')
+        self.visage = [0.1] * 128
+        VisageUtilisateur.objects.create(user=self.user, descripteur=self.visage)
+
+    def poster(self, nom, descripteur):
+        import json
+        return self.client.post(reverse(nom), json.dumps({"descripteur": descripteur}),
+                                content_type='application/json')
+
+    def test_connexion_meme_visage(self):
+        proche = [0.1 + 0.01] * 128      # distance ≈ 0.11 < 0.5
+        reponse = self.poster('utilisateur:faceid_login', proche)
+        self.assertEqual(reponse.json()['ok'], True)
+        self.assertEqual(int(self.client.session['_auth_user_id']), self.user.pk)
+
+    def test_visage_inconnu_refuse(self):
+        reponse = self.poster('utilisateur:faceid_login', [0.5] * 128)
+        self.assertEqual(reponse.status_code, 401)
+        self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_compte_desactive_refuse(self):
+        self.user.is_active = False
+        self.user.save()
+        self.assertEqual(self.poster('utilisateur:faceid_login', self.visage).status_code, 401)
+
+    def test_descripteur_invalide(self):
+        self.assertEqual(self.poster('utilisateur:faceid_login', [1, 2, 3]).status_code, 400)
+        self.assertEqual(self.poster('utilisateur:faceid_login', ['a'] * 128).status_code, 400)
+
+    def test_enregistrement(self):
+        autre = User.objects.create_user('autre', 'autre@gmail.com', 'x')
+        self.client.force_login(autre)
+        self.assertEqual(self.poster('utilisateur:faceid_register', [0.3] * 128).json()['ok'], True)
+        autre.refresh_from_db()
+        self.assertEqual(autre.visage.descripteur, [0.3] * 128)
+
+    def test_enregistrement_exige_connexion(self):
+        self.assertEqual(self.poster('utilisateur:faceid_register', [0.3] * 128).status_code, 302)
+
+    def test_desactivation(self):
+        from .models import VisageUtilisateur
+        self.client.force_login(self.user)
+        self.client.post(reverse('utilisateur:faceid_delete'))
+        self.assertFalse(VisageUtilisateur.objects.filter(user=self.user).exists())
+
+    def test_pages(self):
+        self.assertContains(self.client.get(reverse('utilisateur:login')), 'Se connecter avec Face ID')
+        sans_visage = User.objects.create_user('nouveau', 'nouveau@gmail.com', 'x')
+        self.client.force_login(sans_visage)
+        self.assertContains(self.client.get(reverse('utilisateur:profil')), 'Activer Face ID')
+        self.client.force_login(self.user)
+        self.assertContains(self.client.get(reverse('utilisateur:profil')), 'Désactiver Face ID')
+
+
+class ListeUtilisateursAvanceeTests(TestCase):
+    """Recherche multi-mots, filtres, tri et PDF de la liste des utilisateurs."""
+
+    def setUp(self):
+        self.admin = User.objects.create_user('admin1', 'admin1@gmail.com', 'x', role='ADMIN')
+        self.ali = User.objects.create_user('ali', 'ali@gmail.com', 'x', first_name='Ali', last_name='Ben Salah')
+        self.zied = User.objects.create_user('zied', 'zied@gmail.com', 'x', is_active=False)
+        plan = SubscriptionPlan.objects.create(name='Pro', price='10', duration_days=30)
+        UserSubscription.objects.create(user=self.ali, plan=plan, payment_status='PAID',
+                                        end_date=date.today() + timedelta(30))
+        self.client.force_login(self.admin)
+
+    def liste(self, params):
+        return list(self.client.get(reverse('utilisateur:utilisateur_list') + params).context['liste'].object_list)
+
+    def test_recherche_plusieurs_mots(self):
+        self.assertEqual(self.liste('?q=ali salah'), [self.ali])
+
+    def test_filtre_abonnement(self):
+        self.assertEqual(self.liste('?abonne=1'), [self.ali])
+        self.assertNotIn(self.ali, self.liste('?abonne=0'))
+
+    def test_tri(self):
+        self.assertEqual([u.username for u in self.liste('?tri=nom')], ['admin1', 'ali', 'zied'])
+        self.assertEqual([u.username for u in self.liste('?tri=-nom')], ['zied', 'ali', 'admin1'])
+
+    def test_filtre_et_tri_conserves(self):
+        reponse = self.client.get(reverse('utilisateur:utilisateur_list') + '?actif=1&tri=nom')
+        self.assertContains(reponse, 'actif=1&amp;tri=-nom')        # lien du 2e clic
+        self.assertContains(reponse, 'export=pdf')
+
+    def test_export_pdf(self):
+        reponse = self.client.get(reverse('utilisateur:utilisateur_list') + '?export=pdf&actif=0')
+        self.assertEqual(reponse['Content-Type'], 'application/pdf')
+        self.assertTrue(reponse.content.startswith(b'%PDF'))
+
+    def test_fiche_pdf(self):
+        reponse = self.client.get(reverse('utilisateur:utilisateur_pdf', args=[self.ali.pk]))
+        self.assertEqual(reponse['Content-Type'], 'application/pdf')
+        self.client.force_login(self.ali)
+        self.assertEqual(self.client.get(reverse('utilisateur:utilisateur_pdf', args=[self.ali.pk])).status_code, 403)
+
+
+
+class InscriptionOTPTests(TestCase):
+    """Inscription : validations, code OTP par e-mail, création du compte seulement après le bon code."""
+
+    DONNEES = {'first_name': 'Ali', 'last_name': 'Ben Salah', 'email': 'ali.ben@gmail.com',
+               'telephone': '+216 22 123 456', 'password1': 'Soleil#2026', 'password2': 'Soleil#2026'}
+
+    def inscrire(self, **modifs):
+        return self.client.post(reverse('utilisateur:inscription'), {**self.DONNEES, **modifs})
+
+    def code_recu(self):
+        import re
+        from django.core import mail
+        return re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
+
+    def test_champs_obligatoires(self):
+        reponse = self.client.post(reverse('utilisateur:inscription'), {})
+        for champ in ['first_name', 'last_name', 'email', 'password1', 'password2']:
+            self.assertIn(champ, reponse.context['form'].errors)
+        self.assertNotIn('telephone', reponse.context['form'].errors)   # facultatif
+        self.assertContains(reponse, 'Ce champ est obligatoire.')
+
+    def test_format_email(self):
+        reponse = self.inscrire(email='ali@')
+        self.assertIn('Adresse e-mail invalide', reponse.context['form'].errors['email'][0])
+
+    def test_email_deja_utilise(self):
+        User.objects.create_user('ali', 'Ali.Ben@gmail.com', 'x')
+        reponse = self.inscrire()
+        self.assertIn('déjà utilisée', reponse.context['form'].errors['email'][0])
+
+    def test_mot_de_passe_trop_simple(self):
+        reponse = self.inscrire(password1='motdepasse', password2='motdepasse')
+        erreurs = ' '.join(reponse.context['form'].errors['password1'])
+        self.assertIn('majuscule', erreurs)
+        self.assertIn('caractère spécial', erreurs)
+
+    def test_mots_de_passe_differents(self):
+        reponse = self.inscrire(password2='Autre#2026')
+        self.assertIn('pas identiques', reponse.context['form'].errors['password2'][0])
+
+    def test_telephone_invalide(self):
+        reponse = self.inscrire(telephone='abc')
+        self.assertIn('telephone', reponse.context['form'].errors)
+
+    def test_adresse_gmail_obligatoire(self):
+        reponse = self.inscrire(email='ali@yahoo.fr')
+        self.assertIn('@gmail.com', reponse.context['form'].errors['email'][0])
+
+    def test_erreurs_seulement_sur_les_champs_en_faute(self):
+        reponse = self.inscrire(password2='Autre#2026')
+        self.assertEqual(list(reponse.context['form'].errors), ['password2'])
+        self.assertNotContains(reponse, 'Corrigez')           # pas de bandeau général
+        self.assertNotContains(reponse, 'regles-mdp')         # plus de pastilles de règles
+
+    def test_compte_cree_seulement_apres_le_bon_code(self):
+        from django.core import mail
+        reponse = self.inscrire()
+        self.assertRedirects(reponse, reverse('utilisateur:inscription_verifier'))
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ['ali.ben@gmail.com'])
+        self.assertFalse(User.objects.filter(email='ali.ben@gmail.com').exists())   # pas encore créé
+        self.assertNotIn('Soleil#2026', str(dict(self.client.session)))                # mot de passe haché
+
+        self.client.post(reverse('utilisateur:inscription_verifier'), {'code': self.code_recu()})
+        user = User.objects.get(email='ali.ben@gmail.com')
+        self.assertTrue(user.is_active)
+        self.assertEqual((user.username, user.telephone, user.first_name), ('ali.ben', '+21622123456', 'Ali'))
+        self.assertTrue(user.check_password('Soleil#2026'))
+        self.assertEqual(int(self.client.session['_auth_user_id']), user.pk)
+
+    def test_mauvais_code_puis_trop_d_essais(self):
+        self.inscrire()
+        bon = self.code_recu()
+        faux = '000000' if bon != '000000' else '111111'
+        reponse = self.client.post(reverse('utilisateur:inscription_verifier'), {'code': faux})
+        self.assertContains(reponse, 'Il vous reste 4 essais')
+        for _ in range(4):
+            self.client.post(reverse('utilisateur:inscription_verifier'), {'code': faux})
+        reponse = self.client.post(reverse('utilisateur:inscription_verifier'), {'code': bon})
+        self.assertContains(reponse, "Trop d")
+        self.assertFalse(User.objects.filter(email='ali.ben@gmail.com').exists())
+
+    def test_code_expire(self):
+        self.inscrire()
+        session = self.client.session
+        session['inscription_en_attente']['expire'] = 0
+        session.save()
+        reponse = self.client.post(reverse('utilisateur:inscription_verifier'), {'code': self.code_recu()})
+        self.assertContains(reponse, 'expiré')
+        self.assertFalse(User.objects.filter(email='ali.ben@gmail.com').exists())
+
+    def test_renvoi_limite_puis_nouveau_code(self):
+        from django.core import mail
+        self.inscrire()
+        self.client.post(reverse('utilisateur:inscription_renvoyer'))
+        self.assertEqual(len(mail.outbox), 1)                     # trop tôt : pas de nouvel envoi
+        session = self.client.session
+        session['inscription_en_attente']['envoye'] = 0
+        session.save()
+        self.client.post(reverse('utilisateur:inscription_renvoyer'))
+        self.assertEqual(len(mail.outbox), 2)
+
+    def test_page_code_sans_inscription(self):
+        reponse = self.client.get(reverse('utilisateur:inscription_verifier'))
+        self.assertRedirects(reponse, reverse('utilisateur:inscription'))
+
+    def test_connexion_par_email(self):
+        User.objects.create_user('ali.ben', 'ali.ben@gmail.com', 'Soleil#2026')
+        reponse = self.client.post(reverse('utilisateur:login'), {'username': 'ALI.BEN@gmail.com',
+                                                                  'password': 'Soleil#2026'})
+        self.assertRedirects(reponse, reverse('utilisateur:dashboard'), fetch_redirect_response=False)
+
+    def test_bouton_deconnexion_icone(self):
+        self.client.force_login(User.objects.create_user('u', 'u@gmail.com', 'x'))
+        reponse = self.client.get(reverse('utilisateur:profil'))
+        self.assertContains(reponse, 'aria-label="Se déconnecter"')
+        self.assertNotContains(reponse, '>Quitter<')

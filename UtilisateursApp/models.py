@@ -19,8 +19,25 @@ class User(AbstractUser):
     ]
 
     email = models.EmailField("adresse e-mail", unique=True, validators=[validate_gmail])
+    telephone = models.CharField("téléphone", max_length=20, blank=True)
     role = models.CharField("rôle", max_length=10, choices=ROLE_CHOICES, default="USER")
 
 
     def __str__(self):
         return f"{self.username} ({self.get_role_display()})"
+
+
+class VisageUtilisateur(models.Model):
+    """Empreinte du visage d'un utilisateur pour la connexion Face ID (US-30).
+    On ne stocke pas de photo : seulement 128 nombres calculés par face-api.js dans le navigateur."""
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="visage")
+    descripteur = models.JSONField("empreinte du visage")   # liste de 128 nombres
+    created_at = models.DateTimeField("enregistré le", auto_now=True)
+    last_used = models.DateTimeField("dernière connexion", null=True, blank=True)
+
+    class Meta:
+        verbose_name = "visage (Face ID)"
+        verbose_name_plural = "visages (Face ID)"
+
+    def __str__(self):
+        return f"Visage de {self.user.username}"

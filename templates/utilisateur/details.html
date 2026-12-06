@@ -11,6 +11,9 @@
         <h1>{{ utilisateur.get_full_name|default:utilisateur.username }}</h1>
     </div>
     <div class="page-actions">
+        <a href="{% url 'utilisateur:utilisateur_pdf' utilisateur.pk %}" class="btn btn-secondary">
+            {% include "components/_icon.html" with name="receipt" %}Fiche PDF
+        </a>
         <a href="{% url 'utilisateur:utilisateur_delete' utilisateur.pk %}" data-confirm-titre="Supprimer l'utilisateur" data-confirm="Voulez-vous vraiment supprimer {{ utilisateur.username }} ? Cette action est définitive." class="btn btn-ghost is-danger">
             {% include "components/_icon.html" with name="trash" %}Supprimer
         </a>
@@ -35,6 +38,7 @@
     <dl class="info-strip">
         <div><dt>Prénom</dt><dd>{{ utilisateur.first_name|default:"—" }}</dd></div>
         <div><dt>Nom</dt><dd>{{ utilisateur.last_name|default:"—" }}</dd></div>
+        <div><dt>Téléphone</dt><dd>{{ utilisateur.telephone|default:"—" }}</dd></div>
         <div><dt>Statut</dt><dd>{% if utilisateur.is_active %}<span class="badge badge-dot badge-success">Actif</span>{% else %}<span class="badge badge-dot badge-muted">Inactif</span>{% endif %}</dd></div>
         <div><dt>Inscrit le</dt><dd>{{ utilisateur.date_joined|date:"d/m/Y H:i" }}</dd></div>
         {% if nb_projets is not None %}<div><dt>Projets</dt><dd>{{ nb_projets }}</dd></div>{% endif %}

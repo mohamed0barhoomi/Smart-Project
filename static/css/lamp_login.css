@@ -300,3 +300,61 @@ body.page-centree .login-card { max-width: 540px; }
 @media (max-width: 480px) {
   .form-grid-2 .form-group.half { grid-column: 1 / -1; }
 }
+
+/* Connexion Face ID */
+.faceid-separator { display: flex; align-items: center; gap: 10px; margin: 1.1rem 0; color: var(--text-dim); font-size: 0.75rem; text-transform: uppercase; letter-spacing: .08em; }
+.faceid-separator::before, .faceid-separator::after { content: ""; flex: 1; height: 1px; background: var(--card-border); }
+.faceid-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; transition: border-color .2s, background .2s; }
+.faceid-btn svg { width: 20px; height: 20px; color: var(--lamp-accent); }
+.faceid-btn:hover:not(:disabled) { border-color: var(--lamp-accent); background: var(--lamp-focus-glow); }
+.faceid-btn:disabled { opacity: .5; cursor: not-allowed; }
+.faceid-camera { margin-bottom: 10px; }
+.faceid-camera video { width: 100%; border-radius: 12px; border: 1px solid var(--card-border); transform: scaleX(-1); display: block; }
+.faceid-statut { margin-top: 8px; font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+.faceid-statut:empty { display: none; }
+.faceid-statut.is-error { color: #ff8a8a; }
+
+/* ---------- Inscription compacte : tout le formulaire tient dans l'écran ---------- */
+body.page-compacte .scene-container { padding: 1rem; min-height: 100vh; min-height: 100dvh; }
+body.page-compacte .form-stage { min-height: 0; }
+body.page-compacte .login-card { padding: 1.5rem 1.8rem; border-radius: 24px; }
+body.page-compacte .login-card.is-large { max-width: 620px; }
+body.page-centree.page-compacte .form-stage { flex: 0 1 620px; }
+body.page-compacte .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: .6rem; }
+body.page-compacte .card-brand { margin-bottom: 0; }
+body.page-compacte .etape { font-size: .72rem; font-weight: 600; color: var(--text-muted); background: rgba(255,255,255,.06); border: 1px solid var(--card-border); padding: 3px 10px; border-radius: 20px; }
+body.page-compacte .card-header { margin-bottom: .9rem; }
+body.page-compacte .card-title { font-size: 1.5rem; margin-bottom: .2rem; }
+body.page-compacte .card-subtitle { font-size: .82rem; }
+body.page-compacte .auth-tabs { margin-bottom: 1rem; }
+body.page-compacte .form-group { margin-bottom: .75rem; }
+body.page-compacte .form-group label { margin-bottom: .3rem; font-size: .76rem; }
+body.page-compacte .input-wrapper input { padding: 10px 40px 10px 42px; font-size: .88rem; }
+body.page-compacte .form-alert { margin-bottom: .8rem; padding: 9px 12px; font-size: .8rem; }
+body.page-compacte .field-error { margin-top: 4px; font-size: .74rem; }
+body.page-compacte .card-foot { margin-top: .8rem; }
+.form-group .facultatif { color: var(--text-dim); font-weight: 400; }
+.field-error:empty { display: none; }
+.form-alert.is-success { background: rgba(126,226,168,.1); border-color: rgba(126,226,168,.35); color: #b6f0cd; }
+.form-alert.is-info { background: rgba(255,255,255,.05); border-color: var(--card-border); color: var(--text-muted); }
+.form-alert code { font-size: .78rem; color: var(--text-primary); }
+.email-cible { color: var(--text-primary); word-break: break-all; }
+.input-code input { letter-spacing: .5em; font-size: 1.2rem !important; font-weight: 700 !important; text-align: center; padding-left: 20px !important; }
+.liens-code { display: flex; justify-content: space-between; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+.lien-bouton { background: none; border: none; padding: 0; font: inherit; font-size: .82rem; font-weight: 600; color: var(--lamp-accent); cursor: pointer; }
+.lien-bouton:hover:not(:disabled) { text-decoration: underline; }
+.lien-bouton:disabled { color: var(--text-dim); cursor: default; }
+/* Écrans peu hauts (portables 768 px) : on resserre encore */
+@media (max-height: 760px) {
+  body.page-compacte .login-card { padding: 1.1rem 1.5rem; }
+  body.page-compacte .card-subtitle { display: none; }
+  body.page-compacte .card-header { margin-bottom: .6rem; }
+  body.page-compacte .auth-tabs { margin-bottom: .7rem; }
+  body.page-compacte .auth-tab { padding: 7px 0; }
+  body.page-compacte .form-group { margin-bottom: .55rem; }
+  body.page-compacte .input-wrapper input { padding-top: 8px; padding-bottom: 8px; }
+  body.page-compacte .submit-btn { padding: 11px; }
+}
+@media (max-width: 560px) {
+  body.page-compacte .form-grid-2 .form-group.half { grid-column: 1 / -1; }
+}

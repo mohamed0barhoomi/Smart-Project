@@ -329,3 +329,134 @@ class ParcoursPaiementTests(BaseTest):
         reponse = self.client.post(reverse('abonnement:souscrire', args=[self.plan.pk]))
         self.assertRedirects(reponse, reverse('abonnement:mon_abonnement'))
         self.assertEqual(UserSubscription.objects.count(), 1)
+
+
+class RemboursementTests(BaseTest):
+    """US-31 : un paiement peut passer au statut « Remboursé »."""
+
+    def setUp(self):
+        super().setUp()
+        from .models import Paiement
+        self.abonnement = UserSubscription.objects.create(user=self.client_user, plan=self.plan,
+                                                          payment_status='PAID',
+                                                          end_date=date.today() + timedelta(30))
+        self.paiement = Paiement.objects.create(subscription=self.abonnement, amount='49.90', status='PAID')
+        self.url = reverse('abonnement:paiement_rembourser', args=[self.paiement.pk])
+
+    def test_admin_rembourse(self):
+        self.client.force_login(self.admin)
+        reponse = self.client.post(self.url)
+        self.assertRedirects(reponse, reverse('abonnement:paiement_list'))
+        self.paiement.refresh_from_db()
+        self.abonnement.refresh_from_db()
+        self.assertEqual(self.paiement.status, 'REFUNDED')
+        self.assertEqual(self.abonnement.status, 'CANCELLED')
+
+    def test_client_interdit(self):
+        self.client.force_login(self.client_user)
+        self.assertEqual(self.client.post(self.url).status_code, 403)
+        self.paiement.refresh_from_db()
+        self.assertEqual(self.paiement.status, 'PAID')
+
+    def test_get_refuse(self):
+        self.client.force_login(self.admin)
+        self.assertEqual(self.client.get(self.url).status_code, 405)
+
+    def test_statut_visible_par_le_client(self):
+        self.client.force_login(self.admin)
+        self.client.post(self.url)
+        self.client.force_login(self.client_user)
+        self.assertContains(self.client.get(reverse('abonnement:mon_abonnement')), 'Remboursé')
+
+    def test_filtre_rembourse(self):
+        self.client.force_login(self.admin)
+        self.client.post(self.url)
+        reponse = self.client.get(reverse('abonnement:paiement_list') + '?statut=REFUNDED')
+        self.assertEqual(reponse.context['liste'].paginator.count, 1)
+
+
+class RechercheTriExportTests(BaseTest):
+    """Recherche, filtres, tri et export PDF des listes d'abonnements, de paiements et de plans."""
+
+    def setUp(self):
+        super().setUp()
+        from .models import Paiement
+        self.autre = User.objects.create_user('sami', 'sami@gmail.com', 'x', first_name='Sami', last_name='Ben Ali')
+        self.basic = SubscriptionPlan.objects.create(name='Basic', price='9.90', duration_days=30)
+        self.a1 = UserSubscription.objects.create(user=self.client_user, plan=self.plan, payment_status='PAID',
+                                                  end_date=date.today() + timedelta(5))
+        self.a2 = UserSubscription.objects.create(user=self.autre, plan=self.basic, payment_status='PENDING')
+        self.p1 = Paiement.objects.create(subscription=self.a1, amount='49.90', status='PAID')
+        self.p2 = Paiement.objects.create(subscription=self.a2, amount='9.90', status='FAILED', method='VIREMENT')
+        self.client.force_login(self.admin)
+
+    def liste(self, nom, params=''):
+        return self.client.get(reverse(nom) + params).context['liste'].object_list
+
+    def test_recherche_abonnement_plusieurs_mots(self):
+        self.assertEqual(list(self.liste('abonnement:abonnement_list', '?q=sami basic')), [self.a2])
+        self.assertEqual(list(self.liste('abonnement:abonnement_list', '?q=client1')), [self.a1])
+
+    def test_filtres_combines_abonnements(self):
+        self.assertEqual(list(self.liste('abonnement:abonnement_list', f'?paiement=PAID&plan={self.plan.pk}')), [self.a1])
+        self.assertEqual(list(self.liste('abonnement:abonnement_list', '?statut=CANCELLED')), [])
+
+    def test_valeurs_invalides_ignorees(self):
+        reponse = self.client.get(reverse('abonnement:abonnement_list') + '?statut=PIRATE&plan=abc&fin_au=hier&tri=password')
+        self.assertEqual(reponse.status_code, 200)
+        self.assertEqual(reponse.context['liste'].paginator.count, 2)
+
+    def test_tri_paiements(self):
+        self.assertEqual(list(self.liste('abonnement:paiement_list', '?tri=montant')), [self.p2, self.p1])
+        self.assertEqual(list(self.liste('abonnement:paiement_list', '?tri=-montant')), [self.p1, self.p2])
+
+    def test_filtres_paiements(self):
+        self.assertEqual(list(self.liste('abonnement:paiement_list', '?methode=VIREMENT')), [self.p2])
+        self.assertEqual(list(self.liste('abonnement:paiement_list', '?montant_min=20')), [self.p1])
+        self.assertEqual(list(self.liste('abonnement:paiement_list', '?q=pro&statut=PAID')), [self.p1])
+
+    def test_total_encaisse(self):
+        reponse = self.client.get(reverse('abonnement:paiement_list'))
+        self.assertEqual(str(reponse.context['total_encaisse']), '49.90')
+
+    def test_plans_recherche_tri(self):
+        self.assertEqual([p.name for p in self.liste('abonnement:plan_list', '?tri=-prix&actif=1')], ['Pro', 'Basic'])
+        self.assertEqual([p.name for p in self.liste('abonnement:plan_list', '?prix_max=20&actif=1')], ['Basic'])
+
+    def test_exports_pdf(self):
+        for nom in ['abonnement:plan_list', 'abonnement:abonnement_list', 'abonnement:paiement_list']:
+            reponse = self.client.get(reverse(nom) + '?export=pdf&q=pro')
+            self.assertEqual(reponse['Content-Type'], 'application/pdf')
+            self.assertTrue(reponse.content.startswith(b'%PDF'))
+
+    def test_export_pdf_reserve_admin(self):
+        self.client.force_login(self.client_user)
+        self.assertEqual(self.client.get(reverse('abonnement:paiement_list') + '?export=pdf').status_code, 403)
+
+    def test_facture_client(self):
+        self.client.force_login(self.client_user)
+        reponse = self.client.get(reverse('abonnement:facture', args=[self.p1.pk]))
+        self.assertEqual(reponse['Content-Type'], 'application/pdf')
+        # pas de facture pour un paiement d'un autre client, ni pour un paiement échoué
+        self.assertEqual(self.client.get(reverse('abonnement:facture', args=[self.p2.pk])).status_code, 404)
+
+    def test_facture_admin(self):
+        self.assertEqual(self.client.get(reverse('abonnement:facture', args=[self.p1.pk])).status_code, 200)
+
+    def test_historique_client_filtrable(self):
+        from .models import Paiement
+        Paiement.objects.create(subscription=self.a1, amount='49.90', status='FAILED')
+        self.client.force_login(self.client_user)
+        reponse = self.client.get(reverse('abonnement:mon_abonnement') + '?statut=FAILED')
+        self.assertEqual(len(reponse.context['paiements']), 1)
+        self.assertEqual(str(reponse.context['total_depense']), '49.90')
+        self.assertContains(self.client.get(reverse('abonnement:mon_abonnement')), 'Télécharger')
+
+    def test_statistiques_dashboard(self):
+        reponse = self.client.get(reverse('utilisateur:dashboard'))
+        self.assertEqual(reponse.context['revenus_valeurs'][-1], 49.9)
+        self.assertEqual(reponse.context['plans_labels'], ['Pro'])
+        textes = [a['texte'] for a in reponse.context['alertes']]
+        self.assertIn("abonnement(s) expirent dans les 7 jours", textes)
+        self.assertIn("paiement(s) échoué(s)", textes)
+        self.assertContains(reponse, 'graphRevenus')

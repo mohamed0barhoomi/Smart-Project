@@ -79,6 +79,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+    {"NAME": "UtilisateursApp.validators.ComplexiteMotDePasseValidator"},   # majuscule, chiffre, spécial...
 ]
 
 LANGUAGE_CODE = "fr-fr"
@@ -97,6 +98,25 @@ AUTH_USER_MODEL = "UtilisateursApp.User"   # utilisateur avec rôle (USER / COMP
 LOGIN_URL = "utilisateur:login"
 LOGIN_REDIRECT_URL = "utilisateur:dashboard"
 LOGOUT_REDIRECT_URL = "utilisateur:login"
+
+
+# ---------------------------------------------------------------------------
+# E-mails (code OTP de l'inscription)
+# ---------------------------------------------------------------------------
+# Avec EMAIL_HOST_USER et EMAIL_HOST_PASSWORD dans .env, les codes partent vraiment par e-mail (SMTP Gmail
+# par défaut, avec un « mot de passe d'application »). Sinon, le code s'affiche dans le terminal du serveur.
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+EMAIL_USE_TLS = True
+EMAIL_BACKEND = ("django.core.mail.backends.smtp.EmailBackend" if EMAIL_HOST_USER and EMAIL_HOST_PASSWORD
+                 else "django.core.mail.backends.console.EmailBackend")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", f"SmartProjects <{EMAIL_HOST_USER or 'noreply@smartprojects.local'}>")
+
+OTP_DUREE_MINUTES = 10        # validité du code
+OTP_ESSAIS_MAX = 5            # essais avant de devoir redemander un code
+OTP_DELAI_RENVOI = 60         # secondes entre deux envois
 
 
 # ---------------------------------------------------------------------------

@@ -36,9 +36,46 @@
         <div>
             <div class="stat-label">Revenus du mois</div>
             <div class="stat-value">{{ revenus_du_mois|floatformat:2 }} <span class="stat-unit">DT</span></div>
-            <div class="stat-sub"><a href="{% url 'abonnement:paiement_list' %}?statut=PAID">Paiements reçus</a></div>
+            <div class="stat-sub">
+                {% if revenus_evolution is not None %}<span class="{% if revenus_evolution >= 0 %}evolution-up{% else %}evolution-down{% endif %}">{% if revenus_evolution >= 0 %}+{% endif %}{{ revenus_evolution }} %</span> vs mois dernier · {% endif %}
+                <a href="{% url 'abonnement:paiement_list' %}?statut=PAID">Paiements reçus</a>
+            </div>
         </div>
     </div>
+</div>
+
+{# ---- Alertes : ce que l'admin doit traiter ---- #}
+{% if alertes %}
+<h2 class="section-title" style="margin-bottom: 12px;">À traiter</h2>
+<div class="alertes">
+    {% for a in alertes %}
+    <a class="alerte is-{{ a.niveau }}" href="{% url a.url %}?{{ a.params }}">
+        {% include "components/_icon.html" with name="alert" %}<strong>{{ a.nombre }}</strong>{{ a.texte }}
+        <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{# ---- Abonnements : revenus et répartition par plan ---- #}
+<div class="grid-2" style="margin-bottom: 22px;">
+    <section class="panel">
+        <div class="panel-head">
+            <h2 class="section-title">Revenus des 12 derniers mois (DT)</h2>
+            <span class="muted small">Total : <strong>{{ revenus_total_annee|floatformat:2 }} DT</strong></span>
+        </div>
+        <div class="panel-body"><canvas id="graphRevenus" height="220"></canvas></div>
+    </section>
+    <section class="panel">
+        <div class="panel-head">
+            <h2 class="section-title">Abonnements actifs par plan</h2>
+            {% if plan_le_plus_vendu %}<span class="muted small">Le plus vendu : <strong>{{ plan_le_plus_vendu }}</strong></span>{% endif %}
+        </div>
+        <div class="panel-body">
+            {% if plans_labels %}<canvas id="graphPlans" height="220"></canvas>
+            {% else %}<div class="empty-state"><p>Aucun abonnement actif pour le moment.</p></div>{% endif %}
+        </div>
+    </section>
 </div>
 
 {# ---- Estimations des projets (coût, délai) ---- #}
@@ -124,11 +161,16 @@
 {% endblock %}
 
 {% block scripts %}
-{% if graph_labels %}
 {# json_script : passe les listes Python au JavaScript sans risque d'injection #}
+{{ revenus_labels|json_script:"data-revenus-labels" }}
+{{ revenus_valeurs|json_script:"data-revenus" }}
+{{ plans_labels|json_script:"data-plans-labels" }}
+{{ plans_valeurs|json_script:"data-plans" }}
+{% if graph_labels %}
 {{ graph_labels|json_script:"data-labels" }}
 {{ graph_couts|json_script:"data-couts" }}
 {{ graph_delais|json_script:"data-delais" }}
+{% endif %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
     (function () {
@@ -137,20 +179,40 @@
         const css = getComputedStyle(document.documentElement);
         const vert = css.getPropertyValue("--accent").trim() || "#166534";
         const ocre = css.getPropertyValue("--ochre").trim() || "#a8700f";
-        const labels = lire("data-labels");
         const options = { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } };
 
-        new Chart(document.getElementById("graphCout"), {
-            type: "bar",
-            data: { labels: labels, datasets: [{ label: "Coût (DT)", data: lire("data-couts"), backgroundColor: vert }] },
+        new Chart(document.getElementById("graphRevenus"), {
+            type: "line",
+            data: { labels: lire("data-revenus-labels"), datasets: [{
+                label: "Revenus (DT)", data: lire("data-revenus"), borderColor: vert,
+                backgroundColor: vert + "22", fill: true, tension: 0.3, pointRadius: 3 }] },
             options: options,
         });
-        new Chart(document.getElementById("graphDelai"), {
-            type: "bar",
-            data: { labels: labels, datasets: [{ label: "Délai (mois)", data: lire("data-delais"), backgroundColor: ocre }] },
-            options: options,
-        });
+
+        const plans = document.getElementById("graphPlans");
+        if (plans) {
+            new Chart(plans, {
+                type: "doughnut",
+                data: { labels: lire("data-plans-labels"), datasets: [{ data: lire("data-plans"),
+                    backgroundColor: [vert, ocre, "#3b6ea5", "#7a5ea8", "#b42318", "#8b8f84"] }] },
+                options: { plugins: { legend: { position: "bottom" } } },
+            });
+        }
+
+        const cout = document.getElementById("graphCout");
+        if (cout) {
+            const labels = lire("data-labels");
+            new Chart(cout, {
+                type: "bar",
+                data: { labels: labels, datasets: [{ label: "Coût (DT)", data: lire("data-couts"), backgroundColor: vert }] },
+                options: options,
+            });
+            new Chart(document.getElementById("graphDelai"), {
+                type: "bar",
+                data: { labels: labels, datasets: [{ label: "Délai (mois)", data: lire("data-delais"), backgroundColor: ocre }] },
+                options: options,
+            });
+        }
     })();
 </script>
-{% endif %}
 {% endblock %}

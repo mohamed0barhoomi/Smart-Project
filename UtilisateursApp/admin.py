@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
-from .models import User
+from .models import User, VisageUtilisateur
 
 
 @admin.register(User)
@@ -16,3 +16,9 @@ class UtilisateurAdmin(UserAdmin):
     add_fieldsets = UserAdmin.add_fieldsets + (
         ("SMART PROJECT", {"fields": ("email", "role")}),
     )
+
+@admin.register(VisageUtilisateur)
+class VisageAdmin(admin.ModelAdmin):
+    list_display = ("user", "created_at", "last_used")
+    search_fields = ("user__username",)
+    exclude = ("descripteur",)

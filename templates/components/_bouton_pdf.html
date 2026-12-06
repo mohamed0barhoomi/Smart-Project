@@ -1,0 +1,4 @@
+{# Bouton d'export : même recherche, mêmes filtres et même tri que la liste affichée #}
+<a href="{% querystring export='pdf' page=None %}" class="btn btn-secondary" title="Télécharger la liste affichée en PDF">
+    {% include "components/_icon.html" with name="receipt" %}Exporter en PDF
+</a>
