@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load recherche ui %}
 {% block title %}Besoins · {{ projet.nom }}{% endblock %}
 
-{% block breadcrumb %}{% with section="besoins" %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
+{% block breadcrumb %}{% with section="Besoins" %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
 
 {% block content %}
 <div class="page-header">
@@ -10,59 +11,39 @@
         <p>Ce que le système doit faire (fonctionnels) et comment il doit le faire (non fonctionnels).</p>
     </div>
     <div class="actions">
-        <a href="{% url 'besoin_create' projet.pk %}?type={% if filtre_type == 'NF' %}NF{% else %}F{% endif %}" class="btn btn-primary">Ajouter un besoin</a>
+        <a href="{% url 'matrice_tracabilite' projet.pk %}" class="btn">{% icone "liste" 15 %} Matrice de traçabilité</a>
+        <div class="bascule" role="group" aria-label="Affichage">
+            <button type="button" data-vue="tableau" aria-pressed="true">{% icone "tableau" 15 %} Tableau</button>
+            <button type="button" data-vue="cartes" aria-pressed="false">{% icone "cartes" 15 %} Cartes</button>
+        </div>
+        <a href="{% url 'besoin_create' projet.pk %}?type={% if filtre_type == 'NF' %}NF{% else %}F{% endif %}" class="btn btn-primary" data-tiroir>{% icone "plus" 16 %} Ajouter un besoin</a>
     </div>
 </div>
 
-<nav class="tabs">
-    <a href="?" class="{% if not filtre_type %}active{% endif %}">Tous<span class="count">{{ nb_total }}</span></a>
-    <a href="?type=F" class="{% if filtre_type == 'F' %}active{% endif %}">Fonctionnels<span class="count">{{ nb_f }}</span></a>
-    <a href="?type=NF" class="{% if filtre_type == 'NF' %}active{% endif %}">Non fonctionnels<span class="count">{{ nb_nf }}</span></a>
-</nav>
-
-{% if besoins %}
-<div class="card">
-    <table class="table">
-        <thead>
-            <tr>
-                <th style="width: 90px;">Réf.</th>
-                <th>Besoin</th>
-                <th style="width: 140px;">Catégorie</th>
-                <th style="width: 110px;">Priorité</th>
-                <th style="width: 190px;"></th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for besoin in besoins %}
-            <tr>
-                <td><span class="tag {% if besoin.type_besoin == 'F' %}tag-f{% else %}tag-nf{% endif %}">{{ besoin.code }}</span></td>
-                <td>
-                    <a href="{% url 'besoin_detail' projet.pk besoin.pk %}" class="cell-title">{{ besoin.titre }}</a>
-                    {% if besoin.source == "ia" %}<span class="tag tag-ia">IA</span>{% endif %}
-                    {% if besoin.description %}<div class="cell-sub">{{ besoin.description|truncatechars:110 }}</div>{% endif %}
-                </td>
-                {# get_FOO_display() : affiche le libellé lisible d'un champ "choices" #}
-                <td class="muted">{{ besoin.get_categorie_display|default:"—" }}</td>
-                <td><span class="priority priority-{{ besoin.priorite }}">{{ besoin.get_priorite_display }}</span></td>
-                <td>
-                    <div class="row-actions">
-                        <a href="{% url 'besoin_update' projet.pk besoin.pk %}" class="btn btn-sm">Modifier</a>
-                        <a href="{% url 'besoin_delete' projet.pk besoin.pk %}" class="btn btn-sm">Supprimer</a>
-                    </div>
-                </td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-</div>
-{% else %}
-<div class="empty">
-    <h3>Aucun besoin{% if filtre_type == 'F' %} fonctionnel{% elif filtre_type == 'NF' %} non fonctionnel{% endif %}</h3>
-    <p>Générez-les automatiquement depuis le chat, ou ajoutez-les vous-même.</p>
-    <div class="actions" style="justify-content: center;">
-        <a href="{% url 'chat' projet.pk %}" class="btn">Aller au chat</a>
-        <a href="{% url 'besoin_create' projet.pk %}" class="btn btn-primary">Ajouter un besoin</a>
+<form method="get" action="{% url 'besoin_list' projet.pk %}" class="rech" role="search" aria-label="Filtrer les besoins" data-instantane data-cible="#resultats">
+    <input type="hidden" name="type" value="{{ filtre_type }}">
+    <div class="rech-barre">
+        {% include "partials/_champ_recherche.html" with valeur=filtre.q.value placeholder="Rechercher un besoin (titre, description)…" %}
+        <label class="rech-tri"><span class="sr-only">Tri</span>
+            <select name="tri" aria-label="Tri">{% for v, l in filtre.fields.tri.choices %}<option value="{{ v }}" {% if filtre.tri.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+        </label>
+        <details class="rech-filtres" {% if chips %}open{% endif %}>
+            <summary class="btn">{% icone "sliders-horizontal" 15 %} Filtres{% if chips %} <span class="count">{{ chips|length }}</span>{% endif %}</summary>
+            <div class="rech-panneau">
+                <label data-sauf-type="F" {% if filtre_type == "F" %}hidden{% endif %}>Catégorie (BNF)
+                    <select name="categorie">{% for v, l in filtre.fields.categorie.choices %}<option value="{{ v }}" {% if filtre.categorie.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+                </label>
+                <label>Priorité
+                    <select name="priorite">{% for v, l in filtre.fields.priorite.choices %}<option value="{{ v }}" {% if filtre.priorite.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+                </label>
+            </div>
+        </details>
+        <noscript><button type="submit" class="btn btn-primary">Filtrer</button></noscript>
     </div>
+    {% for e in filtre.au.errors %}<div class="field-error" role="alert">{{ e }}</div>{% endfor %}
+</form>
+
+<div id="resultats" class="resultats" aria-live="polite" aria-busy="false">
+    {% include "besoin/_besoins_resultats.html" %}
 </div>
-{% endif %}
 {% endblock %}

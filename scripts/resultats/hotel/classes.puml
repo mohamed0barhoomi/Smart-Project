@@ -1,0 +1,51 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Client {
+  - id : int
+  - nom : String
+  - email : String
+  + rechercher(type : String, dateArrivée : Date, dateDépart : Date) : List<Chambre>
+}
+class Receptionniste {
+  - id : int
+  - nom : String
+  + checkIn(reservation : Reservation) : void
+  + checkOut(reservation : Reservation) : void
+  + editerFacture(facture : Facture) : void
+}
+class Directeur {
+  - id : int
+  - nom : String
+  + definirTarif(chambre : Chambre, tarif : float) : void
+  + suivreOccupation(date : Date) : float
+}
+class Chambre {
+  - numero : String
+  - type : String
+  - capacite : int
+  - tarif : float
+  + miseAJourTarif(nouveauTarif : float) : void
+}
+class Reservation {
+  - id : int
+  - dateArrivee : Date
+  - dateDepart : Date
+  - nombrePersonnes : int
+  - statut : String
+  - client : Client
+  + modifier(dateArrivee : Date, dateDepart : Date, nombrePersonnes : int) : void
+  + annuler() : void
+}
+class Facture {
+  - id : int
+  - montant : float
+  - dateEmission : Date
+  - reservation : Reservation
+  + calculerMontant() : float
+}
+Client "1" -- "0..*" Reservation : effectue
+Reservation "1" -- "1" Chambre : concernée
+Reservation "1" -- "1" Facture : produit
+Receptionniste "0..*" -- "0..*" Reservation : gère
+Directeur "0..*" -- "0..*" Chambre : définit
+@enduml

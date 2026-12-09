@@ -1,0 +1,29 @@
+Pipeline IA — prompts v2.1.0 — jar PlantUML : OK
+
+=== bibliotheque ===
+  OK  (12.9 s)
+   - PlantUML cas d'utilisation : compile
+   - PlantUML classes : compile
+   - 10 BF, 4 BNF, 10 cas, 5 classes
+   - cohérence : OK
+=== ecommerce ===
+[Groq] échec avec openai/gpt-oss-20b -> ('Connection aborted.', ConnectionResetError(10054, 'Une connexion existante a dû être fermée par l’hôte distant', None, 10054, None))
+[Groq] échec avec openai/gpt-oss-120b -> HTTPSConnectionPool(host='api.groq.com', port=443): Max retries exceeded with url: /openai/v1/chat/completions (Caused by NameResolutionError("HTTPSConnection(host='api.groq.com', port=443): Failed to resolve 'api.groq.com' ([Errno 11001] getaddrinfo failed)"))
+[Groq] échec avec qwen/qwen3.8-27b -> HTTPSConnectionPool(host='api.groq.com', port=443): Max retries exceeded with url: /openai/v1/chat/completions (Caused by NameResolutionError("HTTPSConnection(host='api.groq.com', port=443): Failed to resolve 'api.groq.com' ([Errno 11001] getaddrinfo failed)"))
+  ÉCHEC (27.3 s)
+   - ÉCHEC ErreurLLM: Aucun modèle n'a répondu. openai/gpt-oss-20b : ('Connection aborted.', ConnectionResetError(10054, 'Une connexion existante a dû être fermée par l’hôte distant', None, 10054, None)) | openai/gpt-oss-120b : HTTPSConnectionPool(host='api.groq.com', port=443): Max retries exceeded with url: /openai/v1/chat/completions (Caused by NameResolutionError("HTTPSConnection(host='api.groq.com', port=443): Failed to resolve 'api.groq.com' ([Errno 11001] getaddrinfo failed)")) | qwen/qwen3.8-27b : HTTPSConnectionPool(host='api.groq.com', port=443): Max retries exceeded with url: /openai/v1/chat/completions (Caused by NameResolutionError("HTTPSConnection(host='api.groq.com', port=443): Failed to resolve 'api.groq.com' ([Errno 11001] getaddrinfo failed)"))
+=== hotel ===
+  OK  (7.9 s)
+   - PlantUML cas d'utilisation : compile
+   - PlantUML classes : compile
+   - 10 BF, 3 BNF, 10 cas, 6 classes
+   - cohérence : OK
+=== vague ===
+  OK  (0.7 s)
+   - clarification demandée (4 questions)
+   ? Quel est le secteur d'activité de votre entreprise ?
+   ? Quel problème spécifique l'application doit-elle résoudre ?
+   ? Qui sont les utilisateurs principaux (employés, clients, partenaires) ?
+   ? Quelles sont les 3 à 5 fonctionnalités clés attendues ?
+
+Résultat : 3/4 prompts conformes

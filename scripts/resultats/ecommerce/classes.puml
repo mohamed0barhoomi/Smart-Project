@@ -1,0 +1,69 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Produit {
+  - id : int
+  - nom : String
+  - description : String
+  - prix : float
+  - taille : String
+  - couleur : String
+  - quantite : int
+  + mettreAJour(details : String) : void
+  + ajusterQuantite(delta : int) : void
+}
+class Panier {
+  - id : int
+  - clientId : int
+  - articles : List<Produit>
+  + ajouterArticle(produit : Produit) : void
+  + supprimerArticle(produit : Produit) : void
+}
+class Commande {
+  - id : int
+  - clientId : int
+  - articles : List<Produit>
+  - date : DateTime
+  - statut : String
+  - modePaiement : String
+  + payerParCarte(details : String) : boolean
+  + annuler() : void
+}
+class Livraison {
+  - id : int
+  - commandeId : int
+  - etat : String
+  - dateLivraison : DateTime
+  + mettreAJourEtat(nouvelEtat : String) : void
+}
+class Client {
+  - id : int
+  - nom : String
+  - email : String
+  + parcourirCatalogue() : List<Produit>
+  + filtrerParTaille(taille : String) : List<Produit>
+  + filtrerParCouleur(couleur : String) : List<Produit>
+  + ajouterAuPanier(produit : Produit) : void
+  + passerCommande() : Commande
+  + payerCommande(commande : Commande) : boolean
+  + suivreLivraison(commande : Commande) : Livraison
+  + retournerArticle(commande : Commande) : void
+}
+class GestionnaireStock {
+  - id : int
+  - nom : String
+  + mettreAJourProduit(produit : Produit) : void
+  + mettreAJourQuantite(produit : Produit, quantite : int) : void
+}
+class Administrateur {
+  - id : int
+  - nom : String
+  + consulterStatistiquesVentes() : String
+}
+Client "1" -- "0..1" Panier : possede
+Client "1" -- "0..*" Commande : passe
+Commande "1" -- "0..1" Livraison : estLivreePar
+Panier "0..*" -- "1" Produit : contient
+Commande "0..*" -- "1" Produit : contient
+GestionnaireStock "0..*" -- "0..*" Produit : gère
+Administrateur "0..*" -- "0..*" Commande : analyse
+@enduml

@@ -1,0 +1,497 @@
+{
+  "usecase": {
+    "acteurs": [
+      "Client",
+      "GestionnaireStock",
+      "Administrateur"
+    ],
+    "cas": [
+      {
+        "id": "UC1",
+        "nom": "Parcourir le catalogue de produits",
+        "acteurs": [
+          "Client"
+        ],
+        "besoins": [
+          "BF1"
+        ]
+      },
+      {
+        "id": "UC2",
+        "nom": "Filtrer les produits par taille",
+        "acteurs": [
+          "Client"
+        ],
+        "besoins": [
+          "BF2"
+        ]
+      },
+      {
+        "id": "UC3",
+        "nom": "Filtrer les produits par couleur",
+        "acteurs": [
+          "Client"
+        ],
+        "besoins": [
+          "BF3"
+        ]
+      },
+      {
+        "id": "UC4",
+        "nom": "Ajouter un article au panier",
+        "acteurs": [
+          "Client"
+        ],
+        "besoins": [
+          "BF4"
+        ]
+      },
+      {
+        "id": "UC5",
+        "nom": "Passer une commande",
+        "acteurs": [
+          "Client"
+        ],
+        "besoins": [
+          "BF5"
+        ]
+      },
+      {
+        "id": "UC6",
+        "nom": "Payer par carte bancaire",
+        "acteurs": [
+          "Client"
+        ],
+        "besoins": [
+          "BF6"
+        ]
+      },
+      {
+        "id": "UC7",
+        "nom": "Suivre la livraison d’une commande",
+        "acteurs": [
+          "Client"
+        ],
+        "besoins": [
+          "BF7"
+        ]
+      },
+      {
+        "id": "UC8",
+        "nom": "Retourner un article sous 30 jours",
+        "acteurs": [
+          "Client"
+        ],
+        "besoins": [
+          "BF8"
+        ]
+      },
+      {
+        "id": "UC9",
+        "nom": "Mettre à jour les produits",
+        "acteurs": [
+          "GestionnaireStock"
+        ],
+        "besoins": [
+          "BF9"
+        ]
+      },
+      {
+        "id": "UC10",
+        "nom": "Mettre à jour les quantités de stock",
+        "acteurs": [
+          "GestionnaireStock"
+        ],
+        "besoins": [
+          "BF10"
+        ]
+      },
+      {
+        "id": "UC11",
+        "nom": "Consulter les statistiques de ventes",
+        "acteurs": [
+          "Administrateur"
+        ],
+        "besoins": [
+          "BF11"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "de": "UC2",
+        "vers": "UC1",
+        "type": "include"
+      },
+      {
+        "de": "UC3",
+        "vers": "UC1",
+        "type": "include"
+      },
+      {
+        "de": "UC6",
+        "vers": "UC5",
+        "type": "include"
+      },
+      {
+        "de": "UC8",
+        "vers": "UC5",
+        "type": "extend"
+      }
+    ]
+  },
+  "classes": {
+    "classes": [
+      {
+        "nom": "Produit",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "nom",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "description",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "prix",
+            "type": "float",
+            "visibilite": "-"
+          },
+          {
+            "nom": "taille",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "couleur",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "quantite",
+            "type": "int",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "mettreAJour",
+            "parametres": "details : String",
+            "retour": "void",
+            "visibilite": "+"
+          },
+          {
+            "nom": "ajusterQuantite",
+            "parametres": "delta : int",
+            "retour": "void",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Panier",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "clientId",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "articles",
+            "type": "List<Produit>",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "ajouterArticle",
+            "parametres": "produit : Produit",
+            "retour": "void",
+            "visibilite": "+"
+          },
+          {
+            "nom": "supprimerArticle",
+            "parametres": "produit : Produit",
+            "retour": "void",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Commande",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "clientId",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "articles",
+            "type": "List<Produit>",
+            "visibilite": "-"
+          },
+          {
+            "nom": "date",
+            "type": "DateTime",
+            "visibilite": "-"
+          },
+          {
+            "nom": "statut",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "modePaiement",
+            "type": "String",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "payerParCarte",
+            "parametres": "details : String",
+            "retour": "boolean",
+            "visibilite": "+"
+          },
+          {
+            "nom": "annuler",
+            "parametres": "",
+            "retour": "void",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Livraison",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "commandeId",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "etat",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "dateLivraison",
+            "type": "DateTime",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "mettreAJourEtat",
+            "parametres": "nouvelEtat : String",
+            "retour": "void",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Client",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "nom",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "email",
+            "type": "String",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "parcourirCatalogue",
+            "parametres": "",
+            "retour": "List<Produit>",
+            "visibilite": "+"
+          },
+          {
+            "nom": "filtrerParTaille",
+            "parametres": "taille : String",
+            "retour": "List<Produit>",
+            "visibilite": "+"
+          },
+          {
+            "nom": "filtrerParCouleur",
+            "parametres": "couleur : String",
+            "retour": "List<Produit>",
+            "visibilite": "+"
+          },
+          {
+            "nom": "ajouterAuPanier",
+            "parametres": "produit : Produit",
+            "retour": "void",
+            "visibilite": "+"
+          },
+          {
+            "nom": "passerCommande",
+            "parametres": "",
+            "retour": "Commande",
+            "visibilite": "+"
+          },
+          {
+            "nom": "payerCommande",
+            "parametres": "commande : Commande",
+            "retour": "boolean",
+            "visibilite": "+"
+          },
+          {
+            "nom": "suivreLivraison",
+            "parametres": "commande : Commande",
+            "retour": "Livraison",
+            "visibilite": "+"
+          },
+          {
+            "nom": "retournerArticle",
+            "parametres": "commande : Commande",
+            "retour": "void",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "GestionnaireStock",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "nom",
+            "type": "String",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "mettreAJourProduit",
+            "parametres": "produit : Produit",
+            "retour": "void",
+            "visibilite": "+"
+          },
+          {
+            "nom": "mettreAJourQuantite",
+            "parametres": "produit : Produit, quantite : int",
+            "retour": "void",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Administrateur",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "nom",
+            "type": "String",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "consulterStatistiquesVentes",
+            "parametres": "",
+            "retour": "String",
+            "visibilite": "+"
+          }
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "de": "Client",
+        "vers": "Panier",
+        "type": "association",
+        "label": "possede",
+        "multiplicite_de": "1",
+        "multiplicite_vers": "0..1"
+      },
+      {
+        "de": "Client",
+        "vers": "Commande",
+        "type": "association",
+        "label": "passe",
+        "multiplicite_de": "1",
+        "multiplicite_vers": "0..*"
+      },
+      {
+        "de": "Commande",
+        "vers": "Livraison",
+        "type": "association",
+        "label": "estLivreePar",
+        "multiplicite_de": "1",
+        "multiplicite_vers": "0..1"
+      },
+      {
+        "de": "Panier",
+        "vers": "Produit",
+        "type": "association",
+        "label": "contient",
+        "multiplicite_de": "0..*",
+        "multiplicite_vers": "1"
+      },
+      {
+        "de": "Commande",
+        "vers": "Produit",
+        "type": "association",
+        "label": "contient",
+        "multiplicite_de": "0..*",
+        "multiplicite_vers": "1"
+      },
+      {
+        "de": "GestionnaireStock",
+        "vers": "Produit",
+        "type": "association",
+        "label": "gère",
+        "multiplicite_de": "0..*",
+        "multiplicite_vers": "0..*"
+      },
+      {
+        "de": "Administrateur",
+        "vers": "Commande",
+        "type": "association",
+        "label": "analyse",
+        "multiplicite_de": "0..*",
+        "multiplicite_vers": "0..*"
+      }
+    ]
+  }
+}

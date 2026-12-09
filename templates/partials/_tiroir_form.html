@@ -1,0 +1,15 @@
+{% load ui %}{# Formulaire de création / modification affiché dans le tiroir (fetch avec X-Fragment). Variables : form, titre_tiroir, libelle_envoi #}
+<form method="post" action="{{ request.get_full_path }}" class="tiroir-form" novalidate>
+    {% csrf_token %}
+    <header class="tiroir-tete">
+        <h2 id="tiroir-titre">{{ titre_tiroir }}</h2>
+        <button type="button" class="btn btn-ghost btn-icone-seul" data-tiroir-fermer aria-label="Fermer">{% icone "x" 18 %}</button>
+    </header>
+    <div class="tiroir-corps">
+        {% include "partials/form_fields.html" %}
+    </div>
+    <footer class="tiroir-pied">
+        <button type="button" class="btn" data-tiroir-fermer>Annuler</button>
+        <button type="submit" class="btn btn-primary">{{ libelle_envoi|default:"Enregistrer" }}</button>
+    </footer>
+</form>

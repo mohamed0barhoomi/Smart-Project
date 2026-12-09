@@ -1,0 +1,48 @@
+{% load recherche ui %}{# Fragment des résultats de la recherche globale #}
+{% include "partials/_chips.html" %}
+{% if projets %}
+<h2 class="section-title">Projets</h2>
+<div class="project-grid">
+    {% for p in projets %}
+    <a href="{% url 'projet_detail' p.pk %}" class="card project-card"><h3>{{ p.nom|surligner:filtre.q.value }}</h3>
+        <p>{{ p.description|default:"Pas encore de description."|truncatechars:120|surligner:filtre.q.value }}</p></a>
+    {% endfor %}
+</div>
+{% endif %}
+
+<h2 class="section-title">Besoins</h2>
+{% if besoins %}
+<div class="card">
+    <table class="table">
+        <tbody>
+        {% for b in besoins %}
+            <tr>
+                <td style="width: 90px;"><span class="tag {% if b.type_besoin == 'F' %}tag-f{% else %}tag-nf{% endif %}">{{ b.code }}</span></td>
+                <td>
+                    <a href="{% url 'besoin_detail' b.projet.pk b.pk %}" class="cell-title">{{ b.titre|surligner:filtre.q.value }}</a>
+                    <div class="cell-sub">{{ b.projet.nom }}{% if b.categorie %} · <span class="badge badge-cat-{{ b.categorie }}">{{ b.get_categorie_display }}</span>{% endif %}</div>
+                    {% if b.description %}<div class="cell-sub">{{ b.description|truncatechars:110|surligner:filtre.q.value }}</div>{% endif %}
+                </td>
+                <td style="width: 110px;"><span class="priority priority-{{ b.priorite }}">{{ b.get_priorite_display }}</span></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include "partials/pagination.html" %}
+{% elif filtre_actif %}
+<div class="empty"><h3>Aucun résultat</h3><p>Aucun besoin ne correspond à votre recherche.</p>
+    <a href="{{ url_effacer }}" class="btn" data-frag data-effacer>Tout effacer</a></div>
+{% else %}
+<div class="empty"><h3>Lancez une recherche</h3><p>Saisissez un mot-clé ou choisissez des filtres.</p></div>
+{% endif %}
+
+{% if diagrammes %}
+<h2 class="section-title">Diagrammes</h2>
+<div class="card"><table class="table"><tbody>
+    {% for d in diagrammes %}
+    <tr><td><a href="{% url 'diagramme_detail' d.projet.pk d.pk %}" class="cell-title">{{ d.titre|surligner:filtre.q.value }}</a>
+        <div class="cell-sub">{{ d.projet.nom }} · {{ d.get_type_diagramme_display }}</div></td></tr>
+    {% endfor %}
+</tbody></table></div>
+{% endif %}

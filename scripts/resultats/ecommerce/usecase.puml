@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "Client"
+actor "GestionnaireStock"
+actor "Administrateur"
+rectangle "Boutique en ligne" {
+  usecase "Parcourir le catalogue de produits" as UC1
+  usecase "Filtrer les produits par taille" as UC2
+  usecase "Filtrer les produits par couleur" as UC3
+  usecase "Ajouter un article au panier" as UC4
+  usecase "Passer une commande" as UC5
+  usecase "Payer par carte bancaire" as UC6
+  usecase "Suivre la livraison d’une commande" as UC7
+  usecase "Retourner un article sous 30 jours" as UC8
+  usecase "Mettre à jour les produits" as UC9
+  usecase "Mettre à jour les quantités de stock" as UC10
+  usecase "Consulter les statistiques de ventes" as UC11
+}
+"Client" --> UC1
+"Client" --> UC2
+"Client" --> UC3
+"Client" --> UC4
+"Client" --> UC5
+"Client" --> UC6
+"Client" --> UC7
+"Client" --> UC8
+"GestionnaireStock" --> UC9
+"GestionnaireStock" --> UC10
+"Administrateur" --> UC11
+UC2 ..> UC1 : <<include>>
+UC3 ..> UC1 : <<include>>
+UC6 ..> UC5 : <<include>>
+UC8 ..> UC5 : <<extend>>
+@enduml

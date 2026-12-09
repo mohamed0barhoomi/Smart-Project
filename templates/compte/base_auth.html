@@ -1,12 +1,16 @@
 {% extends "base.html" %}
+{% load ui %}
 
 {# On remplace tout le bloc "body" : pas de barre latérale sur les pages de connexion #}
 {% block body %}
 <div class="auth">
-    <section class="auth-form">
+    <main class="auth-form" id="contenu">
+        <button type="button" class="btn btn-ghost btn-icone btn-theme auth-theme" aria-label="Basculer entre thème clair et sombre">
+            <span class="theme-lune">{% icone "lune" 18 %}</span><span class="theme-soleil" hidden>{% icone "soleil" 18 %}</span>
+        </button>
         <div class="brand">{% include "partials/logo.html" %} SmartProjects</div>
         {% block auth_content %}{% endblock %}
-    </section>
+    </main>
 
     {# Illustration : un petit diagramme de classes dessiné en HTML/CSS #}
     <section class="auth-visual">

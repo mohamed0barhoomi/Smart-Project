@@ -1,17 +1,18 @@
 {% extends "base.html" %}
+{% load ui %}
 {% block title %}Diagrammes · {{ projet.nom }}{% endblock %}
 
-{% block breadcrumb %}{% with section="diagrammes" %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
+{% block breadcrumb %}{% with section="Diagrammes" %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
 
 {% block content %}
 <div class="page-header">
     <div>
         <h1>Diagrammes</h1>
-        <p>Diagrammes UML du projet, modifiables en PlantUML.</p>
+        <p>Diagrammes UML du projet, modifiables visuellement.</p>
     </div>
     <div class="actions">
-        <a href="{% url 'diagramme_create' projet.pk %}?type=usecase" class="btn">Nouveau cas d'utilisation</a>
-        <a href="{% url 'diagramme_create' projet.pk %}?type=classe" class="btn btn-primary">Nouveau diagramme de classes</a>
+        <a href="{% url 'diagramme_create' projet.pk %}?type=usecase" class="btn">{% icone "plus" 15 %} Cas d'utilisation</a>
+        <a href="{% url 'diagramme_create' projet.pk %}?type=classe" class="btn btn-primary">{% icone "plus" 15 %} Diagramme de classes</a>
     </div>
 </div>
 
@@ -19,31 +20,32 @@
 <div class="diagram-grid">
     {% for d in diagrammes %}
     <div class="card">
-        <a href="{% url 'diagramme_detail' projet.pk d.pk %}" class="diagram-thumb">
-            <img src="{{ d.image_url }}" alt="{{ d.titre }}" loading="lazy">
+        {# Vignette : skeleton pendant le rendu, repli plantuml.com, puis erreur avec « Réessayer » (static/js/app.js) #}
+        <a href="{% url 'diagramme_update' projet.pk d.pk %}" class="diagram-thumb" data-src="{% url 'diagramme_export' projet.pk d.pk 'svg' %}?inline=1" data-fallback="{{ d.image_url }}" aria-label="Ouvrir {{ d.titre }}">
+            <div class="skeleton" aria-hidden="true"></div>
+            <img alt="{{ d.titre }}">
         </a>
         <div class="card-body" style="padding: 14px 16px;">
-            <div style="display: flex; justify-content: space-between; gap: 10px; align-items: start;">
+            <div class="carte-tete">
                 <div>
-                    <a href="{% url 'diagramme_detail' projet.pk d.pk %}" class="cell-title">{{ d.titre }}</a>
-                    <div class="cell-sub">{{ d.get_type_diagramme_display }}</div>
+                    <a href="{% url 'diagramme_update' projet.pk d.pk %}" class="cell-title">{{ d.titre }}</a>
+                    <div class="cell-sub">{{ d.get_type_diagramme_display }}{% if d.source == "ia" %} · <span class="tag tag-ia">IA</span>{% endif %}</div>
                 </div>
-                {% if d.source == "ia" %}<span class="tag tag-ia">IA</span>{% endif %}
-            </div>
-            <div class="actions" style="margin-top: 12px;">
-                <a href="{% url 'diagramme_detail' projet.pk d.pk %}" class="btn btn-sm">Voir</a>
-                <a href="{% url 'diagramme_update' projet.pk d.pk %}" class="btn btn-sm">Modifier</a>
-                <a href="{% url 'diagramme_delete' projet.pk d.pk %}" class="btn btn-sm">Supprimer</a>
+                <div class="menu-actions" data-menu>
+                    <button type="button" class="btn btn-icone-seul btn-ghost" data-menu-bouton aria-haspopup="menu" aria-expanded="false" aria-label="Actions pour {{ d.titre }}" title="Actions">{% icone "ellipsis" 16 %}</button>
+                    <div class="menu-liste" role="menu" hidden>
+                        <a role="menuitem" href="{% url 'diagramme_update' projet.pk d.pk %}">{% icone "crayon" 15 %} Modifier</a>
+                        <a role="menuitem" href="{% url 'diagramme_detail' projet.pk d.pk %}">{% icone "eye" 15 %} Voir</a>
+                        <a role="menuitem" class="danger" href="{% url 'diagramme_delete' projet.pk d.pk %}" data-supprimer="{% url 'diagramme_delete' projet.pk d.pk %}" data-annulable data-ligne=".card" data-nom="Diagramme" data-titre="Supprimer ce diagramme ?" data-confirm="« {{ d.titre }} » et son historique de versions seront définitivement supprimés.">{% icone "corbeille" 15 %} Supprimer</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
     {% endfor %}
 </div>
 {% else %}
-<div class="empty">
-    <h3>Aucun diagramme</h3>
-    <p>Décrivez le projet dans le chat puis cliquez sur « Générer », ou créez un diagramme vous-même.</p>
-    <a href="{% url 'chat' projet.pk %}" class="btn btn-primary">Aller au chat</a>
-</div>
+{% url 'chat' projet.pk as url_chat %}{% url 'diagramme_create' projet.pk as url_nouveau %}
+{% include "partials/etat_vide.html" with titre="Aucun diagramme" texte="Décrivez le projet dans le chat puis cliquez sur « Générer », ou créez un diagramme vous-même." cta_url=url_chat cta_label="Aller au chat" cta2_url=url_nouveau cta2_label="Créer un diagramme" %}
 {% endif %}
 {% endblock %}

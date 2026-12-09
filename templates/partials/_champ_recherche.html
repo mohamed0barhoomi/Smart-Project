@@ -1,0 +1,6 @@
+{% load ui %}{# Champ de recherche instantanée. Variables : valeur, placeholder #}
+<div class="rech-champ">
+    {% icone "search" 16 %}
+    <input type="search" name="q" value="{{ valeur|default:'' }}" placeholder="{{ placeholder }}" aria-label="{{ placeholder }}" autocomplete="off" spellcheck="false">
+    <span class="rech-charge" aria-hidden="true"></span>
+</div>

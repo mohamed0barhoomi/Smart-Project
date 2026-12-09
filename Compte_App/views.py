@@ -9,7 +9,7 @@ from .forms import InscriptionForm
 class InscriptionView(CreateView):
     form_class = InscriptionForm
     template_name = "compte/inscription.html"
-    success_url = reverse_lazy("projet_list")
+    success_url = reverse_lazy("dashboard")
 
     def form_valid(self, form):
         # form_valid est appelée quand le formulaire est correct.

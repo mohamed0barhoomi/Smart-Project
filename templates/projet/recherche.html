@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load recherche ui %}
+{% block title %}Recherche{% endblock %}
+
+{% block breadcrumb %}<nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="{% url 'dashboard' %}">Accueil</a></li><li aria-current="page">Recherche</li></ol></nav>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Recherche</h1>
+        <p>Dans tous vos projets : besoins fonctionnels et non fonctionnels, projets et diagrammes.</p>
+    </div>
+</div>
+
+<form method="get" action="{% url 'recherche' %}" class="rech" role="search" aria-label="Recherche globale" data-instantane data-cible="#resultats">
+    <div class="rech-barre">
+        {% include "partials/_champ_recherche.html" with valeur=filtre.q.value placeholder="Rechercher dans tous vos projets…" %}
+        <label class="rech-tri"><span class="sr-only">Tri</span>
+            <select name="tri" aria-label="Tri">{% for v, l in filtre.fields.tri.choices %}<option value="{{ v }}" {% if filtre.tri.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+        </label>
+        <details class="rech-filtres" {% if chips %}open{% endif %}>
+            <summary class="btn">{% icone "sliders-horizontal" 15 %} Filtres{% if chips %} <span class="count">{{ chips|length }}</span>{% endif %}</summary>
+            <div class="rech-panneau">
+                <label>Projet
+                    <input type="search" name="projet" value="{{ filtre.projet.value|default:'' }}" placeholder="Nom du projet" autocomplete="off">
+                </label>
+                <label>Type
+                    <select name="type">{% for v, l in filtre.fields.type.choices %}<option value="{{ v }}" {% if filtre.type.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+                </label>
+                <label>Catégorie (BNF)
+                    <select name="categorie">{% for v, l in filtre.fields.categorie.choices %}<option value="{{ v }}" {% if filtre.categorie.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+                </label>
+                <label>Priorité
+                    <select name="priorite">{% for v, l in filtre.fields.priorite.choices %}<option value="{{ v }}" {% if filtre.priorite.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+                </label>
+                {% include "partials/filtre_dates.html" %}
+            </div>
+        </details>
+        <noscript><button type="submit" class="btn btn-primary">Rechercher</button></noscript>
+    </div>
+    {% for e in filtre.au.errors %}<div class="field-error" role="alert">{{ e }}</div>{% endfor %}
+</form>
+
+<div id="resultats" class="resultats" aria-live="polite" aria-busy="false">
+    {% include "projet/_recherche_resultats.html" %}
+</div>
+{% endblock %}

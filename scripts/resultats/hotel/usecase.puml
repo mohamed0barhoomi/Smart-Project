@@ -1,0 +1,40 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "Client"
+actor "Receptionniste"
+actor "Directeur"
+rectangle "Réservation d'hôtel" {
+  usecase "Rechercher des chambres" as UC1
+  usecase "Réserver une chambre" as UC2
+  usecase "Modifier une réservation" as UC3
+  usecase "Annuler une réservation" as UC4
+  usecase "Effectuer le check‑in" as UC5
+  usecase "Effectuer le check‑out" as UC6
+  usecase "Éditer la facture" as UC7
+  usecase "Définir les tarifs" as UC8
+  usecase "Suivre le taux d’occupation" as UC9
+  usecase "Accéder au système depuis mobile" as UC10
+}
+"Client" --> UC1
+"Client" --> UC2
+"Client" --> UC3
+"Client" --> UC4
+"Receptionniste" --> UC5
+"Receptionniste" --> UC6
+"Receptionniste" --> UC7
+"Directeur" --> UC8
+"Directeur" --> UC9
+"Client" --> UC10
+"Receptionniste" --> UC10
+"Directeur" --> UC10
+UC10 ..> UC1 : <<extend>>
+UC10 ..> UC2 : <<extend>>
+UC10 ..> UC3 : <<extend>>
+UC10 ..> UC4 : <<extend>>
+UC10 ..> UC5 : <<extend>>
+UC10 ..> UC6 : <<extend>>
+UC10 ..> UC7 : <<extend>>
+UC10 ..> UC8 : <<extend>>
+UC10 ..> UC9 : <<extend>>
+@enduml

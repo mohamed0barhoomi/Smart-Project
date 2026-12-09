@@ -1,0 +1,33 @@
+{% load recherche ui %}{# Fragment renvoyé à la recherche instantanée (et inclus dans la page complète) #}
+{% include "partials/_chips.html" %}
+<p class="resultats-compte" role="status">{{ page_obj.paginator.count }} projet{{ page_obj.paginator.count|pluralize }}{% if filtre_actif %} correspondant{{ page_obj.paginator.count|pluralize }}{% endif %}</p>
+{% if projets %}
+<div class="project-grid">
+    {% for projet_item in projets %}
+    <article class="card project-card">
+        <div class="carte-tete">
+            <h3><a href="{% url 'projet_detail' projet_item.pk %}" class="carte-lien">{{ projet_item.nom|surligner:filtre.q.value }}</a></h3>
+            <div class="menu-actions" data-menu>
+                <button type="button" class="btn btn-icone-seul btn-ghost" data-menu-bouton aria-haspopup="menu" aria-expanded="false" aria-label="Actions pour {{ projet_item.nom }}" title="Actions">{% icone "ellipsis" 16 %}</button>
+                <div class="menu-liste" role="menu" hidden>
+                    <a role="menuitem" href="{% url 'projet_detail' projet_item.pk %}">{% icone "eye" 15 %} Ouvrir</a>
+                    <a role="menuitem" href="{% url 'projet_update' projet_item.pk %}" data-tiroir>{% icone "crayon" 15 %} Modifier</a>
+                    <a role="menuitem" class="danger" href="{% url 'projet_delete' projet_item.pk %}" data-supprimer="{% url 'projet_delete' projet_item.pk %}" data-titre="Supprimer ce projet ?" data-confirm="Le projet « {{ projet_item.nom }} » et tous ses besoins, diagrammes et messages seront définitivement supprimés.">{% icone "corbeille" 15 %} Supprimer</a>
+                </div>
+            </div>
+        </div>
+        <p>{{ projet_item.description|default:"Pas encore de description."|truncatechars:120|surligner:filtre.q.value }}</p>
+        <div class="project-meta">
+            <span>{{ projet_item.nb_besoins }} besoins · {{ projet_item.nb_diagrammes }} diagrammes</span>
+            <span>{{ projet_item.updated_at|il_y_a }}</span>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% include "partials/pagination.html" %}
+{% elif filtre_actif %}
+{% include "partials/etat_vide.html" with titre="Aucun résultat" texte="Aucun projet ne correspond à vos filtres." cta_url=url_effacer cta_label="Tout effacer" frag=True %}
+{% else %}
+{% url 'projet_create' as url_creation %}
+{% include "partials/etat_vide.html" with titre="Aucun projet pour l'instant" texte="Créez un projet puis décrivez-le dans le chat." cta_url=url_creation cta_label="Créer mon premier projet" %}
+{% endif %}

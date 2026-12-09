@@ -1,7 +1,11 @@
 {% extends "base.html" %}
+{% load ui %}
 {% block title %}Chat · {{ projet.nom }}{% endblock %}
 
-{% block breadcrumb %}{% with section="chat" %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
+{# Page Chat : Ctrl+K et « / » ne capturent pas la saisie #}
+{% block body_attrs %} data-sans-palette{% endblock %}
+
+{% block breadcrumb %}{% with section="Chat" %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
 
 {% block content %}
 <div class="chat-layout">
@@ -30,12 +34,12 @@
             {% csrf_token %}
             <textarea name="contenu" id="chat-input" rows="1" required
                       placeholder="Ex : Une application pour gérer les emprunts d'une bibliothèque universitaire…"></textarea>
-            <button type="submit" class="btn btn-primary" id="chat-send">Envoyer</button>
+            <button type="submit" class="btn btn-primary" id="chat-send">{% icone "etincelle" 15 %} Envoyer</button>
         </form>
         <div class="chat-hint">Entrée pour envoyer · Maj + Entrée pour aller à la ligne</div>
     </section>
 
-    <aside style="display: flex; flex-direction: column; gap: 14px;">
+    <aside style="display: flex; flex-direction: column; gap: 14px;" aria-label="Génération et conseils">
         <div class="card aside-card">
             <div class="card-body">
                 <h3>Générer l'analyse</h3>
@@ -53,6 +57,16 @@
                         {% if nb_besoins or nb_diagrammes %}Régénérer{% else %}Générer{% endif %}
                     </button>
                 </form>
+                {# Barre de progression, affichée par le JavaScript pendant la génération #}
+                {# Erreur de génération : message clair + bouton « Réessayer » #}
+                <div class="etat-erreur" id="generation-erreur" role="alert" hidden>
+                    <p id="generation-erreur-texte"></p>
+                    <button type="button" class="btn btn-sm" id="generation-reessayer">{% icone "actualiser" 14 %} Réessayer</button>
+                </div>
+                <div id="progression" hidden aria-live="polite">
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="progression-barre"></div></div>
+                    <p class="small" id="progression-texte">Démarrage…</p>
+                </div>
                 {% if nb_besoins or nb_diagrammes %}
                     <p class="small muted">Une nouvelle génération remplace les éléments générés par l'IA.
                         Ceux que vous avez ajoutés à la main sont conservés.</p>
@@ -75,7 +89,8 @@
 
         {% if liste_messages %}
         <form method="post" action="{% url 'vider_chat' projet.pk %}"
-              onsubmit="return confirm('Effacer toute la conversation ?');">
+              data-titre="Effacer la conversation ?" data-bouton="Effacer"
+              data-confirm="Tous les messages de ce projet seront supprimés. Les besoins et diagrammes déjà générés sont conservés.">
             {% csrf_token %}
             <button type="submit" class="link-button">Effacer la conversation</button>
         </form>
@@ -134,6 +149,50 @@
         zone.scrollTop = zone.scrollHeight;
         champ.readOnly = true;   // readOnly et pas disabled : un champ disabled n'est pas envoyé
     });
-    attente(document.getElementById("generer-form"), "Génération en cours…");
+
+    // 6) Génération en arrière-plan avec progression (« Analyse… », « Génération des besoins… »).
+    //    Sans JavaScript, le formulaire reste un simple POST classique (même résultat, sans barre).
+    const formGenerer = document.getElementById("generer-form");
+    formGenerer.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const bouton = formGenerer.querySelector("button");
+        const bloc = document.getElementById("progression");
+        const barre = document.getElementById("progression-barre");
+        const texte = document.getElementById("progression-texte");
+        const blocErreur = document.getElementById("generation-erreur");
+        blocErreur.hidden = true;
+        barre.style.width = "0%";
+        bouton.disabled = true;
+        bloc.hidden = false;
+        const donnees = new FormData(formGenerer);
+        donnees.append("async", "1");
+        try {
+            const rep = await fetch(formGenerer.action, {method: "POST", body: donnees});
+            const lancement = await rep.json();
+            if (!rep.ok) throw new Error(lancement.erreur || "Impossible de lancer la génération");
+            const url = "{% url 'chat' projet.pk %}generer/statut/" + lancement.id + "/";
+            while (true) {
+                await new Promise(r => setTimeout(r, 1000));
+                const etat = await (await fetch(url)).json();
+                barre.style.width = etat.pourcentage + "%";
+                bloc.querySelector(".progress").setAttribute("aria-valuenow", etat.pourcentage);
+                texte.textContent = etat.message;
+                if (etat.statut !== "en_cours") {
+                    // Cette URL crée les messages flash (succès, avertissements, erreur) puis redirige
+                    window.location.href = etat.suite;
+                    return;
+                }
+            }
+        } catch (err) {
+            bloc.hidden = true;
+            document.getElementById("generation-erreur-texte").textContent = err.message || "La génération a échoué.";
+            blocErreur.hidden = false;
+            bouton.disabled = false;
+            if (window.notifier) window.notifier("La génération a échoué.", "error");
+        }
+    });
+    document.getElementById("generation-reessayer").addEventListener("click", function () {
+        formGenerer.requestSubmit();
+    });
 </script>
 {% endblock %}

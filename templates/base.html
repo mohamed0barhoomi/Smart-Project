@@ -1,60 +1,96 @@
-{% load static %}
+{% load static ui %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}SmartProjects{% endblock %} · SmartProjects</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    {# Thème appliqué avant le premier affichage (évite le flash blanc) : préférence mémorisée, sinon celle du système #}
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('sp-theme');
+                if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+    {# Inter est hébergée localement (static/vendor/inter/, @font-face dans style.css) : aucune ressource externe #}
+    <link rel="preload" href="{% static 'vendor/inter/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
     {# {% static %} construit le bon chemin vers le dossier static/ #}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block head_extra %}{% endblock %}
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5c4a'/%3E%3Cpath d='M9 11h9v4H9zM14 19h9v4h-9z' fill='%23fff'/%3E%3C/svg%3E">
 </head>
-<body>
+<body class="{% block page_class %}{% endblock %}" data-url-palette="{% url 'palette_recherche' %}"{% block body_attrs %}{% endblock %}>
 {% comment %} ------------------------------------------------------------------
    HÉRITAGE DE TEMPLATES :
    Chaque page commence par {% extends "base.html" %} et ne remplit
-   que les {% block ... %}. La barre latérale et le <head> sont ainsi
-   écrits une seule fois, ici.
+   que les {% block ... %}. La barre latérale, l'en-tête, les toasts et la
+   fenêtre de confirmation sont écrits une seule fois, ici.
    ------------------------------------------------------------------ {% endcomment %}
 {% block body %}
-<div class="layout">
+<a href="#contenu" class="skip-link">Aller au contenu</a>
+<div class="app" id="app">
+    <script>
+        try { document.getElementById('app').setAttribute('data-sidebar', localStorage.getItem('sp-sidebar') === 'collapsed' ? 'collapsed' : 'open'); } catch (e) {}
+    </script>
 
-    <aside class="sidebar">
-        <a href="{% url 'projet_list' %}" class="brand">
-            {% include "partials/logo.html" %}
-            SmartProjects
-        </a>
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+        <div class="sidebar-tete">
+            <a href="{% url 'dashboard' %}" class="brand">
+                {% include "partials/logo.html" %}
+                <span class="brand-nom">SmartProjects</span>
+            </a>
+            <button type="button" class="btn btn-ghost btn-icone bouton-replier" id="btn-replier" aria-label="Replier le menu" aria-expanded="true" title="Replier / déplier le menu">
+                {% icone "replier" 18 %}
+            </button>
+        </div>
 
-        <nav class="nav-section">
+        <nav class="nav-section" aria-label="Espace">
             <div class="nav-label">Espace</div>
-            <a href="{% url 'projet_list' %}" class="nav-link {% if not projet %}active{% endif %}">Mes projets</a>
-            <a href="{% url 'projet_create' %}" class="nav-link">Nouveau projet</a>
+            <a href="{% url 'dashboard' %}" class="nav-link" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %} title="Tableau de bord">
+                {% icone "home" %}<span class="nav-text">Tableau de bord</span>
+            </a>
+            <a href="{% url 'projet_list' %}" class="nav-link" {% if request.resolver_match.url_name == 'projet_list' %}aria-current="page"{% endif %} title="Mes projets">
+                {% icone "dossier" %}<span class="nav-text">Mes projets</span>
+            </a>
+            <a href="{% url 'projet_create' %}" class="nav-link" {% if request.resolver_match.url_name == 'projet_create' %}aria-current="page"{% endif %} title="Nouveau projet">
+                {% icone "plus" %}<span class="nav-text">Nouveau projet</span>
+            </a>
         </nav>
 
         {# Ce bloc n'apparaît que si la page concerne un projet #}
         {% if projet %}
-        <nav class="nav-section">
+        <nav class="nav-section" aria-label="Projet">
             <div class="nav-label">Projet</div>
             <div class="nav-project-name" title="{{ projet.nom }}">{{ projet.nom }}</div>
-            <a href="{% url 'projet_detail' projet.pk %}" class="nav-link {% if onglet == 'apercu' %}active{% endif %}">Aperçu</a>
-            <a href="{% url 'chat' projet.pk %}" class="nav-link {% if onglet == 'chat' %}active{% endif %}">
-                Chat <span class="count">{{ projet.messages.count }}</span>
+            <a href="{% url 'projet_detail' projet.pk %}" class="nav-link" {% if onglet == 'apercu' %}aria-current="page"{% endif %} title="Aperçu">
+                {% icone "apercu" %}<span class="nav-text">Aperçu</span>
             </a>
-            <a href="{% url 'besoin_list' projet.pk %}" class="nav-link {% if onglet == 'besoins' %}active{% endif %}">
-                Besoins <span class="count">{{ projet.besoins.count }}</span>
+            <a href="{% url 'chat' projet.pk %}" class="nav-link" {% if onglet == 'chat' %}aria-current="page"{% endif %} title="Chat">
+                {% icone "chat" %}<span class="nav-text">Chat</span> <span class="count">{{ projet.messages.count }}</span>
             </a>
-            <a href="{% url 'diagramme_list' projet.pk %}" class="nav-link {% if onglet == 'diagrammes' %}active{% endif %}">
-                Diagrammes <span class="count">{{ projet.diagrammes.count }}</span>
+            <a href="{% url 'besoin_list' projet.pk %}" class="nav-link" {% if onglet == 'besoins' %}aria-current="page"{% endif %} title="Besoins">
+                {% icone "liste" %}<span class="nav-text">Besoins</span> <span class="count">{{ projet.besoins.count }}</span>
+            </a>
+            <a href="{% url 'diagramme_list' projet.pk %}" class="nav-link" {% if onglet == 'diagrammes' %}aria-current="page"{% endif %} title="Diagrammes">
+                {% icone "diagramme" %}<span class="nav-text">Diagrammes</span> <span class="count">{{ projet.diagrammes.count }}</span>
             </a>
         </nav>
         {% endif %}
 
+        <button type="button" class="palette-indice" data-palette title="Palette de commandes : navigation et actions rapides (Ctrl+K)" aria-label="Ouvrir la palette de commandes (Ctrl+K)">
+            {% icone "recherche" 15 %}<span class="nav-text"><kbd>Ctrl</kbd> <kbd>K</kbd> · Commandes</span>
+        </button>
         <div class="sidebar-footer">
-            <div class="user">
-                <span class="avatar">{{ user.username|first }}</span>
+            <div class="user" title="{{ user.username }}">
+                <span class="avatar" aria-hidden="true">{{ user.username|first }}</span>
                 <span>{{ user.username }}</span>
             </div>
+            <button type="button" class="btn btn-ghost btn-icone-seul" id="btn-theme" aria-label="Basculer entre thème clair et sombre" title="Thème clair / sombre">
+                <span class="theme-lune">{% icone "lune" 18 %}</span><span class="theme-soleil" hidden>{% icone "soleil" 18 %}</span>
+            </button>
             {# Depuis Django 5, la déconnexion doit se faire en POST #}
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
@@ -62,20 +98,52 @@
             </form>
         </div>
     </aside>
+    <div class="fond-menu" id="fond-menu" hidden></div>
 
-    <main class="main">
-        {% block breadcrumb %}{% endblock %}
+    <div class="app-main">
+        {# En-tête réduit au mobile : bouton du menu + nom ; sur ordinateur la page commence directement (le thème est dans le menu latéral) #}
+        <header class="topbar topbar-mobile">
+            <button type="button" class="btn btn-ghost btn-icone menu-mobile" id="btn-menu" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false">
+                {% icone "menu" 20 %}
+            </button>
+            <a href="{% url 'dashboard' %}" class="brand brand-mobile">{% include "partials/logo.html" %}<span class="brand-nom">SmartProjects</span></a>
+        </header>
 
-        {# Messages flash envoyés par les vues avec messages.success(...) / messages.error(...) #}
-        {% for message in messages %}
-            <div class="flash flash-{{ message.tags }}">{{ message }}</div>
-        {% endfor %}
+        <main class="main" id="contenu" tabindex="-1">
+            {% block breadcrumb %}{% endblock %}
 
-        {% block content %}{% endblock %}
-    </main>
+            {# Messages flash envoyés par les vues (messages.success(...)). Le JavaScript les transforme en toasts ; sans JS ils restent visibles. #}
+            {% if messages %}
+            <ul class="flash-list" id="flash-messages" role="status">
+                {% for message in messages %}<li data-niveau="{{ message.tags }}">{{ message }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 </div>
+
+{# Fenêtre de confirmation réutilisable (window.confirmer) et conteneur de toasts (window.notifier) #}
+<dialog class="modale" id="modale-confirmation" aria-labelledby="modale-titre" aria-describedby="modale-texte">
+    <form method="dialog">
+        <div class="modale-corps">
+            <h2 id="modale-titre">Confirmer</h2>
+            <p id="modale-texte"></p>
+        </div>
+        <div class="modale-pied">
+            <button type="submit" value="annuler" class="btn" id="modale-annuler">Annuler</button>
+            <button type="submit" value="ok" class="btn btn-danger" id="modale-ok">Supprimer</button>
+        </div>
+    </form>
+</dialog>
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 {% endblock %}
 
+{% palette_commandes as palette %}{{ palette|json_script:"palette-donnees" }}
+<script src="{% static 'js/app.js' %}" defer></script>
+<script src="{% static 'js/recherche.js' %}" defer></script>
+<script src="{% static 'js/interface.js' %}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

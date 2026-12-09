@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Matrice de traçabilité · {{ projet.nom }}{% endblock %}
+
+{% block breadcrumb %}{% with section="Matrice de traçabilité" %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Matrice de traçabilité</h1>
+        <p>Quels cas d'utilisation couvrent quels besoins fonctionnels.</p>
+    </div>
+    <div class="actions">
+        <a href="{% url 'matrice_tracabilite' projet.pk %}?format=csv" class="btn">{% icone "download" 15 %} CSV</a>
+        <a href="{% url 'matrice_tracabilite' projet.pk %}?format=pdf" class="btn">{% icone "download" 15 %} PDF</a>
+    </div>
+</div>
+
+{% if not m.besoins %}
+{% url 'besoin_list' projet.pk as url_besoins %}
+{% include "partials/etat_vide.html" with titre="Aucun besoin fonctionnel" texte="La matrice relie les besoins fonctionnels aux cas d'utilisation. Ajoutez des besoins, ou générez-les avec l'IA dans le chat." cta_url=url_besoins cta_label="Voir les besoins" %}
+{% else %}
+<p class="trace-etat {% if m.exacte %}trace-exacte{% else %}trace-estimee{% endif %}" role="status">
+    {% if m.exacte %}
+    <strong>{{ m.couverts }}/{{ m.total }}</strong> besoins couverts ({{ m.pct }} %) · liens enregistrés : les cases cochées sont exactes.
+    {% else %}
+    <strong>Estimation par mots-clés</strong> : aucun lien n'est enregistré pour ce projet. Générez les diagrammes avec l'IA, ou liez les cas aux besoins dans l'éditeur (panneau Propriétés d'un cas d'utilisation).
+    {% endif %}
+</p>
+
+{% if not m.colonnes %}
+{% url 'diagramme_create' projet.pk as url_nouveau %}
+{% include "partials/etat_vide.html" with titre="Aucun cas d'utilisation" texte="Créez un diagramme de cas d'utilisation pour relier vos besoins à des cas." cta_url=url_nouveau cta_label="Nouveau diagramme" %}
+{% else %}
+<div class="card">
+    <div class="table-wrap trace-defile">
+        <table class="table trace" aria-describedby="trace-legende">
+            <caption class="sr-only">Matrice de traçabilité : besoins fonctionnels en lignes, cas d'utilisation en colonnes</caption>
+            <thead>
+                <tr>
+                    <th scope="col" class="trace-besoin">Besoin fonctionnel</th>
+                    {% for c in m.colonnes %}
+                    <th scope="col" class="trace-cas"><a href="{% url 'diagramme_update' projet.pk c.diagramme_pk %}" title="{{ c.diagramme }}">{{ c.nom }}</a>{% if m.plusieurs_diagrammes %}<small>{{ c.diagramme }}</small>{% endif %}</th>
+                    {% endfor %}
+                    <th scope="col" class="trace-total">Cas</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in m.besoins %}
+                <tr{% if not b.nb %} class="trace-non-couvert"{% endif %}>
+                    <th scope="row" class="trace-besoin"><span class="tag tag-f">{{ b.code }}</span> <a href="{% url 'besoin_detail' projet.pk b.pk %}">{{ b.titre }}</a></th>
+                    {% for coche in b.cases %}
+                    <td class="trace-case">{% if coche %}<span class="trace-oui{% if not m.exacte %} trace-approx{% endif %}" role="img" aria-label="couvert">{% icone "check" 15 %}</span>{% else %}<span class="sr-only">non couvert</span>{% endif %}</td>
+                    {% endfor %}
+                    <td class="trace-total mono">{{ b.nb }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th scope="row" class="trace-besoin">Besoins couverts par le cas</th>
+                    {% for c in m.colonnes %}<td class="trace-total mono">{{ c.nb }}</td>{% endfor %}
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+<p class="muted small" id="trace-legende">Les lignes en orange ne sont couvertes par aucun cas d'utilisation. Cliquez sur le nom d'un cas pour ouvrir son diagramme.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

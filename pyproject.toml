@@ -8,6 +8,7 @@ dependencies = [
     "django==5.2.*",
     "python-dotenv>=1.2.3",
     "requests>=2.32",
+    "pydantic==2.14.4",
 ]
 
 # Pas de [build-system] : ce n'est pas une bibliothèque à publier, juste une application.

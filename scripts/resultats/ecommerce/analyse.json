@@ -1,0 +1,127 @@
+{
+  "domaine": "Commerce électronique - vente de vêtements",
+  "resume": "Site e‑commerce permettant la navigation, l’achat et la gestion des stocks de vêtements.",
+  "acteurs": [
+    {
+      "nom": "Client",
+      "description": "Parcourt le catalogue, achète et suit ses livraisons"
+    },
+    {
+      "nom": "GestionnaireStock",
+      "description": "Met à jour les produits et les quantités"
+    },
+    {
+      "nom": "Administrateur",
+      "description": "Consulte les statistiques de ventes"
+    }
+  ],
+  "entites": [
+    {
+      "nom": "Produit",
+      "description": "Article vestimentaire disponible à la vente",
+      "attributs": [
+        "id",
+        "nom",
+        "description",
+        "prix",
+        "taille",
+        "couleur",
+        "quantité"
+      ]
+    },
+    {
+      "nom": "Panier",
+      "description": "Contient les articles sélectionnés par un client",
+      "attributs": [
+        "id",
+        "clientId",
+        "articles"
+      ]
+    },
+    {
+      "nom": "Commande",
+      "description": "Enregistrement d'un achat effectué par un client",
+      "attributs": [
+        "id",
+        "clientId",
+        "articles",
+        "date",
+        "statut",
+        "modePaiement"
+      ]
+    },
+    {
+      "nom": "Livraison",
+      "description": "Suivi de la livraison d’une commande",
+      "attributs": [
+        "id",
+        "commandeId",
+        "état",
+        "dateLivraison"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "acteur": "Client",
+      "action": "parcourir le catalogue",
+      "entite": "Produit"
+    },
+    {
+      "acteur": "Client",
+      "action": "filtrer par taille",
+      "entite": "Produit"
+    },
+    {
+      "acteur": "Client",
+      "action": "filtrer par couleur",
+      "entite": "Produit"
+    },
+    {
+      "acteur": "Client",
+      "action": "ajouter un article au panier",
+      "entite": "Panier"
+    },
+    {
+      "acteur": "Client",
+      "action": "passe une commande",
+      "entite": "Commande"
+    },
+    {
+      "acteur": "Client",
+      "action": "payer par carte bancaire",
+      "entite": "Commande"
+    },
+    {
+      "acteur": "Client",
+      "action": "suivre sa livraison",
+      "entite": "Livraison"
+    },
+    {
+      "acteur": "Client",
+      "action": "retourner un article sous 30 jours",
+      "entite": "Commande"
+    },
+    {
+      "acteur": "GestionnaireStock",
+      "action": "mettre à jour les produits",
+      "entite": "Produit"
+    },
+    {
+      "acteur": "GestionnaireStock",
+      "action": "mettre à jour les quantités",
+      "entite": "Produit"
+    },
+    {
+      "acteur": "Administrateur",
+      "action": "consulter les statistiques de ventes",
+      "entite": "Commande"
+    }
+  ],
+  "contraintes": [
+    "Doit supporter 5000 visiteurs simultanés",
+    "Paiements sécurisés"
+  ],
+  "suffisant": true,
+  "questions_clarification": []
+}

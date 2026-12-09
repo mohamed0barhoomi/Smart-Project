@@ -25,6 +25,10 @@ class Projet(models.Model):
 
     class Meta:
         ordering = ["-updated_at"]          # les plus récents en premier
+        indexes = [
+            models.Index(fields=["proprietaire", "-updated_at"], name="projet_owner_upd_idx"),
+            models.Index(fields=["created_at"], name="projet_created_idx"),
+        ]
         constraints = [
             # Un utilisateur ne peut pas avoir deux projets avec le même nom
             models.UniqueConstraint(fields=["proprietaire", "nom"], name="nom_projet_unique_par_user"),

@@ -1,0 +1,6 @@
+{# Rendu d'une valeur de besoin (utilisé par les pages et par l'édition inline). Variables : besoin, champ #}
+{% if champ == "priorite" %}<span class="priority priority-{{ besoin.priorite }}">{{ besoin.get_priorite_display }}</span>
+{% elif champ == "priorite_moscow" %}{% if besoin.priorite_moscow %}<span class="badge badge-moscow-{{ besoin.priorite_moscow }}">{{ besoin.priorite_moscow|title }}</span>{% else %}<span class="muted">—</span>{% endif %}
+{% elif champ == "categorie" %}{% if besoin.categorie %}<span class="badge badge-cat-{{ besoin.categorie }}">{{ besoin.get_categorie_display }}</span>{% else %}<span class="muted">—</span>{% endif %}
+{% elif champ == "description" %}{% if besoin.description %}{{ besoin.description|truncatechars:110 }}{% else %}<span class="muted">Ajouter une description</span>{% endif %}
+{% else %}{{ besoin.titre }}{% endif %}

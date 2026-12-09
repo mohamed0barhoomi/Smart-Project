@@ -1,0 +1,23 @@
+[
+  {
+    "prompt": "ecommerce",
+    "attendu": "generation",
+    "ok": true,
+    "details": [
+      "PlantUML cas d'utilisation : compile",
+      "PlantUML classes : compile",
+      "11 BF, 5 BNF, 11 cas, 7 classes",
+      "cohérence : OK"
+    ],
+    "modeles": [
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b"
+    ],
+    "duree_s": 14.2,
+    "etapes": [
+      "Analyse du projet…",
+      "Génération des besoins…",
+      "Génération des diagrammes…"
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{# Champs de dates + raccourcis. Variable : filtre (formulaire de filtre) #}
+<label>Période
+    <select name="periode">{% for v, l in filtre.fields.periode.choices %}<option value="{{ v }}" {% if filtre.periode.value == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+</label>
+<label>Du <input type="date" name="du" value="{{ filtre.du.value|default:'' }}"></label>
+<label>Au <input type="date" name="au" value="{{ filtre.au.value|default:'' }}"></label>

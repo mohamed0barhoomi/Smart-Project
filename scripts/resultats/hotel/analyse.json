@@ -1,0 +1,108 @@
+{
+  "domaine": "Hôtellerie - gestion de réservations",
+  "resume": "Système de réservation de chambres d'hôtel avec gestion des réservations, facturation et tarifs.",
+  "acteurs": [
+    {
+      "nom": "Client",
+      "description": "Recherche, réserve, modifie ou annule des chambres"
+    },
+    {
+      "nom": "Receptionniste",
+      "description": "Effectue le check‑in, le check‑out et édite la facture"
+    },
+    {
+      "nom": "Directeur",
+      "description": "Définit les tarifs et suit le taux d’occupation"
+    }
+  ],
+  "entites": [
+    {
+      "nom": "Chambre",
+      "description": "Unité d’hébergement d’un hôtel",
+      "attributs": [
+        "numéro",
+        "type",
+        "capacité",
+        "tarif"
+      ]
+    },
+    {
+      "nom": "Reservation",
+      "description": "Réservation d’une chambre par un client",
+      "attributs": [
+        "dateArrivée",
+        "dateDépart",
+        "nombrePersonnes",
+        "statut",
+        "client"
+      ]
+    },
+    {
+      "nom": "Facture",
+      "description": "Document de paiement lié à une réservation",
+      "attributs": [
+        "montant",
+        "dateEmission",
+        "reservation"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "acteur": "Client",
+      "action": "rechercher des chambres",
+      "entite": "Chambre"
+    },
+    {
+      "acteur": "Client",
+      "action": "réserver une chambre",
+      "entite": "Reservation"
+    },
+    {
+      "acteur": "Client",
+      "action": "modifier une réservation",
+      "entite": "Reservation"
+    },
+    {
+      "acteur": "Client",
+      "action": "annuler une réservation",
+      "entite": "Reservation"
+    },
+    {
+      "acteur": "Client",
+      "action": "recevoir confirmation par e‑mail",
+      "entite": "Reservation"
+    },
+    {
+      "acteur": "Receptionniste",
+      "action": "effectuer le check‑in",
+      "entite": "Reservation"
+    },
+    {
+      "acteur": "Receptionniste",
+      "action": "effectuer le check‑out",
+      "entite": "Reservation"
+    },
+    {
+      "acteur": "Receptionniste",
+      "action": "éditer la facture",
+      "entite": "Facture"
+    },
+    {
+      "acteur": "Directeur",
+      "action": "définir les tarifs",
+      "entite": "Chambre"
+    },
+    {
+      "acteur": "Directeur",
+      "action": "suivre le taux d’occupation",
+      "entite": "Reservation"
+    }
+  ],
+  "contraintes": [
+    "Accès mobile",
+    "Disponibilité 24/7"
+  ],
+  "suffisant": true,
+  "questions_clarification": []
+}

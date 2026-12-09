@@ -14,16 +14,27 @@ class Besoin(models.Model):
         ("moyenne", "Moyenne"),
         ("basse", "Basse"),
     ]
-    # Catégories classiques des besoins non fonctionnels
+    # Catégories des besoins non fonctionnels (norme ISO 25010).
+    # « ergonomie » et « disponibilite » sont conservées : elles existent déjà en base
+    # (équivalents historiques de « utilisabilite » et « fiabilite »).
     CATEGORIE_CHOICES = [
         ("", "—"),
         ("performance", "Performance"),
         ("securite", "Sécurité"),
-        ("ergonomie", "Ergonomie"),
-        ("disponibilite", "Disponibilité"),
+        ("utilisabilite", "Utilisabilité"),
+        ("fiabilite", "Fiabilité"),
         ("maintenabilite", "Maintenabilité"),
         ("portabilite", "Portabilité"),
+        ("ergonomie", "Ergonomie (ancien)"),
+        ("disponibilite", "Disponibilité (ancien)"),
         ("autre", "Autre"),
+    ]
+    MOSCOW_CHOICES = [
+        ("", "—"),
+        ("must", "Must (indispensable)"),
+        ("should", "Should (important)"),
+        ("could", "Could (souhaitable)"),
+        ("wont", "Won't (hors périmètre actuel)"),
     ]
     SOURCE_CHOICES = [
         ("ia", "Généré par l'IA"),
@@ -42,12 +53,21 @@ class Besoin(models.Model):
         "Catégorie", max_length=20, choices=CATEGORIE_CHOICES, blank=True,
         help_text="Uniquement pour les besoins non fonctionnels.",
     )
+    # Priorité MoSCoW (optionnelle) : complète « priorite » sans la remplacer
+    priorite_moscow = models.CharField("MoSCoW", max_length=6, choices=MOSCOW_CHOICES, blank=True, default="")
     source = models.CharField(max_length=10, choices=SOURCE_CHOICES, default="manuel")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ["type_besoin", "pk"]
+        # Index sur les champs utilisés par la recherche et les filtres
+        indexes = [
+            models.Index(fields=["projet", "type_besoin"], name="besoin_projet_type_idx"),
+            models.Index(fields=["projet", "categorie"], name="besoin_projet_cat_idx"),
+            models.Index(fields=["created_at"], name="besoin_created_idx"),
+            models.Index(fields=["updated_at"], name="besoin_updated_idx"),
+        ]
 
     def __str__(self):
         return self.titre
