@@ -12,7 +12,13 @@ Partie « intelligente » de SmartProjects (volontairement simple).
 import re
 from decimal import Decimal, InvalidOperation
 
+import logging
+from dataclasses import dataclass, field
+
 from django.db import transaction
+
+from ai import modele_diagramme, pipeline
+from ai.pipeline import ClarificationNecessaire
 
 from Besoin_App.models import Besoin
 from Diagramme_App.models import Diagramme
@@ -20,8 +26,10 @@ from Estimation_App.models import Estimation
 
 from .groq_client import ErreurLLM, appeler_llm
 
+logger = logging.getLogger(__name__)
+
 PROMPT_CHAT = """Tu es un analyste fonctionnel qui aide un étudiant à décrire son projet logiciel.
-Réponds en français, en 2 à 5 phrases maximum.
+Réponds dans la langue utilisée par l'utilisateur, en 2 à 5 phrases maximum.
 Reformule brièvement ce que tu as compris, puis pose UNE ou DEUX questions utiles
 (acteurs, fonctionnalités principales, contraintes de sécurité ou de performance...).
 Quand la description te semble suffisante, dis-le et invite l'utilisateur à cliquer
@@ -272,7 +280,8 @@ def compter_classes(donnees):
     return len([c for c in classes if nom_de(c)])
 
 
-def generer_analyse(projet):
+def generer_analyse_legacy(projet):
+    # Générateur de l'équipe (avec l'estimation), utilisé en secours du pipeline avancé : generer_analyse() plus bas.
     """Appelle l'IA puis enregistre les besoins et les 2 diagrammes en base.
     Les éléments générés précédemment par l'IA sont remplacés ;
     ceux ajoutés à la main par l'utilisateur sont conservés.
@@ -383,3 +392,107 @@ def enregistrer_estimation(projet, e):
         },
     )
     return True
+
+
+# ---------------------------------------------------------------------------
+# Génération principale : pipeline IA avancé, avec le générateur ci-dessus en secours
+# ---------------------------------------------------------------------------
+
+@dataclass
+class Bilan:
+    modele: str
+    secours: bool = False                     # True : le générateur historique a été utilisé
+    avertissements: list = field(default_factory=list)
+
+    def __iter__(self):  # [integration] permet aussi « modele, avertissement = generer_analyse(projet) » (code de l'équipe)
+        return iter((self.modele, " ".join(self.avertissements)))
+
+
+def texte_du_projet(projet):
+    texte = f"Projet : {projet.nom}" + chr(10) + projet.description + chr(10) + chr(10)
+    texte += "Description de l'utilisateur :" + chr(10)
+    for m in projet.messages.filter(role="user"):
+        texte += f"- {m.contenu}" + chr(10)
+    return texte
+
+
+PRIORITE_DEPUIS_MOSCOW = {"must": "haute", "should": "moyenne", "could": "basse", "wont": "basse"}
+
+
+@transaction.atomic
+def enregistrer_resultat(projet, resultat):
+    """Remplace la génération IA précédente par le résultat du pipeline (les éléments manuels sont conservés)."""
+    projet.besoins.filter(source="ia").delete()
+    projet.diagrammes.filter(source="ia").delete()
+
+    ids_besoins = {}                            # id donné par l'IA (« BF1 ») -> pk du besoin créé : traçabilité BF <-> cas
+    for b in resultat.besoins.besoins_fonctionnels:
+        cree = Besoin.objects.create(
+            projet=projet, type_besoin="F", source="ia", titre=b.titre[:150], description=b.description,
+            priorite=PRIORITE_DEPUIS_MOSCOW[b.priorite_moscow], priorite_moscow=b.priorite_moscow)
+        ids_besoins[b.id] = cree.pk
+    for b in resultat.besoins.besoins_non_fonctionnels:
+        Besoin.objects.create(
+            projet=projet, type_besoin="NF", source="ia", titre=b.titre[:150],
+            description=f"{b.description}\n\nCritère mesurable : {b.critere_mesurable}",
+            priorite=PRIORITE_DEPUIS_MOSCOW[b.priorite_moscow], priorite_moscow=b.priorite_moscow,
+            categorie=b.categorie)
+
+    # Le modèle visuel (éditeur drag-and-drop) est produit en même temps que le code ; sans lui, l'éditeur
+    # convertirait le PlantUML à l'ouverture.
+    modele_uc = modele_cl = None
+    try:
+        modele_uc = modele_diagramme.usecase_depuis_ia(resultat.diagrammes.usecase, projet.nom, ids_besoins)
+        modele_cl = modele_diagramme.classes_depuis_ia(resultat.diagrammes.classes)
+    except Exception:  # noqa: BLE001 - le diagramme est quand même enregistré (code PlantUML)
+        logger.warning("Conversion IA -> modèle visuel impossible", exc_info=True)
+    Diagramme.objects.create(projet=projet, type_diagramme="usecase", source="ia", modele=modele_uc, suivi_besoins=modele_uc is not None,
+                             titre=f"Cas d'utilisation — {projet.nom}"[:150], code_plantuml=resultat.plantuml_usecase)
+    Diagramme.objects.create(projet=projet, type_diagramme="classe", source="ia", modele=modele_cl,
+                             titre=f"Diagramme de classes — {projet.nom}"[:150], code_plantuml=resultat.plantuml_classes)
+
+
+def generer_analyse(projet, progression=None):
+    """Point d'entrée de la génération. Renvoie un Bilan.
+
+    - prompt trop vague : lève ClarificationNecessaire (questions à poser) ;
+    - pipeline avancé en échec (API, validation après 3 tentatives, PlantUML invalide...) : on bascule
+      automatiquement sur le générateur historique, pour que l'utilisateur obtienne toujours un résultat ;
+    - si le générateur historique échoue aussi : l'exception remonte (ErreurLLM en général).
+    """
+    try:
+        resultat = pipeline.generer(texte_du_projet(projet), projet.nom, progression)
+    except ClarificationNecessaire:
+        raise
+    except Exception as e:                      # ErreurLLM, ValidationError, PipelineError, bug inattendu...
+        logger.warning("Pipeline avancé en échec (%s: %s) -> générateur de secours", type(e).__name__, e)
+        if progression:
+            progression("secours", 75, "Génération simplifiée (mode de secours)…")
+        modele, avertissement = generer_analyse_legacy(projet)   # [integration] renvoie aussi un avertissement
+        avertissements = ["Le pipeline avancé a échoué : résultat produit par le générateur simplifié."]
+        return Bilan(modele, secours=True, avertissements=avertissements + ([avertissement] if avertissement else []))
+    enregistrer_resultat(projet, resultat)
+    if not generer_estimation(projet):   # [integration] l'estimation (Estimation_App) est aussi produite ici
+        resultat.avertissements.append("L'IA n'a pas donné de coût et de délai lisibles : "
+                                       "l'estimation n'a pas été mise à jour. Régénérez pour réessayer.")
+    if progression:
+        progression("termine", 100, "Terminé")
+    return Bilan(", ".join(sorted(resultat.modeles)), False, resultat.avertissements)
+
+
+# [integration] Estimation (coût, délai, résumé) après le pipeline avancé : un appel court à l'IA,
+# enregistré avec enregistrer_estimation() de l'équipe. Renvoie False si l'IA échoue ou répond mal.
+PROMPT_ESTIMATION = """À partir de la description du projet, renvoie UNIQUEMENT un objet JSON :
+{"estimation": {"resume": "3 à 5 phrases qui résument le projet", "cout": 12000, "delai_mois": 4,
+"hypotheses": "taille de l'équipe, fonctionnalités prises en compte..."}}
+"cout" est le coût de développement en dinars tunisiens (DT) et "delai_mois" la durée en mois ;
+ce sont des NOMBRES seuls, réalistes pour une petite équipe en Tunisie."""
+
+
+def generer_estimation(projet):
+    try:
+        donnees, _ = appeler_llm([{"role": "system", "content": PROMPT_ESTIMATION},
+                                  {"role": "user", "content": texte_du_projet(projet)}], format_json=True)
+    except ErreurLLM:
+        return False
+    return enregistrer_estimation(projet, lire(donnees, "estimation", defaut={}))

@@ -1,0 +1,347 @@
+{
+  "usecase": {
+    "acteurs": [
+      "Etudiant",
+      "Enseignant",
+      "Bibliothecaire",
+      "Administrateur"
+    ],
+    "cas": [
+      {
+        "id": "UC1",
+        "nom": "Chercher un livre",
+        "acteurs": [
+          "Etudiant",
+          "Enseignant"
+        ],
+        "besoins": [
+          "BF1"
+        ]
+      },
+      {
+        "id": "UC2",
+        "nom": "Emprunter un livre",
+        "acteurs": [
+          "Etudiant",
+          "Enseignant"
+        ],
+        "besoins": [
+          "BF2"
+        ]
+      },
+      {
+        "id": "UC3",
+        "nom": "Prolonger un prêt",
+        "acteurs": [
+          "Etudiant",
+          "Enseignant"
+        ],
+        "besoins": [
+          "BF3"
+        ]
+      },
+      {
+        "id": "UC4",
+        "nom": "Enregistrer un nouveau livre",
+        "acteurs": [
+          "Bibliothecaire"
+        ],
+        "besoins": [
+          "BF4"
+        ]
+      },
+      {
+        "id": "UC5",
+        "nom": "Gérer un retour",
+        "acteurs": [
+          "Bibliothecaire"
+        ],
+        "besoins": [
+          "BF5"
+        ]
+      },
+      {
+        "id": "UC6",
+        "nom": "Appliquer une pénalité",
+        "acteurs": [
+          "Bibliothecaire"
+        ],
+        "besoins": [
+          "BF6"
+        ]
+      },
+      {
+        "id": "UC7",
+        "nom": "Gérer les comptes utilisateurs",
+        "acteurs": [
+          "Administrateur"
+        ],
+        "besoins": [
+          "BF7"
+        ]
+      },
+      {
+        "id": "UC8",
+        "nom": "Limiter le nombre de prêts",
+        "acteurs": [
+          "Etudiant",
+          "Enseignant"
+        ],
+        "besoins": [
+          "BF8"
+        ]
+      },
+      {
+        "id": "UC9",
+        "nom": "Limiter la durée d'emprunt",
+        "acteurs": [
+          "Etudiant",
+          "Enseignant"
+        ],
+        "besoins": [
+          "BF9"
+        ]
+      },
+      {
+        "id": "UC10",
+        "nom": "Authentifier les utilisateurs",
+        "acteurs": [
+          "Etudiant",
+          "Enseignant",
+          "Bibliothecaire",
+          "Administrateur"
+        ],
+        "besoins": [
+          "BF10"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "de": "UC8",
+        "vers": "UC2",
+        "type": "extend"
+      },
+      {
+        "de": "UC9",
+        "vers": "UC2",
+        "type": "extend"
+      },
+      {
+        "de": "UC10",
+        "vers": "UC2",
+        "type": "extend"
+      }
+    ]
+  },
+  "classes": {
+    "classes": [
+      {
+        "nom": "Utilisateur",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "nom",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "email",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "motDePasse",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "type",
+            "type": "String",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "authentifier",
+            "parametres": "motDePasse : String",
+            "retour": "boolean",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Livre",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "titre",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "auteur",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "isbn",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "disponible",
+            "type": "boolean",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "rechercher",
+            "parametres": "critere : String",
+            "retour": "List<Livre>",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Pret",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "dateEmprunt",
+            "type": "DateTime",
+            "visibilite": "-"
+          },
+          {
+            "nom": "dateRetourPrev",
+            "type": "DateTime",
+            "visibilite": "-"
+          },
+          {
+            "nom": "dateRetourReelle",
+            "type": "DateTime",
+            "visibilite": "-"
+          },
+          {
+            "nom": "penalite",
+            "type": "float",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "prolonger",
+            "parametres": "",
+            "retour": "void",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Bibliothecaire",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "nom",
+            "type": "String",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "enregistrerLivre",
+            "parametres": "livre : Livre",
+            "retour": "void",
+            "visibilite": "+"
+          },
+          {
+            "nom": "gererRetour",
+            "parametres": "pret : Pret",
+            "retour": "void",
+            "visibilite": "+"
+          },
+          {
+            "nom": "appliquerPenalite",
+            "parametres": "pret : Pret",
+            "retour": "void",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Administrateur",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "nom",
+            "type": "String",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "gererComptes",
+            "parametres": "",
+            "retour": "void",
+            "visibilite": "+"
+          }
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "de": "Utilisateur",
+        "vers": "Pret",
+        "type": "association",
+        "label": "effectue",
+        "multiplicite_de": "1",
+        "multiplicite_vers": "0..*"
+      },
+      {
+        "de": "Livre",
+        "vers": "Pret",
+        "type": "association",
+        "label": "concerne",
+        "multiplicite_de": "1",
+        "multiplicite_vers": "0..*"
+      },
+      {
+        "de": "Bibliothecaire",
+        "vers": "Pret",
+        "type": "association",
+        "label": "gère",
+        "multiplicite_de": "0..*",
+        "multiplicite_vers": "0..*"
+      },
+      {
+        "de": "Administrateur",
+        "vers": "Utilisateur",
+        "type": "association",
+        "label": "gère",
+        "multiplicite_de": "0..*",
+        "multiplicite_vers": "0..*"
+      }
+    ]
+  }
+}

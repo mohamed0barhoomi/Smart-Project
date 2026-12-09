@@ -1,0 +1,7 @@
+CodeMirror 6 hébergé localement (aucun CDN).
+codemirror.bundle.js = @codemirror/state 6.5.2, view 6.36.5, commands 6.8.0, language 6.11.0, autocomplete 6.18.6,
+lint 6.8.5 et @lezer/highlight 1.2.1, regroupés en UN fichier ES module avec esbuild (licence MIT : LICENSE-codemirror.txt).
+Pour le régénérer : npm i ces paquets + esbuild, puis
+  esbuild entry.js --bundle --format=esm --minify --outfile=codemirror.bundle.js
+où entry.js contient « export * from "<paquet>" » pour chacun des 7 paquets.
+L'import map de templates/diagramme/diagramme_form.html fait pointer les 7 noms de paquets vers ce fichier.

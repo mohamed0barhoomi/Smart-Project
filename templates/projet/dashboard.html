@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Tableau de bord{% endblock %}
+
+{% block breadcrumb %}
+<nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li aria-current="page">Accueil</li></ol></nav>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="accueil-titre">Bonjour {{ user.username }}</h1>
+        <p>Voici l'état de vos projets.</p>
+    </div>
+    <div class="actions">
+        <a href="{% url 'projet_create' %}" class="btn btn-primary">{% icone "plus" 16 %} Nouveau projet</a>
+    </div>
+</div>
+
+<div class="stats">
+    <a href="{% url 'projet_list' %}" class="card stat"><div class="value">{{ stats.projets }}</div><div class="label">{% icone "dossier" 16 %} Projets</div></a>
+    <a href="{% url 'recherche' %}?type=F" class="card stat"><div class="value">{{ stats.bf }}</div><div class="label">{% icone "liste" 16 %} Besoins fonctionnels</div></a>
+    <a href="{% url 'recherche' %}?type=NF" class="card stat"><div class="value">{{ stats.bnf }}</div><div class="label">{% icone "liste" 16 %} Besoins non fonctionnels</div></a>
+    <div class="card stat"><div class="value">{{ stats.diagrammes }}</div><div class="label">{% icone "diagramme" 16 %} Diagrammes</div></div>
+</div>
+
+{% if projets_recents %}
+<div class="grid-2">
+    <section class="card" aria-labelledby="titre-recents">
+        <div class="card-header">
+            <h2 id="titre-recents">Projets récents</h2>
+            <a href="{% url 'projet_list' %}" class="btn btn-sm">Tout voir</a>
+        </div>
+        <div>
+            {% for p in projets_recents %}
+            <a href="{% url 'projet_detail' p.pk %}" class="projet-recent">
+                <div class="projet-recent-corps">
+                    <strong>{{ p.nom }}</strong>
+                    <span class="muted small">{{ p.nb_besoins }} besoin{{ p.nb_besoins|pluralize }} · {{ p.nb_diagrammes }} diagramme{{ p.nb_diagrammes|pluralize }}</span>
+                </div>
+                <span class="muted small mono">{{ p.updated_at|il_y_a }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="card" aria-labelledby="titre-cats">
+        <div class="card-header"><h2 id="titre-cats">Besoins non fonctionnels par catégorie</h2></div>
+        {% if categories %}
+        <ul class="barres">
+            {% for c in categories %}
+            <li class="barre-ligne">
+                <span><span class="badge badge-cat-{{ c.code }}">{{ c.libelle }}</span></span>
+                <span class="barre-piste" aria-hidden="true"><span class="barre-valeur" style="width: {{ c.pct }}%"></span></span>
+                <span class="mono small">{{ c.n }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="card-body"><p class="muted">Aucun besoin non fonctionnel catégorisé pour l'instant.</p></div>
+        {% endif %}
+    </section>
+</div>
+{% else %}
+{% url 'projet_create' as url_creation %}
+{% include "partials/etat_vide.html" with titre="Bienvenue sur SmartProjects" texte="Créez un premier projet, décrivez-le dans le chat : les besoins et les diagrammes UML sont générés pour vous." cta_url=url_creation cta_label="Créer mon premier projet" %}
+{% endif %}
+{% endblock %}

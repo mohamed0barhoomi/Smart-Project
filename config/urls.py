@@ -1,8 +1,13 @@
 from django.contrib import admin
 from django.urls import include, path
 
+from Projet_App.views import DashboardView, PaletteRechercheView, RechercheGlobaleView
+
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("tableau-de-bord/", DashboardView.as_view(), name="dashboard"),
+    path("recherche/", RechercheGlobaleView.as_view(), name="recherche"),
+    path("recherche/palette/", PaletteRechercheView.as_view(), name="palette_recherche"),
     path("compte/", include("Compte_App.urls")),
     path("projets/", include("Projet_App.urls")),
     # Le chat, les besoins, les diagrammes et l'estimation appartiennent toujours à un projet,

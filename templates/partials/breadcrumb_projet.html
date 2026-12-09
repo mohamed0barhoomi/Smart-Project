@@ -1,5 +1,12 @@
-<div class="breadcrumb">
-    <a href="{% url 'projet_list' %}">projets</a><span>/</span>
-    <a href="{% url 'projet_detail' projet.pk %}">{{ projet.nom|lower|truncatechars:40 }}</a>
-    {% if section %}<span>/</span>{{ section }}{% endif %}
-</div>
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <ol>
+        <li><a href="{% url 'dashboard' %}">Accueil</a></li>
+        <li><a href="{% url 'projet_list' %}">Projets</a></li>
+        {% if section %}
+        <li><a href="{% url 'projet_detail' projet.pk %}">{{ projet.nom|truncatechars:40 }}</a></li>
+        <li aria-current="page">{{ section }}</li>
+        {% else %}
+        <li aria-current="page">{{ projet.nom|truncatechars:40 }}</li>
+        {% endif %}
+    </ol>
+</nav>

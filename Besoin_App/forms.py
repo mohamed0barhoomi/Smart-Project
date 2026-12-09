@@ -6,7 +6,7 @@ from .models import Besoin
 class BesoinForm(forms.ModelForm):
     class Meta:
         model = Besoin
-        fields = ["type_besoin", "titre", "description", "priorite", "categorie"]
+        fields = ["type_besoin", "titre", "description", "priorite", "priorite_moscow", "categorie"]
         widgets = {
             "titre": forms.TextInput(attrs={"placeholder": "Ex : L'utilisateur peut s'authentifier"}),
             "description": forms.Textarea(attrs={"rows": 4}),

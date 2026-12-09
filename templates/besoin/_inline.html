@@ -1,0 +1,7 @@
+{# Valeur modifiable sur place. Variables : besoin, champ, libelle, type (texte|zone|choix), choix (JSON, si type=choix), valeur #}
+<span class="inline-edit" data-champ="{{ champ }}" data-libelle="{{ libelle }}" data-type="{{ type }}" data-url="{% url 'besoin_inline' besoin.projet_id besoin.pk %}" data-valeur="{{ valeur }}"{% if choix %} data-choix="{{ choix }}"{% endif %}>
+    <button type="button" class="inline-bouton" title="Modifier : {{ libelle }}" aria-label="Modifier {{ libelle }} de {{ besoin.code }}">
+        <span class="inline-valeur{% if champ == 'titre' %} sr-only{% endif %}">{% include "besoin/_valeur.html" %}</span>
+        <svg class="icone{% if champ == 'titre' %} icone-visible{% endif %}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 1-4L16.5 4.5a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8L8 19Z"/></svg>
+    </button>
+</span>

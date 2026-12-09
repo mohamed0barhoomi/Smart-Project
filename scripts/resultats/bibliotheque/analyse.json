@@ -1,0 +1,114 @@
+{
+  "domaine": "Bibliothèque universitaire",
+  "resume": "Gestion des prêts, retours et catalogues de livres avec contrôle d'accès et protection des données personnelles.",
+  "acteurs": [
+    {
+      "nom": "Etudiant",
+      "description": "Cherche et emprunte des livres"
+    },
+    {
+      "nom": "Enseignant",
+      "description": "Cherche et emprunte des livres"
+    },
+    {
+      "nom": "Bibliothecaire",
+      "description": "Enregistre les livres, gère les retours et applique les pénalités"
+    },
+    {
+      "nom": "Administrateur",
+      "description": "Gère les comptes utilisateurs"
+    }
+  ],
+  "entites": [
+    {
+      "nom": "Livre",
+      "description": "Document disponible à la bibliothèque",
+      "attributs": [
+        "titre",
+        "auteur",
+        "isbn",
+        "disponible"
+      ]
+    },
+    {
+      "nom": "Pret",
+      "description": "Enregistrement d'un emprunt",
+      "attributs": [
+        "dateEmprunt",
+        "dateRetourPrev",
+        "dateRetourReelle",
+        "penalite"
+      ]
+    },
+    {
+      "nom": "Utilisateur",
+      "description": "Lecteur (étudiant ou enseignant)",
+      "attributs": [
+        "nom",
+        "email",
+        "motDePasse",
+        "type"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "acteur": "Etudiant",
+      "action": "chercher un livre",
+      "entite": "Livre"
+    },
+    {
+      "acteur": "Enseignant",
+      "action": "chercher un livre",
+      "entite": "Livre"
+    },
+    {
+      "acteur": "Etudiant",
+      "action": "emprunter un livre",
+      "entite": "Pret"
+    },
+    {
+      "acteur": "Enseignant",
+      "action": "emprunter un livre",
+      "entite": "Pret"
+    },
+    {
+      "acteur": "Etudiant",
+      "action": "prolonger un prêt",
+      "entite": "Pret"
+    },
+    {
+      "acteur": "Enseignant",
+      "action": "prolonger un prêt",
+      "entite": "Pret"
+    },
+    {
+      "acteur": "Bibliothecaire",
+      "action": "enregistrer un nouveau livre",
+      "entite": "Livre"
+    },
+    {
+      "acteur": "Bibliothecaire",
+      "action": "gérer un retour",
+      "entite": "Pret"
+    },
+    {
+      "acteur": "Bibliothecaire",
+      "action": "appliquer une pénalité",
+      "entite": "Pret"
+    },
+    {
+      "acteur": "Administrateur",
+      "action": "gérer les comptes",
+      "entite": "Utilisateur"
+    }
+  ],
+  "contraintes": [
+    "Maximum 5 livres par utilisateur",
+    "Durée maximale d'emprunt 3 semaines",
+    "Protection des données personnelles",
+    "Recherche de livres rapide"
+  ],
+  "suffisant": true,
+  "questions_clarification": []
+}

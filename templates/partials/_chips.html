@@ -1,0 +1,9 @@
+{% load ui %}{# Pastilles des filtres actifs (chaque lien retire un filtre ; fonctionne sans JavaScript). Variables : chips, url_effacer, filtre_actif #}
+{% if chips or filtre_actif %}
+<div class="chips" role="group" aria-label="Filtres actifs">
+    {% for c in chips %}
+    <a class="chip" href="{{ c.url }}" data-frag data-retirer="{{ c.nom }}" title="Retirer le filtre « {{ c.libelle }} »">{{ c.libelle }} : <strong>{{ c.valeur }}</strong>{% icone "x" 12 %}<span class="sr-only">Retirer ce filtre</span></a>
+    {% endfor %}
+    {% if filtre_actif %}<a class="chips-effacer" href="{{ url_effacer }}" data-frag data-effacer>Tout effacer</a>{% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,41 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "Etudiant"
+actor "Enseignant"
+actor "Bibliothecaire"
+actor "Administrateur"
+rectangle "Gestion de bibliothèque" {
+  usecase "Chercher un livre" as UC1
+  usecase "Emprunter un livre" as UC2
+  usecase "Prolonger un prêt" as UC3
+  usecase "Enregistrer un nouveau livre" as UC4
+  usecase "Gérer un retour" as UC5
+  usecase "Appliquer une pénalité" as UC6
+  usecase "Gérer les comptes utilisateurs" as UC7
+  usecase "Limiter le nombre de prêts" as UC8
+  usecase "Limiter la durée d'emprunt" as UC9
+  usecase "Authentifier les utilisateurs" as UC10
+}
+"Etudiant" --> UC1
+"Enseignant" --> UC1
+"Etudiant" --> UC2
+"Enseignant" --> UC2
+"Etudiant" --> UC3
+"Enseignant" --> UC3
+"Bibliothecaire" --> UC4
+"Bibliothecaire" --> UC5
+"Bibliothecaire" --> UC6
+"Administrateur" --> UC7
+"Etudiant" --> UC8
+"Enseignant" --> UC8
+"Etudiant" --> UC9
+"Enseignant" --> UC9
+"Etudiant" --> UC10
+"Enseignant" --> UC10
+"Bibliothecaire" --> UC10
+"Administrateur" --> UC10
+UC8 ..> UC2 : <<extend>>
+UC9 ..> UC2 : <<extend>>
+UC10 ..> UC2 : <<extend>>
+@enduml

@@ -1,0 +1,136 @@
+{
+  "besoins_fonctionnels": [
+    {
+      "priorite_moscow": "must",
+      "id": "BF1",
+      "titre": "Chercher un livre",
+      "description": "Le système doit permettre à un étudiant ou un enseignant de rechercher un livre par titre, auteur ou ISBN.",
+      "acteurs": [
+        "Etudiant",
+        "Enseignant"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF2",
+      "titre": "Emprunter un livre",
+      "description": "Le système doit permettre à un étudiant ou un enseignant d'emprunter un livre disponible, en créant un enregistrement de prêt.",
+      "acteurs": [
+        "Etudiant",
+        "Enseignant"
+      ]
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BF3",
+      "titre": "Prolonger un prêt",
+      "description": "Le système doit permettre à un étudiant ou un enseignant de prolonger un prêt, sous réserve de la disponibilité du livre.",
+      "acteurs": [
+        "Etudiant",
+        "Enseignant"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF4",
+      "titre": "Enregistrer un nouveau livre",
+      "description": "Le système doit permettre au bibliothécaire d'ajouter un nouveau livre au catalogue.",
+      "acteurs": [
+        "Bibliothecaire"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF5",
+      "titre": "Gérer un retour",
+      "description": "Le système doit permettre au bibliothécaire de gérer le retour d'un livre, en mettant à jour le statut de disponibilité.",
+      "acteurs": [
+        "Bibliothecaire"
+      ]
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BF6",
+      "titre": "Appliquer une pénalité",
+      "description": "Le système doit permettre au bibliothécaire d'appliquer une pénalité lorsqu'un livre est retourné après la date prévue.",
+      "acteurs": [
+        "Bibliothecaire"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF7",
+      "titre": "Gérer les comptes utilisateurs",
+      "description": "Le système doit permettre à l'administrateur de créer, modifier et supprimer des comptes utilisateurs.",
+      "acteurs": [
+        "Administrateur"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF8",
+      "titre": "Limiter le nombre de prêts",
+      "description": "Le système doit empêcher un utilisateur d'emprunter plus de cinq livres simultanément.",
+      "acteurs": [
+        "Etudiant",
+        "Enseignant"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF9",
+      "titre": "Limiter la durée d'emprunt",
+      "description": "Le système doit empêcher un utilisateur d'emprunter un livre pour une durée supérieure à trois semaines.",
+      "acteurs": [
+        "Etudiant",
+        "Enseignant"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF10",
+      "titre": "Authentifier les utilisateurs",
+      "description": "Le système doit exiger une authentification avant toute action sur les prêts ou le catalogue.",
+      "acteurs": [
+        "Etudiant",
+        "Enseignant",
+        "Bibliothecaire",
+        "Administrateur"
+      ]
+    }
+  ],
+  "besoins_non_fonctionnels": [
+    {
+      "priorite_moscow": "should",
+      "id": "BNF1",
+      "titre": "Temps de réponse de la recherche",
+      "description": "La recherche de livres doit rester rapide pour les utilisateurs.",
+      "categorie": "performance",
+      "critere_mesurable": "95 % des requêtes < 1,5 s avec 500 requêtes simultanées"
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BNF2",
+      "titre": "Protection des données personnelles",
+      "description": "Les données personnelles des utilisateurs doivent être protégées.",
+      "categorie": "securite",
+      "critere_mesurable": "TLS 1.2 minimum, mots de passe hachés bcrypt coût >= 12"
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BNF3",
+      "titre": "Disponibilité du service",
+      "description": "La plateforme doit être disponible pendant les heures d'ouverture du campus.",
+      "categorie": "fiabilite",
+      "critere_mesurable": "disponibilité >= 99,5 % par mois"
+    },
+    {
+      "priorite_moscow": "could",
+      "id": "BNF4",
+      "titre": "Simplicité d'utilisation",
+      "description": "Un utilisateur novice doit pouvoir emprunter un livre en moins de 4 clics.",
+      "categorie": "utilisabilite",
+      "critere_mesurable": "90 % des testeurs accomplissent l'opération en <= 4 clics"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{# État vide avec illustration et appel à l'action. Variables : titre, texte, cta_url, cta_label (optionnels : cta2_url, cta2_label) #}
+<div class="empty">
+    <svg class="empty-illustration" width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="8" y="12" width="26" height="20" rx="3"/><path d="M8 20h26"/>
+        <rect x="38" y="40" width="26" height="20" rx="3" stroke-dasharray="4 4"/>
+        <path d="M21 32v14h17"/>
+    </svg>
+    <h3>{{ titre }}</h3>
+    <p>{{ texte }}</p>
+    <div class="actions" style="justify-content:center;">
+        {% if cta2_url %}<a href="{{ cta2_url }}" class="btn">{{ cta2_label }}</a>{% endif %}
+        {% if cta_url %}<a href="{{ cta_url }}" class="btn btn-primary"{% if frag %} data-frag data-effacer{% endif %}>{{ cta_label }}</a>{% endif %}
+    </div>
+</div>

@@ -1,0 +1,53 @@
+{
+  "openai/gpt-oss-120b": {
+    "bibliotheque": {
+      "ok": false,
+      "duree_s": 63.2,
+      "detail": "ErreurLLM: Aucun modèle n'a répondu. openai/gpt-oss-120b : limite de requêtes atteinte (réessayez dans un instant) | (attente du qu"
+    },
+    "ecommerce": {
+      "ok": false,
+      "duree_s": 61.7,
+      "detail": "ErreurLLM: Aucun modèle n'a répondu. openai/gpt-oss-120b : limite de requêtes atteinte (réessayez dans un instant) | (attente du qu"
+    },
+    "hotel": {
+      "ok": false,
+      "duree_s": 116.4,
+      "detail": "ErreurLLM: Aucun modèle n'a répondu. openai/gpt-oss-120b : limite de requêtes atteinte (réessayez dans un instant) | (attente du qu"
+    }
+  },
+  "qwen/qwen3.8-27b": {
+    "bibliotheque": {
+      "ok": false,
+      "duree_s": 83.3,
+      "detail": "ErreurLLM: Aucun modèle n'a répondu. qwen/qwen3.8-27b : limite de requêtes atteinte (réessayez dans un instant) | (attente du quota"
+    },
+    "ecommerce": {
+      "ok": false,
+      "duree_s": 16.4,
+      "detail": "ErreurLLM: Aucun modèle n'a répondu. qwen/qwen3.8-27b : limite de requêtes atteinte (réessayez dans un instant) | (attente du quota"
+    },
+    "hotel": {
+      "ok": false,
+      "duree_s": 6.9,
+      "detail": "ErreurLLM: Aucun modèle n'a répondu. qwen/qwen3.8-27b : limite de requêtes atteinte (réessayez dans un instant) | (attente du quota"
+    }
+  },
+  "openai/gpt-oss-20b": {
+    "bibliotheque": {
+      "ok": true,
+      "duree_s": 7.1,
+      "detail": "conforme"
+    },
+    "ecommerce": {
+      "ok": false,
+      "duree_s": 9.7,
+      "detail": "ErreurLLM: Aucun modèle n'a répondu. openai/gpt-oss-20b : requête refusée (400) : {\"error\":{\"message\":\"Failed to generate JSON. Ple"
+    },
+    "hotel": {
+      "ok": true,
+      "duree_s": 7.1,
+      "detail": "conforme"
+    }
+  }
+}

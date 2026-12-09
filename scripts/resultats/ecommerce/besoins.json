@@ -1,0 +1,145 @@
+{
+  "besoins_fonctionnels": [
+    {
+      "priorite_moscow": "must",
+      "id": "BF1",
+      "titre": "Parcourir le catalogue de produits",
+      "description": "Le système doit permettre à un client de visualiser l’ensemble des produits disponibles.",
+      "acteurs": [
+        "Client"
+      ]
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BF2",
+      "titre": "Filtrer les produits par taille",
+      "description": "Le système doit permettre à un client de filtrer les produits affichés par taille.",
+      "acteurs": [
+        "Client"
+      ]
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BF3",
+      "titre": "Filtrer les produits par couleur",
+      "description": "Le système doit permettre à un client de filtrer les produits affichés par couleur.",
+      "acteurs": [
+        "Client"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF4",
+      "titre": "Ajouter un article au panier",
+      "description": "Le système doit permettre à un client d’ajouter un produit à son panier.",
+      "acteurs": [
+        "Client"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF5",
+      "titre": "Passer une commande",
+      "description": "Le système doit permettre à un client de valider les articles du panier et de créer une commande.",
+      "acteurs": [
+        "Client"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF6",
+      "titre": "Payer par carte bancaire",
+      "description": "Le système doit permettre à un client de régler sa commande via paiement par carte bancaire.",
+      "acteurs": [
+        "Client"
+      ]
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BF7",
+      "titre": "Suivre la livraison d’une commande",
+      "description": "Le système doit permettre à un client de consulter l’état de livraison d’une commande.",
+      "acteurs": [
+        "Client"
+      ]
+    },
+    {
+      "priorite_moscow": "could",
+      "id": "BF8",
+      "titre": "Retourner un article sous 30 jours",
+      "description": "Le système doit permettre à un client de retourner un article dans un délai de 30 jours après réception.",
+      "acteurs": [
+        "Client"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF9",
+      "titre": "Mettre à jour les produits",
+      "description": "Le système doit permettre à un gestionnaire de stock d’ajouter, modifier ou supprimer des produits.",
+      "acteurs": [
+        "GestionnaireStock"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF10",
+      "titre": "Mettre à jour les quantités de stock",
+      "description": "Le système doit permettre à un gestionnaire de stock de modifier les quantités disponibles d’un produit.",
+      "acteurs": [
+        "GestionnaireStock"
+      ]
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BF11",
+      "titre": "Consulter les statistiques de ventes",
+      "description": "Le système doit permettre à un administrateur de visualiser les statistiques de ventes par période.",
+      "acteurs": [
+        "Administrateur"
+      ]
+    }
+  ],
+  "besoins_non_fonctionnels": [
+    {
+      "priorite_moscow": "must",
+      "id": "BNF1",
+      "titre": "Capacité de charge concurrentielle",
+      "description": "Le site doit supporter 5000 visiteurs simultanés sans dégradation de performance.",
+      "categorie": "performance",
+      "critere_mesurable": "95 % des requêtes < 2 s avec 5000 utilisateurs simultanés"
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BNF2",
+      "titre": "Sécurité des paiements",
+      "description": "Les paiements par carte bancaire doivent être sécurisés conformément aux normes PCI DSS.",
+      "categorie": "securite",
+      "critere_mesurable": "conformité PCI DSS niveau 3, chiffrement TLS 1.2+"
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BNF3",
+      "titre": "Disponibilité du service",
+      "description": "Le site doit être disponible pendant les heures d’ouverture du magasin.",
+      "categorie": "fiabilite",
+      "critere_mesurable": "disponibilité >= 99,5 % par mois"
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BNF4",
+      "titre": "Temps de réponse de l’affichage produit",
+      "description": "La page produit doit se charger rapidement.",
+      "categorie": "performance",
+      "critere_mesurable": "95 % des pages produit chargées < 3 s"
+    },
+    {
+      "priorite_moscow": "could",
+      "id": "BNF5",
+      "titre": "Facilité d’utilisation du panier",
+      "description": "Un client novice doit pouvoir ajouter un article au panier en moins de 3 clics.",
+      "categorie": "utilisabilite",
+      "critere_mesurable": "90 % des testeurs ajoutent un article en <= 3 clics"
+    }
+  ]
+}

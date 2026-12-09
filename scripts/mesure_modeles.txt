@@ -1,0 +1,29 @@
+[Groq] échec avec openai/gpt-oss-120b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+[Groq] échec avec openai/gpt-oss-120b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+openai/gpt-oss-120b          bibliotheque   63.2 s  KO  ErreurLLM: Aucun modèle n'a répondu. openai/gpt-oss-120b : limite de requêtes atteinte (réessayez dans un instant) | (attente du qu
+[Groq] échec avec openai/gpt-oss-120b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+[Groq] échec avec openai/gpt-oss-120b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+openai/gpt-oss-120b          ecommerce      61.7 s  KO  ErreurLLM: Aucun modèle n'a répondu. openai/gpt-oss-120b : limite de requêtes atteinte (réessayez dans un instant) | (attente du qu
+[Groq] échec avec openai/gpt-oss-120b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+[Groq] échec avec openai/gpt-oss-120b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+[Groq] échec avec openai/gpt-oss-120b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+openai/gpt-oss-120b          hotel         116.4 s  KO  ErreurLLM: Aucun modèle n'a répondu. openai/gpt-oss-120b : limite de requêtes atteinte (réessayez dans un instant) | (attente du qu
+[Groq] échec avec qwen/qwen3.8-27b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+[Groq] échec avec qwen/qwen3.8-27b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+[Groq] échec avec qwen/qwen3.8-27b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+qwen/qwen3.8-27b             bibliotheque   83.3 s  KO  ErreurLLM: Aucun modèle n'a répondu. qwen/qwen3.8-27b : limite de requêtes atteinte (réessayez dans un instant) | (attente du quota
+[Groq] échec avec qwen/qwen3.8-27b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+[Groq] échec avec qwen/qwen3.8-27b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+qwen/qwen3.8-27b             ecommerce      16.4 s  KO  ErreurLLM: Aucun modèle n'a répondu. qwen/qwen3.8-27b : limite de requêtes atteinte (réessayez dans un instant) | (attente du quota
+[Groq] échec avec qwen/qwen3.8-27b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+[Groq] échec avec qwen/qwen3.8-27b -> 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions
+qwen/qwen3.8-27b             hotel           6.9 s  KO  ErreurLLM: Aucun modèle n'a répondu. qwen/qwen3.8-27b : limite de requêtes atteinte (réessayez dans un instant) | (attente du quota
+openai/gpt-oss-20b           bibliotheque    7.1 s  OK  conforme
+[Groq] échec avec openai/gpt-oss-20b -> 400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions
+openai/gpt-oss-20b           ecommerce       9.7 s  KO  ErreurLLM: Aucun modèle n'a répondu. openai/gpt-oss-20b : requête refusée (400) : {"error":{"message":"Failed to generate JSON. Ple
+openai/gpt-oss-20b           hotel           7.1 s  OK  conforme
+
+Moyenne par modèle (essais conformes seulement) :
+  openai/gpt-oss-120b          0/3 conforme
+  qwen/qwen3.8-27b             0/3 conforme
+  openai/gpt-oss-20b           2/3 conformes, moyenne 7.1 s

@@ -1,0 +1,413 @@
+{
+  "usecase": {
+    "acteurs": [
+      "Client",
+      "Receptionniste",
+      "Directeur"
+    ],
+    "cas": [
+      {
+        "id": "UC1",
+        "nom": "Rechercher des chambres",
+        "acteurs": [
+          "Client"
+        ],
+        "besoins": [
+          "BF1"
+        ]
+      },
+      {
+        "id": "UC2",
+        "nom": "Réserver une chambre",
+        "acteurs": [
+          "Client"
+        ],
+        "besoins": [
+          "BF2"
+        ]
+      },
+      {
+        "id": "UC3",
+        "nom": "Modifier une réservation",
+        "acteurs": [
+          "Client"
+        ],
+        "besoins": [
+          "BF3"
+        ]
+      },
+      {
+        "id": "UC4",
+        "nom": "Annuler une réservation",
+        "acteurs": [
+          "Client"
+        ],
+        "besoins": [
+          "BF4"
+        ]
+      },
+      {
+        "id": "UC5",
+        "nom": "Effectuer le check‑in",
+        "acteurs": [
+          "Receptionniste"
+        ],
+        "besoins": [
+          "BF5"
+        ]
+      },
+      {
+        "id": "UC6",
+        "nom": "Effectuer le check‑out",
+        "acteurs": [
+          "Receptionniste"
+        ],
+        "besoins": [
+          "BF6"
+        ]
+      },
+      {
+        "id": "UC7",
+        "nom": "Éditer la facture",
+        "acteurs": [
+          "Receptionniste"
+        ],
+        "besoins": [
+          "BF7"
+        ]
+      },
+      {
+        "id": "UC8",
+        "nom": "Définir les tarifs",
+        "acteurs": [
+          "Directeur"
+        ],
+        "besoins": [
+          "BF8"
+        ]
+      },
+      {
+        "id": "UC9",
+        "nom": "Suivre le taux d’occupation",
+        "acteurs": [
+          "Directeur"
+        ],
+        "besoins": [
+          "BF9"
+        ]
+      },
+      {
+        "id": "UC10",
+        "nom": "Accéder au système depuis mobile",
+        "acteurs": [
+          "Client",
+          "Receptionniste",
+          "Directeur"
+        ],
+        "besoins": [
+          "BF10"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "de": "UC10",
+        "vers": "UC1",
+        "type": "extend"
+      },
+      {
+        "de": "UC10",
+        "vers": "UC2",
+        "type": "extend"
+      },
+      {
+        "de": "UC10",
+        "vers": "UC3",
+        "type": "extend"
+      },
+      {
+        "de": "UC10",
+        "vers": "UC4",
+        "type": "extend"
+      },
+      {
+        "de": "UC10",
+        "vers": "UC5",
+        "type": "extend"
+      },
+      {
+        "de": "UC10",
+        "vers": "UC6",
+        "type": "extend"
+      },
+      {
+        "de": "UC10",
+        "vers": "UC7",
+        "type": "extend"
+      },
+      {
+        "de": "UC10",
+        "vers": "UC8",
+        "type": "extend"
+      },
+      {
+        "de": "UC10",
+        "vers": "UC9",
+        "type": "extend"
+      }
+    ]
+  },
+  "classes": {
+    "classes": [
+      {
+        "nom": "Client",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "nom",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "email",
+            "type": "String",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "rechercher",
+            "parametres": "type : String, dateArrivée : Date, dateDépart : Date",
+            "retour": "List<Chambre>",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Receptionniste",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "nom",
+            "type": "String",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "checkIn",
+            "parametres": "reservation : Reservation",
+            "retour": "void",
+            "visibilite": "+"
+          },
+          {
+            "nom": "checkOut",
+            "parametres": "reservation : Reservation",
+            "retour": "void",
+            "visibilite": "+"
+          },
+          {
+            "nom": "editerFacture",
+            "parametres": "facture : Facture",
+            "retour": "void",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Directeur",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "nom",
+            "type": "String",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "definirTarif",
+            "parametres": "chambre : Chambre, tarif : float",
+            "retour": "void",
+            "visibilite": "+"
+          },
+          {
+            "nom": "suivreOccupation",
+            "parametres": "date : Date",
+            "retour": "float",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Chambre",
+        "attributs": [
+          {
+            "nom": "numero",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "type",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "capacite",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "tarif",
+            "type": "float",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "miseAJourTarif",
+            "parametres": "nouveauTarif : float",
+            "retour": "void",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Reservation",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "dateArrivee",
+            "type": "Date",
+            "visibilite": "-"
+          },
+          {
+            "nom": "dateDepart",
+            "type": "Date",
+            "visibilite": "-"
+          },
+          {
+            "nom": "nombrePersonnes",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "statut",
+            "type": "String",
+            "visibilite": "-"
+          },
+          {
+            "nom": "client",
+            "type": "Client",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "modifier",
+            "parametres": "dateArrivee : Date, dateDepart : Date, nombrePersonnes : int",
+            "retour": "void",
+            "visibilite": "+"
+          },
+          {
+            "nom": "annuler",
+            "parametres": "",
+            "retour": "void",
+            "visibilite": "+"
+          }
+        ]
+      },
+      {
+        "nom": "Facture",
+        "attributs": [
+          {
+            "nom": "id",
+            "type": "int",
+            "visibilite": "-"
+          },
+          {
+            "nom": "montant",
+            "type": "float",
+            "visibilite": "-"
+          },
+          {
+            "nom": "dateEmission",
+            "type": "Date",
+            "visibilite": "-"
+          },
+          {
+            "nom": "reservation",
+            "type": "Reservation",
+            "visibilite": "-"
+          }
+        ],
+        "methodes": [
+          {
+            "nom": "calculerMontant",
+            "parametres": "",
+            "retour": "float",
+            "visibilite": "+"
+          }
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "de": "Client",
+        "vers": "Reservation",
+        "type": "association",
+        "label": "effectue",
+        "multiplicite_de": "1",
+        "multiplicite_vers": "0..*"
+      },
+      {
+        "de": "Reservation",
+        "vers": "Chambre",
+        "type": "association",
+        "label": "concernée",
+        "multiplicite_de": "1",
+        "multiplicite_vers": "1"
+      },
+      {
+        "de": "Reservation",
+        "vers": "Facture",
+        "type": "association",
+        "label": "produit",
+        "multiplicite_de": "1",
+        "multiplicite_vers": "1"
+      },
+      {
+        "de": "Receptionniste",
+        "vers": "Reservation",
+        "type": "association",
+        "label": "gère",
+        "multiplicite_de": "0..*",
+        "multiplicite_vers": "0..*"
+      },
+      {
+        "de": "Directeur",
+        "vers": "Chambre",
+        "type": "association",
+        "label": "définit",
+        "multiplicite_de": "0..*",
+        "multiplicite_vers": "0..*"
+      }
+    ]
+  }
+}

@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load ui %}
 {% block title %}{{ besoin.code }} · {{ projet.nom }}{% endblock %}
 
-{% block breadcrumb %}{% with section=besoin.code|lower %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
+{% block breadcrumb %}{% with section=besoin.code %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
 
 {% block content %}
 <div class="page-header">
@@ -11,7 +12,7 @@
     </div>
     <div class="actions">
         <a href="{% url 'besoin_list' projet.pk %}" class="btn">Retour</a>
-        <a href="{% url 'besoin_delete' projet.pk besoin.pk %}" class="btn">Supprimer</a>
+        <a href="{% url 'besoin_delete' projet.pk besoin.pk %}" class="btn" data-supprimer="{% url 'besoin_delete' projet.pk besoin.pk %}" data-titre="Supprimer ce besoin ?" data-confirm="Le besoin {{ besoin.code }} « {{ besoin.titre }} » sera définitivement supprimé.">{% icone "corbeille" 15 %} Supprimer</a>
         <a href="{% url 'besoin_update' projet.pk besoin.pk %}" class="btn btn-primary">Modifier</a>
     </div>
 </div>
@@ -21,9 +22,10 @@
         <dl class="definition">
             <dt>Type</dt>        <dd>{{ besoin.get_type_besoin_display }}</dd>
             {% if besoin.categorie %}
-            <dt>Catégorie</dt>   <dd>{{ besoin.get_categorie_display }}</dd>
+            <dt>Catégorie</dt>   <dd><span class="badge badge-cat-{{ besoin.categorie }}">{{ besoin.get_categorie_display }}</span></dd>
             {% endif %}
             <dt>Priorité</dt>    <dd><span class="priority priority-{{ besoin.priorite }}">{{ besoin.get_priorite_display }}</span></dd>
+            {% if besoin.priorite_moscow %}<dt>MoSCoW</dt>      <dd><span class="badge badge-moscow-{{ besoin.priorite_moscow }}">{{ besoin.get_priorite_moscow_display }}</span></dd>{% endif %}
             <dt>Description</dt> <dd>{{ besoin.description|default:"—"|linebreaksbr }}</dd>
             <dt>Origine</dt>     <dd>{{ besoin.get_source_display }}</dd>
             <dt>Mis à jour</dt>  <dd class="mono small">{{ besoin.updated_at|date:"d/m/Y H:i" }}</dd>

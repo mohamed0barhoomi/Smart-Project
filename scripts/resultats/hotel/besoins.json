@@ -1,0 +1,122 @@
+{
+  "besoins_fonctionnels": [
+    {
+      "priorite_moscow": "must",
+      "id": "BF1",
+      "titre": "Rechercher des chambres",
+      "description": "Le système doit permettre à un client de rechercher des chambres disponibles selon dates, type et capacité.",
+      "acteurs": [
+        "Client"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF2",
+      "titre": "Réserver une chambre",
+      "description": "Le système doit permettre à un client de réserver une chambre et de recevoir une confirmation par e‑mail.",
+      "acteurs": [
+        "Client"
+      ]
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BF3",
+      "titre": "Modifier une réservation",
+      "description": "Le système doit permettre à un client de modifier les dates ou le nombre de personnes d’une réservation existante.",
+      "acteurs": [
+        "Client"
+      ]
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BF4",
+      "titre": "Annuler une réservation",
+      "description": "Le système doit permettre à un client d’annuler une réservation et de recevoir une confirmation d’annulation.",
+      "acteurs": [
+        "Client"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF5",
+      "titre": "Effectuer le check‑in",
+      "description": "Le système doit permettre à la réceptionniste d’enregistrer le check‑in d’un client et de mettre à jour le statut de la réservation.",
+      "acteurs": [
+        "Receptionniste"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF6",
+      "titre": "Effectuer le check‑out",
+      "description": "Le système doit permettre à la réceptionniste d’enregistrer le check‑out d’un client et de clôturer la facture.",
+      "acteurs": [
+        "Receptionniste"
+      ]
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BF7",
+      "titre": "Éditer la facture",
+      "description": "Le système doit permettre à la réceptionniste d’éditer et de finaliser la facture liée à une réservation.",
+      "acteurs": [
+        "Receptionniste"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF8",
+      "titre": "Définir les tarifs",
+      "description": "Le système doit permettre au directeur de définir ou modifier les tarifs des chambres.",
+      "acteurs": [
+        "Directeur"
+      ]
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BF9",
+      "titre": "Suivre le taux d’occupation",
+      "description": "Le système doit permettre au directeur de visualiser le taux d’occupation des chambres.",
+      "acteurs": [
+        "Directeur"
+      ]
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BF10",
+      "titre": "Accès mobile",
+      "description": "Le système doit être accessible via un navigateur mobile responsive.",
+      "acteurs": [
+        "Client",
+        "Receptionniste",
+        "Directeur"
+      ]
+    }
+  ],
+  "besoins_non_fonctionnels": [
+    {
+      "priorite_moscow": "must",
+      "id": "BNF1",
+      "titre": "Disponibilité 24/7",
+      "description": "Le service doit être disponible 24 h sur 24, 7 j/sem.",
+      "categorie": "fiabilite",
+      "critere_mesurable": "disponibilité >= 99,9 % par mois"
+    },
+    {
+      "priorite_moscow": "should",
+      "id": "BNF2",
+      "titre": "Temps de réponse mobile",
+      "description": "Les pages mobiles doivent se charger rapidement.",
+      "categorie": "performance",
+      "critere_mesurable": "95 % des requêtes < 2 s sur 100 utilisateurs simultanés"
+    },
+    {
+      "priorite_moscow": "must",
+      "id": "BNF3",
+      "titre": "Sécurité des données",
+      "description": "Les données sensibles (personnelles, facturation) doivent être protégées.",
+      "categorie": "securite",
+      "critere_mesurable": "TLS 1.2+, chiffrement AES-256 au repos, mots de passe hachés bcrypt (coût >= 12)"
+    }
+  ]
+}

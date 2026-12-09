@@ -1,0 +1,11 @@
+Pipeline IA — prompts v2.1.0 — jar PlantUML : OK
+
+=== ecommerce ===
+[Groq] échec avec openai/gpt-oss-20b -> 400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions
+  OK  (14.2 s)
+   - PlantUML cas d'utilisation : compile
+   - PlantUML classes : compile
+   - 11 BF, 5 BNF, 11 cas, 7 classes
+   - cohérence : OK
+
+Résultat : 1/1 prompts conformes

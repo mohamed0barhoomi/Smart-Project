@@ -1,13 +1,16 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from Projet_App.models import Projet
 
-from .generateur import generer_analyse, repondre_au_chat
+from .generateur import repondre_au_chat
 from .groq_client import ErreurLLM
-from .models import Message
+from .jobs import executer_generation, generation_en_cours, lancer_en_arriere_plan
+from .models import Generation, Message
 
 # Ici on utilise des vues « fonctions » (comme listeExpeditions en cours),
 # plus simples à lire pour une logique qui n'est pas un CRUD classique.
@@ -49,23 +52,70 @@ def chat(request, projet_pk):
 @login_required
 @require_POST   # cette vue n'accepte que les requêtes POST (bouton « Générer »)
 def generer(request, projet_pk):
+    """Lance la génération. Deux modes :
+    - formulaire classique : on attend la fin puis on redirige (comportement historique) ;
+    - async=1 (JavaScript) : on démarre en arrière-plan et on renvoie l'id pour suivre la progression."""
     projet = get_object_or_404(Projet, pk=projet_pk, proprietaire=request.user)
+    asynchrone = request.POST.get("async") == "1"
 
     if not projet.messages.filter(role="user").exists():
-        messages.error(request, "Décrivez d'abord votre projet dans le chat.")
+        message = "Décrivez d'abord votre projet dans le chat."
+        if asynchrone:
+            return JsonResponse({"erreur": message}, status=400)
+        messages.error(request, message)
         return redirect("chat", projet_pk=projet.pk)
 
-    try:
-        modele, avertissement = generer_analyse(projet)
-        messages.success(request, f"Besoins, diagrammes et estimation générés (modèle : {modele}).")
-        if avertissement:
+    gen = generation_en_cours(projet)
+    if gen is None:
+        gen = Generation.objects.create(projet=projet, etape="analyse", message="Démarrage…")
+        if asynchrone:
+            lancer_en_arriere_plan(gen)
+        else:
+            executer_generation(gen.pk)
+
+    if asynchrone:
+        return JsonResponse({"id": gen.pk})
+    gen.refresh_from_db()
+    return _redirection_resultat(request, projet, gen)
+
+
+def _redirection_resultat(request, projet, gen):
+    """Messages flash + redirection selon l'issue de la génération (partagé par les deux modes)."""
+    if gen.statut == "terminee":
+        messages.success(request, f"Besoins et diagrammes générés (modèle : {gen.modele}).")
+        for avertissement in gen.avertissements:
             messages.warning(request, avertissement)
         return redirect("projet_detail", pk=projet.pk)
-    except ErreurLLM as e:
-        messages.error(request, f"La génération a échoué : {e}")
-    except Exception as e:  # réponse de l'IA inattendue
-        messages.error(request, f"La réponse de l'IA n'a pas pu être traitée ({e}). Réessayez.")
+    if gen.statut == "clarification":
+        messages.warning(request, "Votre description est trop vague : répondez aux questions de l'assistant.")
+    elif gen.statut == "en_cours":
+        messages.info(request, "Une génération est déjà en cours pour ce projet.")
+    else:
+        messages.error(request, gen.message)
     return redirect("chat", projet_pk=projet.pk)
+
+
+@login_required
+def statut_generation(request, projet_pk, pk):
+    """État d'une génération (interrogé en JavaScript pour la barre de progression)."""
+    projet = get_object_or_404(Projet, pk=projet_pk, proprietaire=request.user)
+    gen = get_object_or_404(Generation, pk=pk, projet=projet)
+    if gen.statut == "en_cours":
+        generation_en_cours(projet)          # marque les générations abandonnées
+        gen.refresh_from_db()
+    return JsonResponse({
+        "statut": gen.statut, "etape": gen.etape, "pourcentage": gen.pourcentage, "message": gen.message,
+        "modele": gen.modele, "secours": gen.secours, "avertissements": gen.avertissements,
+        "suite": reverse("resultat_generation", args=[projet.pk, gen.pk]),
+    })
+
+
+@login_required
+def resultat_generation(request, projet_pk, pk):
+    """Fin d'une génération lancée en JavaScript : affiche les messages flash puis redirige."""
+    projet = get_object_or_404(Projet, pk=projet_pk, proprietaire=request.user)
+    gen = get_object_or_404(Generation, pk=pk, projet=projet)
+    return _redirection_resultat(request, projet, gen)
 
 
 @login_required

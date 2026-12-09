@@ -23,3 +23,31 @@ class Message(models.Model):
 
     def __str__(self):
         return f"{self.role} : {self.contenu[:40]}"
+
+
+class Generation(models.Model):
+    """Une exécution de la génération IA d'un projet (permet d'afficher la progression en direct)."""
+
+    STATUT_CHOICES = [
+        ("en_cours", "En cours"),
+        ("terminee", "Terminée"),
+        ("clarification", "Questions de clarification"),
+        ("erreur", "Erreur"),
+    ]
+
+    projet = models.ForeignKey(Projet, on_delete=models.CASCADE, related_name="generations")
+    statut = models.CharField(max_length=15, choices=STATUT_CHOICES, default="en_cours")
+    etape = models.CharField(max_length=20, blank=True)
+    pourcentage = models.PositiveSmallIntegerField(default=0)
+    message = models.TextField(blank=True)          # libellé de l'étape, ou message d'erreur final
+    modele = models.CharField(max_length=200, blank=True)
+    secours = models.BooleanField(default=False)    # générateur historique utilisé
+    avertissements = models.JSONField(default=list, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"Génération {self.pk} ({self.statut})"

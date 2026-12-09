@@ -83,7 +83,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "fr-fr"
-TIME_ZONE = "Africa/Tunis"
+TIME_ZONE = "Europe/Paris"
 USE_I18N = True
 USE_TZ = True
 
@@ -131,7 +131,27 @@ GROQ_MODELS = [
     m.strip()
     for m in os.getenv(
         "GROQ_MODELS",
-        "openai/gpt-oss-120b,llama-3.3-70b-versatile,openai/gpt-oss-20b",
+        "openai/gpt-oss-20b,openai/gpt-oss-120b,qwen/qwen3.8-27b",
     ).split(",")
     if m.strip()
 ]
+
+# --- PlantUML local (validation du code généré par l'IA, voir README pour télécharger le jar) ---
+PLANTUML_JAR = BASE_DIR / "tools" / "plantuml.jar"
+PLANTUML_JAVA = os.getenv("PLANTUML_JAVA", "java")
+PLANTUML_TIMEOUT = 30
+# Mise en page des diagrammes : "auto" = Graphviz s'il est installé (commande `dot`), sinon Smetana (inclus dans le jar)
+PLANTUML_LAYOUT = os.getenv("PLANTUML_LAYOUT", "auto")
+# Graphviz : nom ou chemin complet de dot. Si introuvable, ai/plantuml.py cherche dans C:\Program Files\Graphviz*\bin.
+GRAPHVIZ_DOT = os.getenv("GRAPHVIZ_DOT", "dot")
+
+# Délai maximal d'un appel à l'API Groq (secondes)
+GROQ_TIMEOUT = int(os.getenv("GROQ_TIMEOUT", "30"))   # secondes par appel ; au-delà, on passe au modèle suivant
+# Effort de raisonnement des modèles gpt-oss : low | medium | high (low = plus rapide et moins de tokens)
+GROQ_REASONING_EFFORT = os.getenv("GROQ_REASONING_EFFORT", "low")
+
+# Hachage rapide uniquement pendant les tests (les tests créent beaucoup d'utilisateurs).
+import sys
+if "test" in sys.argv:
+    PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+    GROQ_API_KEY = ""     # les tests ne doivent jamais appeler la vraie API

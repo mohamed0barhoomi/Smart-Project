@@ -2,7 +2,7 @@
 {% block title %}{% if object %}Modifier le projet{% else %}Nouveau projet{% endif %}{% endblock %}
 
 {% block breadcrumb %}
-<div class="breadcrumb"><a href="{% url 'projet_list' %}">projets</a><span>/</span>{% if object %}modifier{% else %}nouveau{% endif %}</div>
+<nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="{% url 'dashboard' %}">Accueil</a></li><li><a href="{% url 'projet_list' %}">Projets</a></li><li aria-current="page">{% if object %}Modifier{% else %}Nouveau{% endif %}</li></ol></nav>
 {% endblock %}
 
 {% block content %}

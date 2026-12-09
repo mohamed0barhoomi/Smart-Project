@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load ui %}
 {% block title %}{{ projet.nom }}{% endblock %}
 
 {% block breadcrumb %}{% include "partials/breadcrumb_projet.html" %}{% endblock %}
@@ -10,9 +11,18 @@
         <p>{{ projet.description|default:"Pas de résumé." }}</p>
     </div>
     <div class="actions">
-        <a href="{% url 'projet_update' projet.pk %}" class="btn">Modifier</a>
-        <a href="{% url 'projet_delete' projet.pk %}" class="btn">Supprimer</a>
-        <a href="{% url 'chat' projet.pk %}" class="btn btn-primary">Ouvrir le chat</a>
+        <a href="{% url 'chat' projet.pk %}" class="btn btn-primary">{% icone "sparkles" 15 %} Générer avec l'IA</a>
+        <div class="menu-actions" data-menu>
+            <button type="button" class="btn btn-icone" data-menu-bouton aria-haspopup="menu" aria-expanded="false" aria-label="Plus d'actions" title="Plus d'actions">{% icone "ellipsis" 16 %}</button>
+            <div class="menu-liste" role="menu" hidden>
+                <a role="menuitem" href="{% url 'besoin_create' projet.pk %}" data-tiroir>{% icone "plus" 15 %} Ajouter un besoin</a>
+                <a role="menuitem" href="{% url 'diagramme_create' projet.pk %}?type=usecase">{% icone "workflow" 15 %} Nouveau diagramme de cas d'utilisation</a>
+                <a role="menuitem" href="{% url 'diagramme_create' projet.pk %}?type=classe">{% icone "workflow" 15 %} Nouveau diagramme de classes</a>
+                <a role="menuitem" href="{% url 'chat' projet.pk %}">{% icone "chat" 15 %} Ouvrir le chat</a>
+                <a role="menuitem" href="{% url 'projet_update' projet.pk %}" data-tiroir>{% icone "crayon" 15 %} Modifier le projet</a>
+                <a role="menuitem" class="danger" href="{% url 'projet_delete' projet.pk %}" data-supprimer="{% url 'projet_delete' projet.pk %}" data-titre="Supprimer ce projet ?" data-confirm="Le projet « {{ projet.nom }} » et tous ses besoins, diagrammes et messages seront définitivement supprimés.">{% icone "corbeille" 15 %} Supprimer le projet</a>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -27,7 +37,7 @@
         <div class="value">{{ nb_diagrammes }}</div><div class="label">Diagrammes</div>
     </a>
     <a href="{% url 'chat' projet.pk %}" class="card stat">
-        <div class="value">{{ nb_messages }}</div><div class="label">Messages échangés</div>
+        <div class="value">{{ nb_messages }}</div><div class="label">Messages du chat</div>
     </a>
 </div>
 
@@ -42,53 +52,135 @@
 </div>
 {% endif %}
 
-{% if not nb_messages %}
-<div class="empty">
-    <h3>Ce projet n'est pas encore décrit</h3>
-    <p>Expliquez votre idée dans le chat : l'assistant vous posera quelques questions,<br>puis générera les besoins et les diagrammes.</p>
-    <a href="{% url 'chat' projet.pk %}" class="btn btn-primary">Commencer la description</a>
-</div>
+{% if vide %}
+{% url 'chat' projet.pk as url_chat %}
+{% include "partials/etat_vide.html" with titre="Ce projet est vide pour le moment" texte="Décrivez votre idée dans le chat : l'assistant vous posera quelques questions, puis générera les besoins et les diagrammes UML." cta_url=url_chat cta_label="Commencer dans le chat" %}
 {% else %}
-<div class="grid-2">
-    <div class="card">
+
+<div class="grid-2 apercu-grille">
+    <section class="card" aria-labelledby="t-moscow">
+        <div class="card-header"><h2 id="t-moscow">Besoins par priorité MoSCoW</h2></div>
+        {% if moscow %}
+        <ul class="barres">
+            {% for m in moscow %}
+            <li class="barre-ligne">
+                <span><span class="badge badge-moscow-{{ m.code }}">{{ m.libelle }}</span></span>
+                <span class="barre-piste" aria-hidden="true"><span class="barre-valeur" style="width: {{ m.pct }}%"></span></span>
+                <span class="mono small">{{ m.n }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="card-body"><p class="muted">Aucun besoin pour l'instant.</p></div>
+        {% endif %}
+    </section>
+
+    <section class="card" aria-labelledby="t-cats">
+        <div class="card-header"><h2 id="t-cats">Besoins non fonctionnels par catégorie</h2><span class="muted small">ISO 25010</span></div>
+        {% if categories %}
+        <ul class="barres">
+            {% for c in categories %}
+            <li class="barre-ligne">
+                <span><span class="badge badge-cat-{{ c.code }}">{{ c.libelle }}</span></span>
+                <span class="barre-piste" aria-hidden="true"><span class="barre-valeur" style="width: {{ c.pct }}%"></span></span>
+                <span class="mono small">{{ c.n }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="card-body"><p class="muted">Aucun besoin non fonctionnel pour l'instant.</p></div>
+        {% endif %}
+    </section>
+</div>
+
+<section class="card couverture" aria-labelledby="t-couv">
+    <div class="card-header"><h2 id="t-couv">Couverture des besoins fonctionnels</h2>
+        <a href="{% url 'matrice_tracabilite' projet.pk %}" class="btn btn-sm">{% icone "liste" 14 %} Matrice de traçabilité</a></div>
+    <div class="card-body">
+        {% if couverture %}
+        <p class="couverture-chiffres"><strong class="mono">{{ couverture.couverts }}/{{ couverture.total }}</strong> besoins fonctionnels sont couverts par un cas d'utilisation <span class="muted">({{ couverture.pct }} %)</span>
+            {% if couverture.exacte %}<span class="badge badge-exacte" title="Calculée d'après les liens enregistrés entre cas d'utilisation et besoins">Exacte</span>{% else %}<span class="badge badge-estimation" title="Aucun lien enregistré : estimation par mots-clés">Estimation</span>{% endif %}</p>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ couverture.pct }}" aria-label="Couverture"><div class="progress-bar" style="width: {{ couverture.pct }}%"></div></div>
+        {% if couverture.non_couverts %}
+        <h3 class="couverture-titre">Non couverts</h3>
+        <ul class="liste-simple">
+            {% for b in couverture.non_couverts %}
+            <li><span class="tag tag-f">{{ b.code }}</span> <a href="{% url 'besoin_detail' projet.pk b.pk %}">{{ b.titre }}</a></li>
+            {% endfor %}
+            {% if couverture.autres %}<li class="muted small">… et {{ couverture.autres }} autre{{ couverture.autres|pluralize }} (<a href="{% url 'besoin_list' projet.pk %}?type=F">voir les besoins</a>)</li>{% endif %}
+        </ul>
+        {% else %}
+        <p class="muted">Tous vos besoins fonctionnels sont couverts.</p>
+        {% endif %}
+        {% if couverture.exacte %}
+        <p class="muted small couverture-note">D'après les liens cas d'utilisation ↔ besoins (générés par l'IA ou saisis dans l'éditeur).</p>
+        {% else %}
+        <p class="couverture-alerte small">Aucun lien enregistré pour ce projet : cette couverture est une <strong>estimation par mots-clés</strong>. Pour la rendre exacte, régénérez avec l'IA ou liez les cas d'utilisation aux besoins dans l'éditeur (panneau Propriétés).</p>
+        {% endif %}
+        {% elif pas_de_cas %}
+        <p class="muted">Aucun diagramme de cas d'utilisation : créez-en un pour mesurer la couverture de vos besoins.</p>
+        <a href="{% url 'diagramme_create' projet.pk %}?type=usecase" class="btn btn-sm">Nouveau diagramme de cas d'utilisation</a>
+        {% else %}
+        <p class="muted">Ajoutez des besoins fonctionnels et un diagramme de cas d'utilisation pour mesurer la couverture.</p>
+        {% endif %}
+    </div>
+</section>
+
+<div class="grid-2 apercu-grille">
+    <section class="card" aria-labelledby="t-derniers">
         <div class="card-header">
-            <h2>Derniers besoins</h2>
+            <h2 id="t-derniers">Derniers besoins modifiés</h2>
             <a href="{% url 'besoin_list' projet.pk %}" class="btn btn-sm">Tout voir</a>
         </div>
-        <table class="table">
+        <div class="table-wrap"><table class="table">
             <tbody>
             {% for besoin in derniers_besoins %}
-                <tr>
-                    <td style="width: 70px;"><span class="tag {% if besoin.type_besoin == 'F' %}tag-f{% else %}tag-nf{% endif %}">{{ besoin.code }}</span></td>
+                <tr data-href="{% url 'besoin_detail' projet.pk besoin.pk %}">
+                    <td style="width: 76px;"><span class="tag {% if besoin.type_besoin == 'F' %}tag-f{% else %}tag-nf{% endif %}">{{ besoin.code_calcule }}</span></td>
                     <td><a href="{% url 'besoin_detail' projet.pk besoin.pk %}" class="cell-title">{{ besoin.titre }}</a></td>
+                    <td class="muted small" style="white-space: nowrap;">{{ besoin.updated_at|il_y_a }}</td>
                 </tr>
             {% empty %}
                 <tr><td class="muted">Aucun besoin. Lancez la génération depuis le chat.</td></tr>
             {% endfor %}
             </tbody>
-        </table>
-    </div>
+        </table></div>
+    </section>
 
-    <div class="card">
-        <div class="card-header">
-            <h2>Diagrammes</h2>
-            <a href="{% url 'diagramme_list' projet.pk %}" class="btn btn-sm">Tout voir</a>
-        </div>
-        <table class="table">
-            <tbody>
-            {% for d in diagrammes %}
-                <tr>
-                    <td>
-                        <a href="{% url 'diagramme_detail' projet.pk d.pk %}" class="cell-title">{{ d.titre }}</a>
-                        <div class="cell-sub">{{ d.get_type_diagramme_display }}</div>
-                    </td>
-                </tr>
-            {% empty %}
-                <tr><td class="muted">Aucun diagramme pour l'instant.</td></tr>
-            {% endfor %}
-            </tbody>
-        </table>
-    </div>
+    <section class="card" aria-labelledby="t-infos">
+        <div class="card-header"><h2 id="t-infos">Informations</h2></div>
+        <dl class="infos">
+            <div><dt>Créé le</dt><dd>{{ projet.created_at|date:"j F Y" }}</dd></div>
+            <div><dt>Dernière modification</dt><dd>{{ projet.updated_at|il_y_a }}</dd></div>
+            <div><dt>Dernière génération IA</dt><dd>{% if generation %}{{ generation.created_at|il_y_a }}{% if generation.modele %} <span class="muted small">· {{ generation.modele }}</span>{% endif %}{% else %}<span class="muted">Jamais</span>{% endif %}</dd></div>
+        </dl>
+    </section>
 </div>
+
+<section aria-labelledby="t-diag" class="apercu-diagrammes">
+    <div class="section-tete">
+        <h2 id="t-diag">Diagrammes</h2>
+        <a href="{% url 'diagramme_list' projet.pk %}" class="btn btn-sm">Tout voir{% if diagrammes_en_plus %} (+{{ diagrammes_en_plus }}){% endif %}</a>
+    </div>
+    {% if diagrammes %}
+    <div class="diagram-grid">
+        {% for d in diagrammes %}
+        <div class="card">
+            <a href="{% url 'diagramme_update' projet.pk d.pk %}" class="diagram-thumb" data-src="{% url 'diagramme_export' projet.pk d.pk 'svg' %}?inline=1" data-fallback="{{ d.image_url }}" aria-label="Ouvrir {{ d.titre }}">
+                <div class="skeleton" aria-hidden="true"></div>
+                <img alt="{{ d.titre }}">
+            </a>
+            <div class="card-body" style="padding: 12px 16px;">
+                <a href="{% url 'diagramme_update' projet.pk d.pk %}" class="cell-title">{{ d.titre }}</a>
+                <div class="cell-sub">{{ d.get_type_diagramme_display }}{% if d.source == "ia" %} · <span class="tag tag-ia">IA</span>{% endif %}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card"><div class="card-body"><p class="muted">Aucun diagramme pour l'instant.</p>
+        <a href="{% url 'diagramme_create' projet.pk %}?type=usecase" class="btn btn-sm">Nouveau diagramme</a></div></div>
+    {% endif %}
+</section>
 {% endif %}
 {% endblock %}

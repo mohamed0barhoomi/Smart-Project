@@ -1,0 +1,43 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Utilisateur {
+  - id : int
+  - nom : String
+  - email : String
+  - motDePasse : String
+  - type : String
+  + authentifier(motDePasse : String) : boolean
+}
+class Livre {
+  - id : int
+  - titre : String
+  - auteur : String
+  - isbn : String
+  - disponible : boolean
+  + rechercher(critere : String) : List<Livre>
+}
+class Pret {
+  - id : int
+  - dateEmprunt : DateTime
+  - dateRetourPrev : DateTime
+  - dateRetourReelle : DateTime
+  - penalite : float
+  + prolonger() : void
+}
+class Bibliothecaire {
+  - id : int
+  - nom : String
+  + enregistrerLivre(livre : Livre) : void
+  + gererRetour(pret : Pret) : void
+  + appliquerPenalite(pret : Pret) : void
+}
+class Administrateur {
+  - id : int
+  - nom : String
+  + gererComptes() : void
+}
+Utilisateur "1" -- "0..*" Pret : effectue
+Livre "1" -- "0..*" Pret : concerne
+Bibliothecaire "0..*" -- "0..*" Pret : gère
+Administrateur "0..*" -- "0..*" Utilisateur : gère
+@enduml

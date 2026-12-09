@@ -1,76 +1,247 @@
 {% extends "base.html" %}
-{% block title %}{% if object %}Modifier le diagramme{% else %}Nouveau diagramme{% endif %}{% endblock %}
+{% load static ui %}
+{% block title %}{% if object %}Éditeur · {{ object.titre }}{% else %}Nouveau diagramme{% endif %}{% endblock %}
+{% block page_class %}page-editeur{% endblock %}
 
-{% block breadcrumb %}{% with section="diagrammes" %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
+{% block breadcrumb %}{% with section="Diagrammes" %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{% static 'css/editeur.css' %}">
+{# Import map : CodeMirror 6 est hébergé localement (static/vendor/codemirror/, aucun CDN : fonctionne hors ligne). #}
+{# Les 7 paquets sont regroupés dans un seul fichier : chaque nom pointe donc vers ce même module. #}
+<script type="importmap">
+{"imports": {
+  "@codemirror/state": "{% static 'vendor/codemirror/codemirror.bundle.js' %}",
+  "@codemirror/view": "{% static 'vendor/codemirror/codemirror.bundle.js' %}",
+  "@codemirror/commands": "{% static 'vendor/codemirror/codemirror.bundle.js' %}",
+  "@codemirror/language": "{% static 'vendor/codemirror/codemirror.bundle.js' %}",
+  "@codemirror/autocomplete": "{% static 'vendor/codemirror/codemirror.bundle.js' %}",
+  "@codemirror/lint": "{% static 'vendor/codemirror/codemirror.bundle.js' %}",
+  "@lezer/highlight": "{% static 'vendor/codemirror/codemirror.bundle.js' %}",
+  "@maxgraph/core": "{% static 'vendor/maxgraph/maxgraph.bundle.js' %}"
+}}
+</script>
+{% endblock %}
 
 {% block content %}
-<div class="page-header">
-    <div>
-        <h1>{% if object %}Modifier « {{ object.titre }} »{% else %}Nouveau diagramme{% endif %}</h1>
-        <p>Modifiez le code à gauche : l'aperçu se met à jour automatiquement.
-            <a href="https://plantuml.com/fr/" target="_blank" style="color: var(--accent);">Syntaxe PlantUML</a></p>
-    </div>
-</div>
-
-<form method="post" novalidate class="editor-layout">
+<div class="ed" id="editeur-app" data-mode="{% if object %}edition{% else %}creation{% endif %}">
+<form method="post" id="form-editeur" novalidate>
     {% csrf_token %}
-    <div class="card">
-        <div class="card-body">
-            {% include "partials/form_fields.html" %}
-            <div class="form-actions">
-                <a href="{% if object %}{% url 'diagramme_detail' projet.pk object.pk %}{% else %}{% url 'diagramme_list' projet.pk %}{% endif %}" class="btn">Annuler</a>
-                <button type="submit" class="btn btn-primary">Enregistrer</button>
+    {% if form.non_field_errors or form.code_plantuml.errors or form.titre.errors %}
+    <div class="flash flash-error" role="alert">
+        {{ form.non_field_errors|join:" " }}
+        {% for e in form.titre.errors %}Titre : {{ e }} {% endfor %}
+        {% for e in form.code_plantuml.errors %}Code : {{ e }} {% endfor %}
+    </div>
+    {% endif %}
+
+    <header class="ed-entete">
+        <div class="ed-identite">
+            <label class="sr-only" for="id_type_diagramme">Type de diagramme</label>
+            {{ form.type_diagramme }}
+            <label class="sr-only" for="id_titre">Titre du diagramme</label>
+            {{ form.titre }}
+        </div>
+        <div class="ed-onglets" role="tablist" aria-label="Mode d'édition">
+            <button type="button" role="tab" class="ed-onglet" id="ed-onglet-visuel" aria-selected="true" aria-controls="ed-vue-visuel">{% icone "layout-dashboard" 15 %} Visuel</button>
+            <button type="button" role="tab" class="ed-onglet" id="ed-onglet-code" aria-selected="false" aria-controls="ed-vue-code" tabindex="-1">{% icone "code" 15 %} Code PlantUML</button>
+        </div>
+        <div class="ed-etat" id="ed-etat" data-etat="ok" role="status" aria-live="polite">{% if object %}Enregistré{% else %}Nouveau diagramme{% endif %}</div>
+        <div class="ed-actions">
+            {% if object %}
+            <button type="button" class="btn btn-sm" id="ed-btn-versions" aria-expanded="false" aria-controls="ed-versions">
+                {% icone "history" 15 %} Historique <span class="count" id="ed-nb-versions">{{ nb_versions }}</span></button>
+            <button type="button" class="btn btn-sm" id="ed-btn-ia" aria-haspopup="dialog" aria-controls="ia-tiroir">{% icone "sparkles" 15 %} Améliorer avec l'IA</button>
+            <dialog id="ia-tiroir" class="tiroir ia-tiroir" aria-labelledby="ia-titre">
+                {# Étape 1 : la demande #}
+                <section class="ia-etape" data-etape="saisie">
+                    <header class="tiroir-tete">
+                        <h2 id="ia-titre">Améliorer le diagramme avec l'IA</h2>
+                        <button type="button" class="btn btn-ghost btn-icone-seul" data-ia-fermer aria-label="Fermer">{% icone "x" 18 %}</button>
+                    </header>
+                    <div class="tiroir-corps">
+                        <p class="ia-intro">Décrivez ce que l'IA doit changer. Vous verrez un aperçu des modifications avant de les appliquer ; l'état actuel reste dans l'historique.</p>
+                        <label for="ia-instruction"><strong>Que faut-il modifier ?</strong></label>
+                        <textarea id="ia-instruction" rows="4" maxlength="800" placeholder="Ex : ajoute une classe Paiement liée à Commande, avec les multiplicités"></textarea>
+                        <p class="ia-suggestions-titre small muted">Suggestions</p>
+                        <div class="ia-suggestions" id="ia-suggestions"></div>
+                        <p class="ia-erreur-saisie small" id="ia-saisie-erreur" role="alert" hidden></p>
+                    </div>
+                    <footer class="tiroir-pied">
+                        <span class="small muted ia-raccourci"><kbd>Ctrl</kbd> + <kbd>Entrée</kbd></span>
+                        <button type="button" class="btn" data-ia-fermer>Annuler</button>
+                        <button type="button" class="btn btn-primary" id="ia-lancer">{% icone "sparkles" 15 %} Améliorer</button>
+                    </footer>
+                </section>
+                {# Étape 2 : l'IA travaille #}
+                <section class="ia-etape" data-etape="attente" hidden>
+                    <header class="tiroir-tete"><h2>L'IA travaille…</h2></header>
+                    <div class="tiroir-corps">
+                        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5" id="ia-progression"><div class="progress-bar" id="ia-barre"></div></div>
+                        <p id="ia-message" role="status" aria-live="polite">Préparation de la demande…</p>
+                        <p class="small muted">Cela prend en général quelques secondes. Rien n'est modifié tant que vous n'avez pas validé l'aperçu.</p>
+                    </div>
+                    <footer class="tiroir-pied"><button type="button" class="btn" id="ia-annuler-attente">Annuler</button></footer>
+                </section>
+                {# Étape 3 : aperçu des changements #}
+                <section class="ia-etape" data-etape="apercu" hidden>
+                    <header class="tiroir-tete">
+                        <h2>Aperçu des modifications</h2>
+                        <button type="button" class="btn btn-ghost btn-icone-seul" data-ia-fermer aria-label="Fermer">{% icone "x" 18 %}</button>
+                    </header>
+                    <div class="tiroir-corps" id="ia-apercu"></div>
+                    <footer class="tiroir-pied">
+                        <button type="button" class="btn btn-ghost" id="ia-modifier-demande">Modifier ma demande</button>
+                        <button type="button" class="btn" data-ia-fermer>Annuler</button>
+                        <button type="button" class="btn btn-primary" id="ia-appliquer">Appliquer</button>
+                    </footer>
+                </section>
+                {# Étape 4 : erreur #}
+                <section class="ia-etape" data-etape="erreur" hidden>
+                    <header class="tiroir-tete">
+                        <h2>L'amélioration a échoué</h2>
+                        <button type="button" class="btn btn-ghost btn-icone-seul" data-ia-fermer aria-label="Fermer">{% icone "x" 18 %}</button>
+                    </header>
+                    <div class="tiroir-corps">
+                        <p class="ia-erreur" id="ia-erreur-texte" role="alert"></p>
+                        <p class="small muted">Votre diagramme n'a pas été modifié.</p>
+                    </div>
+                    <footer class="tiroir-pied">
+                        <button type="button" class="btn" data-ia-fermer>Fermer</button>
+                        <button type="button" class="btn btn-primary" id="ia-reessayer">Réessayer</button>
+                    </footer>
+                </section>
+            </dialog>
+            <div class="ed-menu">
+                <button type="button" class="btn btn-sm" id="ed-btn-export" aria-expanded="false" aria-controls="ed-menu-export">{% icone "download" 15 %} Exporter {% icone "chevron-down" 14 %}</button>
+                <div class="ed-popover ed-popover-export" id="ed-menu-export" hidden>
+                    <a href="#" data-export="png">Image PNG</a>
+                    <a href="#" data-export="svg">Image SVG</a>
+                    <a href="#" data-export="pdf">Document PDF</a>
+                    <a href="#" data-export="puml">Code PlantUML (.puml)</a>
+                </div>
             </div>
+            {% endif %}
+            <a href="{% if object %}{% url 'diagramme_detail' projet.pk object.pk %}{% else %}{% url 'diagramme_list' projet.pk %}{% endif %}" class="btn btn-sm">{% if object %}Fermer{% else %}Annuler{% endif %}</a>
+            <button type="submit" class="btn btn-primary btn-sm" id="ed-enregistrer" title="Ctrl+S">Enregistrer</button>
+        </div>
+    </header>
+
+    <div class="ed-vue" id="ed-vue-visuel" role="tabpanel" aria-labelledby="ed-onglet-visuel">
+        <div class="dv-message" id="dv-message" role="alert" hidden></div>
+        <div class="dv-barre" role="toolbar" aria-label="Outils du diagramme">
+            <div class="ed-groupe">
+                <button type="button" class="btn btn-icone" id="dv-annuler" title="Annuler (Ctrl+Z)" aria-label="Annuler">{% icone "undo-2" 16 %}</button>
+                <button type="button" class="btn btn-icone" id="dv-retablir" title="Rétablir (Ctrl+Y)" aria-label="Rétablir">{% icone "redo-2" 16 %}</button>
+            </div>
+            <div class="ed-groupe">
+                <button type="button" class="btn btn-icone" id="dv-zoom-moins" title="Zoom arrière (-)" aria-label="Zoom arrière">{% icone "zoom-out" 16 %}</button>
+                <button type="button" class="btn btn-icone" id="dv-zoom-plus" title="Zoom avant (+)" aria-label="Zoom avant">{% icone "zoom-in" 16 %}</button>
+                <button type="button" class="btn btn-icone" id="dv-ajuster" title="Ajuster à l'écran (0)" aria-label="Ajuster à l'écran">{% icone "scan" 16 %}</button>
+                <span class="ed-zoom-val" id="dv-zoom-val" aria-live="off">100 %</span>
+            </div>
+            <div class="ed-groupe">
+                <button type="button" class="btn btn-icone" id="dv-grille" aria-pressed="true" title="Grille magnétique" aria-label="Grille magnétique">{% icone "grid-3x3" 16 %}</button>
+                <button type="button" class="btn btn-icone" id="dv-minimap-bouton" aria-pressed="false" title="Mini-carte" aria-label="Mini-carte">{% icone "map" 16 %}</button>
+                <button type="button" class="btn btn-sm" id="dv-organiser" title="Réorganiser tous les éléments">{% icone "wand-sparkles" 15 %} Organiser automatiquement</button>
+            </div>
+            <span class="ed-espace"></span>
+            <span class="small muted dv-astuce">Molette : zoom · Espace + glisser : déplacer</span>
+        </div>
+        <div class="dv-corps" id="dv-corps">
+            <aside class="dv-palette" aria-label="Palette d'éléments">
+                <h2 class="dv-palette-titre">Éléments</h2>
+                <button type="button" class="dv-item" draggable="true" data-ajout="class" data-pour="classe">{% icone "square" 16 %}<span>Classe</span></button>
+                <button type="button" class="dv-item" draggable="true" data-ajout="interface" data-pour="classe">{% icone "circle" 16 %}<span>Interface</span></button>
+                <button type="button" class="dv-item" draggable="true" data-ajout="abstract" data-pour="classe">{% icone "layers" 16 %}<span>Classe abstraite</span></button>
+                <button type="button" class="dv-item" draggable="true" data-ajout="enum" data-pour="classe">{% icone "list-checks" 16 %}<span>Énumération</span></button>
+                <button type="button" class="dv-item" draggable="true" data-ajout="actor" data-pour="usecase">{% icone "user-round" 16 %}<span>Acteur</span></button>
+                <button type="button" class="dv-item" draggable="true" data-ajout="usecase" data-pour="usecase">{% icone "circle" 16 %}<span>Cas d'utilisation</span></button>
+                <button type="button" class="dv-item" draggable="true" data-ajout="boundary" data-pour="usecase">{% icone "box" 16 %}<span>Système</span></button>
+                <button type="button" class="dv-item" draggable="true" data-ajout="note" data-pour="tous">{% icone "sticky-note" 16 %}<span>Note</span></button>
+                <p class="dv-palette-aide small muted">Glissez sur le plan, ou cliquez pour ajouter.</p>
+            </aside>
+            <div class="dv-zone">
+                <div id="dv-canvas" class="dv-canvas" aria-label="Plan du diagramme (zone d'édition visuelle)"></div>
+                <div id="dv-calque" class="dv-calque">
+                    <svg class="dv-svg" aria-hidden="true"><line id="dv-ligne" hidden x1="0" y1="0" x2="0" y2="0"/></svg>
+                    <span class="dv-poignee" data-cote="haut" hidden></span>
+                    <span class="dv-poignee" data-cote="droite" hidden></span>
+                    <span class="dv-poignee" data-cote="bas" hidden></span>
+                    <span class="dv-poignee" data-cote="gauche" hidden></span>
+                </div>
+                <div id="dv-edition" class="dv-edition" hidden></div>
+                <div id="dv-menu" class="dv-menu" role="menu" hidden></div>
+                <div id="dv-minimap" class="dv-minimap" hidden aria-hidden="true"><div class="dv-minimap-vue"></div></div>
+            </div>
+            <aside id="dv-props" class="dv-props" aria-label="Propriétés" aria-live="polite"></aside>
         </div>
     </div>
 
-    <div class="card preview">
-        <div class="card-header"><h2>Aperçu</h2><span class="small muted" id="etat"></span></div>
-        <div class="diagram-canvas">
-            <img id="apercu" alt="Aperçu du diagramme">
+    <div class="ed-vue" id="ed-vue-code" role="tabpanel" aria-labelledby="ed-onglet-code" hidden>
+    <div class="ed-outils" role="toolbar" aria-label="Outils de l'éditeur">
+        <div class="ed-groupe" role="group" aria-label="Édition">
+            <button type="button" class="btn btn-icone" id="ed-annuler" title="Annuler (Ctrl+Z)" aria-label="Annuler">↶</button>
+            <button type="button" class="btn btn-icone" id="ed-retablir" title="Rétablir (Ctrl+Y)" aria-label="Rétablir">↷</button>
+        </div>
+        <div class="ed-groupe" role="group" aria-label="Insérer">
+            <span class="ed-groupe-titre">Insérer</span>
+            <button type="button" class="btn btn-sm" data-snippet="classe" data-pour="classe">Classe</button>
+            <button type="button" class="btn btn-sm" data-snippet="attribut" data-pour="classe">Attribut</button>
+            <button type="button" class="btn btn-sm" data-snippet="methode" data-pour="classe">Méthode</button>
+            <button type="button" class="btn btn-sm" data-snippet="association" data-pour="classe" title="A &quot;1&quot; -- &quot;0..*&quot; B">Association</button>
+            <button type="button" class="btn btn-sm" data-snippet="heritage" data-pour="classe" title="Fille --|> Mère">Héritage</button>
+            <button type="button" class="btn btn-sm" data-snippet="composition" data-pour="classe" title="Tout *-- Partie">Composition</button>
+            <button type="button" class="btn btn-sm" data-snippet="agregation" data-pour="classe" title="Tout o-- Partie">Agrégation</button>
+            <button type="button" class="btn btn-sm" data-snippet="acteur" data-pour="usecase">Acteur</button>
+            <button type="button" class="btn btn-sm" data-snippet="cas" data-pour="usecase">Cas d'utilisation</button>
+            <button type="button" class="btn btn-sm" data-snippet="include" data-pour="usecase">Include</button>
+            <button type="button" class="btn btn-sm" data-snippet="extend" data-pour="usecase">Extend</button>
         </div>
     </div>
+
+    <div class="ed-principal" id="ed-principal">
+        <section class="ed-code" aria-label="Code PlantUML">
+            {{ form.code_plantuml }}
+            <div id="ed-cm" class="ed-cm"></div>
+        </section>
+        <div class="ed-separateur" id="ed-separateur" role="separator" aria-orientation="vertical" tabindex="0"
+             aria-label="Redimensionner l'éditeur et l'aperçu (flèches gauche et droite)" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50"></div>
+        <section class="ed-apercu" aria-label="Aperçu du diagramme">
+            <div class="ed-apercu-barre" role="toolbar" aria-label="Aperçu">
+                <button type="button" class="btn btn-icone" id="ed-zoom-out" title="Zoom arrière (-)" aria-label="Zoom arrière">−</button>
+                <span id="ed-zoom-val" class="ed-zoom-val" aria-live="off">100 %</span>
+                <button type="button" class="btn btn-icone" id="ed-zoom-in" title="Zoom avant (+)" aria-label="Zoom avant">+</button>
+                <button type="button" class="btn btn-sm" id="ed-zoom-fit" title="Ajuster à l'écran (0)">Ajuster</button>
+                <button type="button" class="btn btn-sm" id="ed-zoom-100" title="Taille réelle">100 %</button>
+                <span class="ed-espace"></span>
+                <span class="small muted" id="ed-moteur">{{ moteur }}</span>
+                <button type="button" class="btn btn-sm" id="ed-plein-ecran" aria-pressed="false" title="Plein écran">⛶ Plein écran</button>
+            </div>
+            <div class="ed-viewport" id="ed-viewport" tabindex="0" aria-label="Aperçu : molette pour zoomer, glisser pour déplacer, flèches pour naviguer">
+                <div class="ed-placeholder" id="ed-placeholder">Aperçu en cours de préparation…</div>
+                <div class="ed-toile" id="ed-toile" hidden><img id="ed-image" alt="Aperçu du diagramme" draggable="false"></div>
+            </div>
+            <div class="ed-erreur" id="ed-erreur" role="alert" hidden></div>
+        </section>
+    </div>
+    </div>
+    {{ form.modele_json }}
 </form>
+
+{% if object %}
+<aside class="ed-versions" id="ed-versions" aria-label="Historique des versions" hidden>
+    <div class="ed-versions-tete">
+        <h2>Historique</h2>
+        <button type="button" class="btn btn-sm" id="ed-versions-fermer">Fermer</button>
+    </div>
+    <ol class="ed-versions-liste" id="ed-versions-liste"></ol>
+</aside>
+{% endif %}
+</div>
+{{ config_editeur|json_script:"editeur-config" }}
 {% endblock %}
 
 {% block scripts %}
-<script>
-    // Aperçu en direct : même principe que Diagramme.image_url en Python.
-    // On encode le texte en hexadécimal et on demande l'image au serveur PlantUML.
-    const editeur = document.getElementById("editeur");
-    const apercu = document.getElementById("apercu");
-    const etat = document.getElementById("etat");
-
-    function versHex(texte) {
-        // TextEncoder transforme le texte en octets UTF-8 (accents compris)
-        return Array.from(new TextEncoder().encode(texte))
-            .map(octet => octet.toString(16).padStart(2, "0"))
-            .join("");
-    }
-
-    function majApercu() {
-        etat.textContent = "mise à jour…";
-        apercu.src = "https://www.plantuml.com/plantuml/svg/~h" + versHex(editeur.value);
-    }
-    apercu.addEventListener("load", () => etat.textContent = "");
-    // Si l'image ne charge pas : pas d'internet, ou erreur de syntaxe dans le code
-    apercu.addEventListener("error", () => etat.textContent = "aperçu indisponible (vérifiez le code ou la connexion)");
-
-    // On attend 600 ms après la dernière frappe avant de recharger (évite trop de requêtes)
-    let minuteur;
-    editeur.addEventListener("input", function () {
-        clearTimeout(minuteur);
-        minuteur = setTimeout(majApercu, 600);
-    });
-
-    // La touche Tab insère 2 espaces au lieu de quitter la zone de texte
-    editeur.addEventListener("keydown", function (e) {
-        if (e.key === "Tab") {
-            e.preventDefault();
-            editeur.setRangeText("  ", editeur.selectionStart, editeur.selectionEnd, "end");
-        }
-    });
-
-    majApercu();
-</script>
+<script type="module" src="{% static 'js/editeur.js' %}"></script>
 {% endblock %}

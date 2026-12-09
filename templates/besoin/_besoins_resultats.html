@@ -1,0 +1,89 @@
+{% load recherche ui %}{# Fragment renvoyé à la recherche instantanée : onglets de type, pastilles, résultats #}
+<nav class="tabs" aria-label="Type de besoin">
+    <a data-frag href="{% url_params type='' page='' %}" class="{% if not filtre_type %}active{% endif %}" {% if not filtre_type %}aria-current="page"{% endif %}>Tous<span class="count">{{ nb_total }}</span></a>
+    <a data-frag href="{% url_params type='F' page='' %}" class="{% if filtre_type == 'F' %}active{% endif %}" {% if filtre_type == 'F' %}aria-current="page"{% endif %}>Fonctionnels<span class="count">{{ nb_f }}</span></a>
+    <a data-frag href="{% url_params type='NF' page='' %}" class="{% if filtre_type == 'NF' %}active{% endif %}" {% if filtre_type == 'NF' %}aria-current="page"{% endif %}>Non fonctionnels<span class="count">{{ nb_nf }}</span></a>
+</nav>
+
+{% include "partials/_chips.html" %}
+
+
+<p class="resultats-compte" role="status">{{ page_obj.paginator.count }} besoin{{ page_obj.paginator.count|pluralize }}{% if filtre_actif %} correspondant{{ page_obj.paginator.count|pluralize }}{% endif %}</p>
+{% if besoins %}
+<div data-vue-besoins="tableau">
+
+    {# Vue tableau #}
+    <div class="card" data-vue="tableau">
+        <div class="table-wrap">
+        <table class="table">
+            <caption class="sr-only">Liste des besoins du projet</caption>
+            <thead>
+                <tr>
+                    <th scope="col" style="width: 90px;">{% lien_tri "date" "Réf." %}</th>
+                    <th scope="col">{% lien_tri "nom" "Besoin" %} <span class="sr-only">(cliquez sur une valeur pour la modifier)</span></th>
+                    <th scope="col">{% lien_tri "cat" "Catégorie" %}</th>
+                    <th scope="col">{% lien_tri "prio" "Priorité" %}</th>
+                    <th scope="col">{% lien_tri "moscow" "MoSCoW" %}</th>
+                    <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for besoin in besoins %}
+                <tr data-href="{% url 'besoin_detail' projet.pk besoin.pk %}">
+                    <td><span class="tag {% if besoin.type_besoin == 'F' %}tag-f{% else %}tag-nf{% endif %}" title="{{ besoin.get_type_besoin_display }}">{{ besoin.code }}</span></td>
+                    <td>
+                        <span class="titre-inline"><a href="{% url 'besoin_detail' projet.pk besoin.pk %}" class="cell-title inline-titre-lien">{{ besoin.titre|surligner:filtre.q.value }}</a>
+                        {% include "besoin/_inline.html" with champ="titre" libelle="le titre" type="texte" valeur=besoin.titre %}</span>
+                        {% if besoin.source == "ia" %}<span class="tag tag-ia">IA</span>{% endif %}
+                        <div class="cell-sub">{% include "besoin/_inline.html" with champ="description" libelle="la description" type="zone" valeur=besoin.description %}</div>
+                    </td>
+                    {# get_FOO_display() : affiche le libellé lisible d'un champ "choices" #}
+                    <td>{% if besoin.type_besoin == "NF" %}{% include "besoin/_inline.html" with champ="categorie" libelle="la catégorie" type="choix" choix=choix_categorie valeur=besoin.categorie %}{% else %}<span class="muted">—</span>{% endif %}</td>
+                    <td>{% include "besoin/_inline.html" with champ="priorite" libelle="la priorité" type="choix" choix=choix_priorite valeur=besoin.priorite %}</td>
+                    <td>{% include "besoin/_inline.html" with champ="priorite_moscow" libelle="la priorité MoSCoW" type="choix" choix=choix_moscow valeur=besoin.priorite_moscow %}</td>
+                    <td>
+                        <div class="row-actions">
+                            <a href="{% url 'besoin_update' projet.pk besoin.pk %}" class="btn btn-sm btn-ghost" data-tiroir aria-label="Modifier {{ besoin.code }}" title="Modifier">{% icone "crayon" 15 %}</a>
+                            <a href="{% url 'besoin_delete' projet.pk besoin.pk %}" class="btn btn-sm btn-ghost" aria-label="Supprimer {{ besoin.code }}" title="Supprimer"
+                               data-supprimer="{% url 'besoin_delete' projet.pk besoin.pk %}" data-annulable data-nom="Besoin {{ besoin.code }}" data-titre="Supprimer ce besoin ?" data-confirm="Le besoin {{ besoin.code }} « {{ besoin.titre }} » sera définitivement supprimé.">{% icone "corbeille" 15 %}</a>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+    {# Vue cartes #}
+    <div class="cartes-besoins" data-vue="cartes" hidden>
+        {% for besoin in besoins %}
+        <article class="card carte-besoin">
+            <div class="carte-besoin-tete">
+                <span class="tag {% if besoin.type_besoin == 'F' %}tag-f{% else %}tag-nf{% endif %}">{{ besoin.code }}</span>
+                {% if besoin.source == "ia" %}<span class="tag tag-ia">IA</span>{% endif %}
+            </div>
+            <h3 class="titre-inline"><a href="{% url 'besoin_detail' projet.pk besoin.pk %}" class="cell-title inline-titre-lien">{{ besoin.titre|surligner:filtre.q.value }}</a>
+                {% include "besoin/_inline.html" with champ="titre" libelle="le titre" type="texte" valeur=besoin.titre %}</h3>
+            <div class="cell-sub">{% include "besoin/_inline.html" with champ="description" libelle="la description" type="zone" valeur=besoin.description %}</div>
+            <div class="badges">
+                {% if besoin.type_besoin == "NF" %}{% include "besoin/_inline.html" with champ="categorie" libelle="la catégorie" type="choix" choix=choix_categorie valeur=besoin.categorie %}{% endif %}
+                {% include "besoin/_inline.html" with champ="priorite" libelle="la priorité" type="choix" choix=choix_priorite valeur=besoin.priorite %}
+                {% include "besoin/_inline.html" with champ="priorite_moscow" libelle="la priorité MoSCoW" type="choix" choix=choix_moscow valeur=besoin.priorite_moscow %}
+            </div>
+            <div class="carte-actions">
+                <a href="{% url 'besoin_update' projet.pk besoin.pk %}" class="btn btn-sm btn-ghost" data-tiroir>{% icone "crayon" 15 %} Modifier</a>
+                <a href="{% url 'besoin_delete' projet.pk besoin.pk %}" class="btn btn-sm btn-ghost"
+                   data-supprimer="{% url 'besoin_delete' projet.pk besoin.pk %}" data-annulable data-nom="Besoin {{ besoin.code }}" data-titre="Supprimer ce besoin ?" data-confirm="Le besoin {{ besoin.code }} « {{ besoin.titre }} » sera définitivement supprimé.">{% icone "corbeille" 15 %} Supprimer</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</div>
+{% include "partials/pagination.html" %}
+{% elif filtre_actif %}
+{% include "partials/etat_vide.html" with titre="Aucun résultat" texte="Aucun besoin ne correspond à vos filtres. Essayez d'élargir la recherche." cta_url=url_effacer cta_label="Tout effacer" frag=True %}
+{% else %}
+{% url 'chat' projet.pk as url_chat %}{% url 'besoin_create' projet.pk as url_ajout %}
+{% include "partials/etat_vide.html" with titre="Aucun besoin" texte="Générez-les automatiquement depuis le chat, ou ajoutez-les vous-même." cta_url=url_ajout cta_label="Ajouter un besoin" cta2_url=url_chat cta2_label="Aller au chat" %}
+{% endif %}
