@@ -711,6 +711,15 @@ kbd { font: 500 11px var(--sans); padding: 1px 5px; border: 1px solid var(--line
     .palette { margin-top: 6vh; }
 }
 
+/* Bouton de déconnexion (icône) en bas de la barre latérale */
+.btn-logout {
+    display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0;
+    background: none; border: 1px solid transparent; border-radius: var(--radius);
+    color: var(--muted); cursor: pointer; transition: color .15s, background .15s, border-color .15s;
+}
+.btn-logout .icon { width: 18px; height: 18px; }
+.btn-logout:hover { color: var(--danger); background: #fdecea; border-color: #f5c6c1; }
+.btn-logout:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Typographie de l'interface : Inter partout (chiffres tabulaires) ; la police à chasse fixe reste réservée au code */
 .nav-label, .table th { font-family: var(--sans); font-weight: 600; letter-spacing: .05em; }
 .nav-link .count, .tabs .count, .stat .value, .project-meta, .msg-meta, .tag, .page-erreur .code { font-family: var(--sans); font-variant-numeric: tabular-nums; }

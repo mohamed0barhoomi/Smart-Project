@@ -32,6 +32,9 @@ INSTALLED_APPS = [
     "Besoin_App",       # CRUD des besoins fonctionnels / non fonctionnels
     "Diagramme_App",    # CRUD des diagrammes (cas d'utilisation, classes)
     "Estimation_App",   # estimation coût / charge / délai (Use Case Points) + réclamations (bouton Help)
+    "UtilisateursApp",  # utilisateur personnalisé (rôles), profil, tableau de bord
+    "AbonnementsApp",   # plans, abonnements, paiements
+    "EntreprisesApp",
 ]
 
 MIDDLEWARE = [
@@ -40,6 +43,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "UtilisateursApp.middleware.PasDeCachePourUtilisateursConnectes",   # bouton « retour » après déconnexion
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "Estimation_App.middleware.DeclencheurEstimationMiddleware",   # estimation automatique après la génération IA
@@ -76,6 +80,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+    {"NAME": "UtilisateursApp.validators.ComplexiteMotDePasseValidator"},   # majuscule, chiffre, spécial...
 ]
 
 LANGUAGE_CODE = "fr-fr"
@@ -90,9 +95,29 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Authentification : où aller pour se connecter, et après connexion/déconnexion
-LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "dashboard"
-LOGOUT_REDIRECT_URL = "login"
+AUTH_USER_MODEL = "UtilisateursApp.User"   # utilisateur avec rôle (USER / COMPANY / ADMIN)
+LOGIN_URL = "utilisateur:login"
+LOGIN_REDIRECT_URL = "utilisateur:dashboard"
+LOGOUT_REDIRECT_URL = "utilisateur:login"
+
+
+# ---------------------------------------------------------------------------
+# E-mails (code OTP de l'inscription)
+# ---------------------------------------------------------------------------
+# Avec EMAIL_HOST_USER et EMAIL_HOST_PASSWORD dans .env, les codes partent vraiment par e-mail (SMTP Gmail
+# par défaut, avec un « mot de passe d'application »). Sinon, le code s'affiche dans le terminal du serveur.
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+EMAIL_USE_TLS = True
+EMAIL_BACKEND = ("django.core.mail.backends.smtp.EmailBackend" if EMAIL_HOST_USER and EMAIL_HOST_PASSWORD
+                 else "django.core.mail.backends.console.EmailBackend")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", f"SmartProjects <{EMAIL_HOST_USER or 'noreply@smartprojects.local'}>")
+
+OTP_DUREE_MINUTES = 10        # validité du code
+OTP_ESSAIS_MAX = 5            # essais avant de devoir redemander un code
+OTP_DELAI_RENVOI = 60         # secondes entre deux envois
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,165 @@
+{% load static %}<!DOCTYPE html>
+{% comment %}
+  Page « Créer un compte » (étape 1/2) : même ambiance que la connexion, sans la lampe.
+  Formulaire compact (3 lignes de 2 champs) pour tenir dans l'écran sans défiler.
+  Étape 2 : auth/inscription_code.html (code OTP reçu par e-mail).
+{% endcomment %}
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créer un compte · SmartProjects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/lamp_login.css' %}">
+</head>
+<body class="page-centree page-compacte" data-on="true" data-color="amber">
+  <script>
+    // même couleur que celle choisie sur la page de connexion
+    try { document.body.dataset.color = localStorage.getItem("lampColor") || "amber"; } catch (e) {}
+  </script>
+  <div class="ambient-glow"></div>
+
+  <main class="scene-container">
+    <div class="form-stage">
+      <div class="login-card is-large" id="loginCard">
+        <div class="card-top">
+          <a class="card-brand" href="{% url 'utilisateur:accueil' %}">{% include "partials/logo.html" %}<span>SmartProjects</span></a>
+          <span class="etape">Étape 1 sur 2</span>
+        </div>
+        <div class="card-header">
+          <h1 class="card-title">Créer un compte</h1>
+          <p class="card-subtitle">Un code de confirmation sera envoyé à votre adresse Gmail.</p>
+        </div>
+
+        <div class="auth-tabs is-register">
+          <a class="auth-tab" href="{% url 'utilisateur:login' %}">Connexion</a>
+          <a class="auth-tab active" href="{% url 'utilisateur:inscription' %}" aria-current="page">Créer un compte</a>
+          <div class="tab-slider"></div>
+        </div>
+
+        <form class="auth-form" method="post" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+          <div class="form-alert" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+            <span>{{ form.non_field_errors|join:" " }}</span>
+          </div>
+          {% endif %}
+
+          <div class="form-grid-2">
+            {% for field in form %}
+            <div class="form-group half">
+              <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="required" aria-hidden="true">*</span>{% else %} <span class="facultatif">(facultatif)</span>{% endif %}</label>
+              <div class="input-wrapper{% if field.errors %} has-error{% endif %}">
+                {% include "partials/auth_icone.html" with nom=field.name %}
+                {{ field }}
+                {% if field.name == 'password1' or field.name == 'password2' %}
+                <button type="button" class="eye-toggle" data-cible="{{ field.id_for_label }}" aria-label="Afficher le mot de passe" title="Afficher / masquer">
+                  <svg class="eye-icon eye-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <svg class="eye-icon eye-hide hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </button>
+                {% endif %}
+              </div>
+              <small class="field-error" id="erreur-{{ field.name }}" aria-live="polite">{{ field.errors|join:" " }}</small>
+            </div>
+            {% endfor %}
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <span class="btn-glow-layer"></span>
+            <span class="btn-content">
+              <span class="btn-text">Recevoir mon code</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </button>
+        </form>
+
+        <p class="card-foot">Déjà inscrit ? <a href="{% url 'utilisateur:login' %}">Se connecter</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Afficher / masquer le mot de passe
+    document.querySelectorAll(".eye-toggle").forEach(function (bouton) {
+      bouton.addEventListener("click", function () {
+        var champ = document.getElementById(bouton.dataset.cible);
+        var afficher = champ.type === "password";
+        champ.type = afficher ? "text" : "password";
+        bouton.setAttribute("aria-label", afficher ? "Masquer le mot de passe" : "Afficher le mot de passe");
+        bouton.querySelector(".eye-show").classList.toggle("hidden", afficher);
+        bouton.querySelector(".eye-hide").classList.toggle("hidden", !afficher);
+      });
+    });
+
+    // Contrôle de saisie : un message apparaît sous un champ SEULEMENT s'il contient une erreur.
+    // (Les mêmes règles sont revérifiées par le serveur.)
+    (function () {
+      var formulaire = document.querySelector(".auth-form");
+      var valeur = function (nom) { return document.getElementById("id_" + nom).value; };
+      var regles = {
+        first_name: function (v) { return v.trim() ? "" : "Ce champ est obligatoire."; },
+        last_name: function (v) { return v.trim() ? "" : "Ce champ est obligatoire."; },
+        email: function (v) {
+          v = v.trim().toLowerCase();
+          if (!v) return "Ce champ est obligatoire.";
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "Adresse e-mail invalide (exemple : nom@gmail.com).";
+          if (!v.endsWith("@gmail.com")) return "L'adresse e-mail doit se terminer par @gmail.com.";
+          return "";
+        },
+        telephone: function (v) {
+          v = v.replace(/[\s.\-()]/g, "");
+          return !v || /^\+?[0-9]{8,15}$/.test(v) ? "" : "Numéro invalide : 8 à 15 chiffres (ex. +216 22 123 456).";
+        },
+        password1: function (v) {
+          if (!v) return "Ce champ est obligatoire.";
+          var manque = [];
+          if (v.length < 8) manque.push("8 caractères");
+          if (!/[A-Z]/.test(v)) manque.push("une majuscule");
+          if (!/[a-z]/.test(v)) manque.push("une minuscule");
+          if (!/[0-9]/.test(v)) manque.push("un chiffre");
+          if (!/[^A-Za-z0-9]/.test(v)) manque.push("un caractère spécial");
+          return manque.length ? "Le mot de passe doit contenir au moins " + manque.join(", ") + "." : "";
+        },
+        password2: function (v) {
+          if (!v) return "Ce champ est obligatoire.";
+          return v === valeur("password1") ? "" : "Les deux mots de passe ne sont pas identiques.";
+        }
+      };
+
+      function controler(nom) {
+        var message = regles[nom](valeur(nom));
+        document.getElementById("erreur-" + nom).textContent = message;
+        document.getElementById("id_" + nom).closest(".input-wrapper").classList.toggle("has-error", !!message);
+        return !message;
+      }
+
+      Object.keys(regles).forEach(function (nom) {
+        var champ = document.getElementById("id_" + nom);
+        // à la sortie du champ (s'il a été rempli ou touché)
+        champ.addEventListener("blur", function () { if (champ.value || champ.dataset.touche) controler(nom); });
+        champ.addEventListener("input", function () {
+          champ.dataset.touche = "1";
+          // si une erreur est affichée, elle disparaît dès que la saisie est corrigée
+          if (document.getElementById("erreur-" + nom).textContent) controler(nom);
+          if (nom === "password1" && valeur("password2")) controler("password2");
+        });
+      });
+
+      formulaire.addEventListener("submit", function (evenement) {
+        var premierEnErreur = null;
+        Object.keys(regles).forEach(function (nom) {
+          if (!controler(nom) && !premierEnErreur) premierEnErreur = document.getElementById("id_" + nom);
+        });
+        if (premierEnErreur) { evenement.preventDefault(); premierEnErreur.focus(); }
+      });
+    })();
+  </script>
+</body>
+</html>

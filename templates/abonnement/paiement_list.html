@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Paiements{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <span class="eyebrow">Gestion</span>
+        <h1>Paiements</h1>
+        <p class="muted">{{ liste.paginator.count }} paiement{{ liste.paginator.count|pluralize }}{% if filtre %} trouvé{{ liste.paginator.count|pluralize }}{% endif %} · <strong>{{ total_encaisse|floatformat:2 }} DT</strong> encaissés.</p>
+    </div>
+    <div class="page-actions">{% include "components/_bouton_pdf.html" %}</div>
+</div>
+
+<section class="panel">
+    <form method="get" class="filters" role="search">
+        <input type="hidden" name="tri" value="{{ tri }}">
+        <div class="search">
+            {% include "components/_icon.html" with name="search" %}
+            <input type="search" name="q" value="{{ recherche }}" placeholder="Client, e-mail ou plan" aria-label="Rechercher un paiement">
+        </div>
+        <select name="statut" aria-label="Filtrer par statut">
+            <option value="">Tous les statuts</option>
+            {% for code, libelle in statuts %}<option value="{{ code }}"{% if statut == code %} selected{% endif %}>{{ libelle }}</option>{% endfor %}
+        </select>
+        <select name="methode" aria-label="Filtrer par méthode">
+            <option value="">Toutes les méthodes</option>
+            {% for code, libelle in methodes %}<option value="{{ code }}"{% if methode == code %} selected{% endif %}>{{ libelle }}</option>{% endfor %}
+        </select>
+        <span class="filtre-groupe">Du
+            <input type="date" name="du" value="{{ du }}" aria-label="Paiements à partir du">
+            au <input type="date" name="au" value="{{ au }}" aria-label="Paiements jusqu'au">
+        </span>
+        <span class="filtre-groupe">Montant
+            <input type="number" name="montant_min" value="{{ montant_min }}" min="0" step="0.01" placeholder="min" aria-label="Montant minimum">
+            à <input type="number" name="montant_max" value="{{ montant_max }}" min="0" step="0.01" placeholder="max" aria-label="Montant maximum">
+        </span>
+        <button type="submit" class="btn btn-secondary btn-sm">Filtrer</button>
+        {% if filtre %}<a href="{% url 'abonnement:paiement_list' %}" class="btn btn-ghost btn-sm">Réinitialiser</a>{% endif %}
+    </form>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    {% include "components/_th_tri.html" with cle="client" libelle="Client" %}
+                    {% include "components/_th_tri.html" with cle="plan" libelle="Abonnement" %}
+                    {% include "components/_th_tri.html" with cle="montant" libelle="Montant" %}
+                    {% include "components/_th_tri.html" with cle="methode" libelle="Méthode" %}
+                    {% include "components/_th_tri.html" with cle="date" libelle="Date" %}
+                    {% include "components/_th_tri.html" with cle="statut" libelle="Statut" %}
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in liste %}
+                <tr>
+                    <td>
+                        <a class="cell-user" href="{% url 'utilisateur:utilisateur_detail' p.subscription.user.pk %}">
+                            <span class="avatar" aria-hidden="true">{{ p.subscription.user.username|slice:":1" }}</span>
+                            <span><strong>{{ p.subscription.user.username }}</strong><span class="muted small">{{ p.subscription.user.email }}</span></span>
+                        </a>
+                    </td>
+                    <td><a href="{% url 'abonnement:abonnement_detail' p.subscription.pk %}">{{ p.subscription.plan.name }}</a></td>
+                    <td class="nowrap"><strong>{{ p.amount }} DT</strong></td>
+                    <td>{{ p.get_method_display }}</td>
+                    <td class="nowrap">{{ p.date|date:"d/m/Y H:i" }}</td>
+                    <td>{% include "components/_badge_statut.html" with code=p.status libelle=p.get_status_display %}</td>
+                    <td class="nowrap">
+                        <div class="row-actions">
+                        {% if p.status == 'PAID' or p.status == 'REFUNDED' %}
+                        <a href="{% url 'abonnement:facture' p.pk %}" class="btn btn-ghost btn-sm btn-icon" title="Facture PDF" aria-label="Facture PDF">{% include "components/_icon.html" with name="receipt" %}</a>
+                        {% endif %}
+                        {% if p.status == 'PAID' %}
+                        <form method="post" action="{% url 'abonnement:paiement_rembourser' p.pk %}"
+                              onsubmit="return confirm('Rembourser {{ p.amount }} DT à {{ p.subscription.user.username|escapejs }} ? Son abonnement sera annulé.');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-ghost btn-sm">Rembourser</button>
+                        </form>
+                        {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="empty-cell">
+                        <div class="empty-state">
+                            <div class="empty-icon">{% include "components/_icon.html" with name="receipt" %}</div>
+                            {% if filtre %}
+                            <h3>Aucun résultat</h3>
+                            <p>Aucun paiement ne correspond à ces critères.</p>
+                            {% else %}
+                            <h3>Aucun paiement</h3>
+                            <p>Les paiements des clients apparaîtront ici.</p>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

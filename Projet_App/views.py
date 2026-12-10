@@ -7,6 +7,8 @@ from django.urls import reverse, reverse_lazy
 from django.views import View
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView, UpdateView
 
+from Estimation_App.models import Estimation
+
 from Besoin_App.filtres import BesoinFiltreDatesForm, filtrer_besoins
 from Besoin_App.models import Besoin
 from Diagramme_App.models import Diagramme
@@ -68,6 +70,8 @@ class ProjetDetailView(MesProjetsMixin, DetailView):
         context = super().get_context_data(**kwargs)
         projet = self.object
         context.update(apercu.calculer(projet))
+        # None si l'IA n'a pas encore produit d'estimation pour ce projet (Estimation_App)
+        context["estimation"] = Estimation.objects.filter(projet=projet, etat="terminee").first()   # la plus récente
         context["onglet"] = "apercu"
         return context
 

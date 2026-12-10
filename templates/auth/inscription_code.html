@@ -1,0 +1,94 @@
+{% load static %}<!DOCTYPE html>
+{% comment %}
+  Page « Créer un compte » (étape 2/2) : saisie du code OTP reçu par e-mail.
+  Le compte est créé et activé seulement après un code correct.
+{% endcomment %}
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmer mon e-mail · SmartProjects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/lamp_login.css' %}">
+</head>
+<body class="page-centree page-compacte" data-on="true" data-color="amber">
+  <script>
+    try { document.body.dataset.color = localStorage.getItem("lampColor") || "amber"; } catch (e) {}
+  </script>
+  <div class="ambient-glow"></div>
+
+  <main class="scene-container">
+    <div class="form-stage">
+      <div class="login-card" id="loginCard">
+        <div class="card-top">
+          <a class="card-brand" href="{% url 'utilisateur:accueil' %}">{% include "partials/logo.html" %}<span>SmartProjects</span></a>
+          <span class="etape">Étape 2 sur 2</span>
+        </div>
+        <div class="card-header">
+          <h1 class="card-title">Vérifiez votre e-mail</h1>
+          <p class="card-subtitle">Nous avons envoyé un code à 6 chiffres à <strong class="email-cible">{{ email }}</strong>. Il est valable {{ minutes }} minutes.</p>
+        </div>
+
+        {% for message in messages %}
+        <div class="form-alert{% if message.tags == 'success' %} is-success{% endif %}" role="status">
+          <span>{{ message }}</span>
+        </div>
+        {% endfor %}
+
+        {% if mode_console %}
+        <div class="form-alert is-info" role="note">
+          <span><strong>Mode développement :</strong> aucun serveur e-mail n'est configuré, le code est affiché dans le terminal où tourne <code>runserver</code>.</span>
+        </div>
+        {% endif %}
+
+        <form class="auth-form" method="post" novalidate>
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="{{ form.code.id_for_label }}">{{ form.code.label }}</label>
+            <div class="input-wrapper input-code{% if form.code.errors %} has-error{% endif %}">
+              {% include "partials/auth_icone.html" with nom="code" %}
+              {{ form.code }}
+            </div>
+            {% for erreur in form.code.errors %}<small class="field-error">{{ erreur }}</small>{% endfor %}
+          </div>
+          <button type="submit" class="submit-btn">
+            <span class="btn-glow-layer"></span>
+            <span class="btn-content"><span class="btn-text">Confirmer et créer mon compte</span></span>
+          </button>
+        </form>
+
+        <div class="liens-code">
+          <form method="post" action="{% url 'utilisateur:inscription_renvoyer' %}">
+            {% csrf_token %}
+            <button type="submit" class="lien-bouton" id="renvoyer" data-attente="{{ attente_renvoi }}"{% if attente_renvoi %} disabled{% endif %}>Renvoyer le code</button>
+          </form>
+          <form method="post" action="{% url 'utilisateur:inscription_annuler' %}">
+            {% csrf_token %}
+            <button type="submit" class="lien-bouton">Modifier mon adresse</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Compte à rebours avant de pouvoir renvoyer un code
+    (function () {
+      var bouton = document.getElementById("renvoyer");
+      var reste = parseInt(bouton.dataset.attente, 10) || 0;
+      function maj() {
+        if (reste <= 0) { bouton.disabled = false; bouton.textContent = "Renvoyer le code"; return; }
+        bouton.textContent = "Renvoyer le code (" + reste + " s)";
+        reste -= 1;
+        setTimeout(maj, 1000);
+      }
+      maj();
+    })();
+    // Le champ n'accepte que des chiffres
+    var champ = document.getElementById("id_code");
+    champ.addEventListener("input", function () { champ.value = champ.value.replace(/\D/g, "").slice(0, 6); });
+  </script>
+</body>
+</html>

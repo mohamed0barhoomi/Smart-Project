@@ -16,6 +16,7 @@ from django.db import transaction
 
 from ai import modele_diagramme, pipeline
 from ai.pipeline import ClarificationNecessaire
+
 from Besoin_App.models import Besoin
 from Diagramme_App.models import Diagramme
 
@@ -54,9 +55,14 @@ produis UNIQUEMENT un objet JSON (sans texte autour) avec exactement cette struc
   }
 }
 
-Règles : 5 à 10 besoins fonctionnels, 3 à 6 non fonctionnels, 4 à 8 classes.
-Utilise la même langue que la description du projet, les noms de classes en PascalCase sans accents.
+Règles : 5 à 10 besoins fonctionnels, 3 à 6 non fonctionnels, 4 à 8 classes
+(OBLIGATOIRE : au moins 4 classes, reliées entre elles par au moins 3 relations).
+Utilise EXACTEMENT les clés du modèle ci-dessus (en français : "nom", "attributs", "methodes", "de", "vers").
+Tout est en français, les noms de classes en PascalCase sans accents.
 Pour "heritage", "de" est la classe fille et "vers" la classe mère."""
+
+# Minimum attendu : en dessous, on considère la réponse de l'IA comme incomplète
+MIN_CLASSES = 4
 
 
 def conversation_pour_llm(projet):
@@ -83,29 +89,77 @@ def nettoyer(nom):
     return str(nom).replace('"', "'").strip()
 
 
+# ---------------------------------------------------------------------------
+# Lecture tolérante du JSON
+# Les modèles ne respectent pas toujours exactement les clés demandées
+# (ex : "name" au lieu de "nom"). Sans ces fonctions, les éléments avec une
+# autre clé étaient ignorés sans aucun message : c'est pour ça que le
+# diagramme de classes n'avait qu'une seule classe.
+# ---------------------------------------------------------------------------
+
+def lire(d, *cles, defaut=None):
+    """Renvoie la valeur de la première clé présente dans le dictionnaire d."""
+    if not isinstance(d, dict):
+        return defaut
+    for cle in cles:
+        if d.get(cle) not in (None, ""):
+            return d[cle]
+    return defaut
+
+
+def en_liste(valeur):
+    """Garantit une liste (le modèle renvoie parfois un seul élément ou un texte)."""
+    if valeur is None:
+        return []
+    if isinstance(valeur, list):
+        return valeur
+    return [valeur]
+
+
+def en_texte(element):
+    """Un attribut/méthode peut être un texte ("nom : String")
+    ou un objet ({"nom": "nom", "type": "String"}) : on le convertit en texte."""
+    if isinstance(element, dict):
+        nom = lire(element, "nom", "name", "attribut", "methode", defaut="")
+        type_ = lire(element, "type", "type_retour", "returnType", defaut="")
+        return f"{nom} : {type_}" if type_ else str(nom)
+    return str(element)
+
+
+def nom_de(element):
+    """Nom d'un cas, d'un acteur ou d'une classe (texte ou objet)."""
+    if isinstance(element, dict):
+        return lire(element, "nom", "name", "titre", "nom_classe", "classe", "label", defaut="")
+    return str(element or "")
+
+
 def json_vers_usecase(donnees, titre_systeme):
     lignes = ["@startuml", "left to right direction", "skinparam packageStyle rectangle"]
 
-    for acteur in donnees.get("acteurs", []):
-        lignes.append(f'actor "{nettoyer(acteur)}"')
+    for acteur in en_liste(lire(donnees, "acteurs", "actors", defaut=[])):
+        if nom_de(acteur):
+            lignes.append(f'actor "{nettoyer(nom_de(acteur))}"')
 
     lignes.append(f'rectangle "{nettoyer(titre_systeme)}" {{')
     # Chaque cas reçoit un alias court (UC1, UC2...) pour écrire les liens facilement
     alias = {}
-    cas_liste = [c for c in donnees.get("cas", []) if c.get("nom")]   # ignore les cas sans nom
+    cas_liste = [c for c in en_liste(lire(donnees, "cas", "cas_utilisation", "use_cases", "usecases", defaut=[]))
+                 if nom_de(c)]   # ignore les cas sans nom
     for i, cas in enumerate(cas_liste, start=1):
-        alias[cas["nom"]] = f"UC{i}"
-        lignes.append(f'  usecase "{nettoyer(cas["nom"])}" as UC{i}')
+        alias[nom_de(cas)] = f"UC{i}"
+        lignes.append(f'  usecase "{nettoyer(nom_de(cas))}" as UC{i}')
     lignes.append("}")
 
     for cas in cas_liste:
-        for acteur in cas.get("acteurs", []):
-            lignes.append(f'"{nettoyer(acteur)}" --> {alias[cas["nom"]]}')
+        acteurs_du_cas = lire(cas, "acteurs", "actors", "acteur", "actor", defaut=[]) if isinstance(cas, dict) else []
+        for acteur in en_liste(acteurs_du_cas):
+            lignes.append(f'"{nettoyer(nom_de(acteur))}" --> {alias[nom_de(cas)]}')
 
-    for rel in donnees.get("relations", []):
-        de, vers = alias.get(rel.get("de")), alias.get(rel.get("vers"))
+    for rel in en_liste(lire(donnees, "relations", defaut=[])):
+        de = alias.get(lire(rel, "de", "from", "source", defaut=""))
+        vers = alias.get(lire(rel, "vers", "to", "cible", "target", defaut=""))
         if de and vers:
-            type_rel = "extend" if rel.get("type") == "extend" else "include"
+            type_rel = "extend" if lire(rel, "type", defaut="") == "extend" else "include"
             lignes.append(f"{de} ..> {vers} : <<{type_rel}>>")
 
     lignes.append("@enduml")
@@ -121,41 +175,74 @@ FLECHES = {
 }
 
 
-def json_vers_classes(donnees):
-    lignes = ["@startuml", "skinparam classAttributeIconSize 0"]
+def nom_classe(nom):
+    """Un nom de classe PlantUML ne doit pas contenir d'espace."""
+    return nettoyer(nom).replace(" ", "")
 
-    for classe in donnees.get("classes", []):
-        if not classe.get("nom"):
+
+def lire_classes(donnees):
+    """Renvoie (liste des classes, liste des relations), quelle que soit la forme du JSON :
+    {"classes": [...], "relations": [...]}  ou directement une liste de classes."""
+    if isinstance(donnees, list):
+        return donnees, []
+    classes = en_liste(lire(donnees, "classes", "class", defaut=[]))
+    relations = en_liste(lire(donnees, "relations", "associations", defaut=[]))
+    return classes, relations
+
+
+def json_vers_classes(donnees):
+    """Renvoie (code PlantUML, nombre de classes réellement dessinées)."""
+    lignes = ["@startuml", "skinparam classAttributeIconSize 0"]
+    classes, relations = lire_classes(donnees)
+
+    nb_classes = 0
+    for classe in classes:
+        nom = nom_de(classe)
+        if not nom:
             continue
-        lignes.append(f"class {nettoyer(classe['nom'])} {{")
-        for attribut in classe.get("attributs", []):
-            lignes.append(f"  - {nettoyer(attribut)}")
-        for methode in classe.get("methodes", []):
-            lignes.append(f"  + {nettoyer(methode)}")
+        nb_classes += 1
+        lignes.append(f"class {nom_classe(nom)} {{")
+        if isinstance(classe, dict):
+            for attribut in en_liste(lire(classe, "attributs", "attributes", "proprietes", defaut=[])):
+                lignes.append(f"  - {nettoyer(en_texte(attribut))}")
+            for methode in en_liste(lire(classe, "methodes", "methods", "operations", defaut=[])):
+                lignes.append(f"  + {nettoyer(en_texte(methode))}")
         lignes.append("}")
 
-    for rel in donnees.get("relations", []):
-        if not rel.get("de") or not rel.get("vers"):
+    for rel in relations:
+        de = lire(rel, "de", "from", "source", defaut="")
+        vers = lire(rel, "vers", "to", "cible", "target", defaut="")
+        if not de or not vers:
             continue
-        fleche = FLECHES.get(rel.get("type"), "--")
-        ligne = f"{nettoyer(rel['de'])} {fleche} {nettoyer(rel['vers'])}"
-        if rel.get("label"):
-            ligne += f" : {nettoyer(rel['label'])}"
+        type_rel = str(lire(rel, "type", defaut="association")).lower()
+        type_rel = type_rel.replace("é", "e").replace("è", "e")   # "héritage" -> "heritage"
+        fleche = FLECHES.get(type_rel, "--")
+        ligne = f"{nom_classe(de)} {fleche} {nom_classe(vers)}"
+        label = lire(rel, "label", "nom", "name", defaut="")
+        if label:
+            ligne += f" : {nettoyer(label)}"
         lignes.append(ligne)
 
     lignes.append("@enduml")
-    return "\n".join(lignes)
+    return "\n".join(lignes), nb_classes
 
 
 # ---------------------------------------------------------------------------
 # Génération complète
 # ---------------------------------------------------------------------------
 
+def compter_classes(donnees):
+    classes, _ = lire_classes(lire(donnees, "classes", "diagramme_classes", defaut={}))
+    return len([c for c in classes if nom_de(c)])
+
+
 def generer_analyse_legacy(projet):
-    """GÉNÉRATEUR HISTORIQUE (un seul appel LLM), conservé comme secours du pipeline avancé (ai/pipeline.py).
-    Appelle l'IA puis enregistre les besoins et les 2 diagrammes en base.
+    # Générateur de l'équipe, utilisé en secours du pipeline avancé : generer_analyse() plus bas.
+    """Appelle l'IA puis enregistre les besoins et les 2 diagrammes en base.
     Les éléments générés précédemment par l'IA sont remplacés ;
-    ceux ajoutés à la main par l'utilisateur sont conservés."""
+    ceux ajoutés à la main par l'utilisateur sont conservés.
+
+    Renvoie (nom_du_modele, avertissement). avertissement vaut "" si tout va bien."""
 
     messages = [{"role": "system", "content": PROMPT_ANALYSE}]
     texte_projet = f"Projet : {projet.nom}\n{projet.description}\n\nConversation :\n"
@@ -164,8 +251,29 @@ def generer_analyse_legacy(projet):
     messages.append({"role": "user", "content": texte_projet})
 
     donnees, modele = appeler_llm(messages, format_json=True)
-    enregistrer_analyse(projet, donnees)
-    return modele
+
+    # Diagramme de classes trop pauvre ? On redemande UNE fois à l'IA en le lui signalant.
+    nb = compter_classes(donnees)
+    if nb < MIN_CLASSES:
+        print(f"[Génération] seulement {nb} classe(s) reçue(s) de {modele} -> nouvel essai")
+        messages.append({"role": "assistant", "content": str(donnees)})
+        messages.append({"role": "user", "content":
+            f"Ta réponse ne contient que {nb} classe(s). Renvoie le JSON COMPLET avec au moins "
+            f"{MIN_CLASSES} classes dans \"classes\" -> \"classes\" et leurs relations."})
+        try:
+            nouvelles, modele2 = appeler_llm(messages, format_json=True)
+            if compter_classes(nouvelles) > nb:      # on garde la meilleure des deux réponses
+                donnees, modele = nouvelles, modele2
+        except ErreurLLM:
+            pass   # on garde la première réponse
+
+    nb_final = enregistrer_analyse(projet, donnees)
+    avertissements = []
+    if nb_final < MIN_CLASSES:
+        avertissements.append(f"Le diagramme de classes ne contient que {nb_final} classe(s). "
+                              "Précisez les données manipulées dans le chat puis régénérez, "
+                              "ou complétez le diagramme à la main.")
+    return modele, " ".join(avertissements)
 
 
 # transaction.atomic : toutes les écritures en base réussissent ensemble,
@@ -180,31 +288,43 @@ def enregistrer_analyse(projet, donnees):
     priorites_valides = {"haute", "moyenne", "basse"}
     categories_valides = {c[0] for c in Besoin.CATEGORIE_CHOICES if c[0]}
 
-    for b in donnees.get("besoins_fonctionnels", []):
+    for b in en_liste(lire(donnees, "besoins_fonctionnels", defaut=[])):
+        titre = str(lire(b, "titre", "title", "nom", defaut=b if isinstance(b, str) else ""))
+        if not titre:
+            continue
         Besoin.objects.create(
             projet=projet, type_besoin="F", source="ia",
-            titre=b.get("titre", "")[:150], description=b.get("description", ""),
-            priorite=b.get("priorite") if b.get("priorite") in priorites_valides else "moyenne",
+            titre=titre[:150], description=str(lire(b, "description", defaut="")),
+            priorite=lire(b, "priorite") if lire(b, "priorite") in priorites_valides else "moyenne",
         )
-    for b in donnees.get("besoins_non_fonctionnels", []):
+    for b in en_liste(lire(donnees, "besoins_non_fonctionnels", defaut=[])):
+        titre = str(lire(b, "titre", "title", "nom", defaut=b if isinstance(b, str) else ""))
+        if not titre:
+            continue
         Besoin.objects.create(
             projet=projet, type_besoin="NF", source="ia",
-            titre=b.get("titre", "")[:150], description=b.get("description", ""),
-            priorite=b.get("priorite") if b.get("priorite") in priorites_valides else "moyenne",
-            categorie=b.get("categorie") if b.get("categorie") in categories_valides else "autre",
+            titre=titre[:150], description=str(lire(b, "description", defaut="")),
+            priorite=lire(b, "priorite") if lire(b, "priorite") in priorites_valides else "moyenne",
+            categorie=lire(b, "categorie") if lire(b, "categorie") in categories_valides else "autre",
         )
 
     # 3) Diagrammes
     Diagramme.objects.create(
         projet=projet, type_diagramme="usecase", source="ia",
         titre=f"Cas d'utilisation — {projet.nom}",
-        code_plantuml=json_vers_usecase(donnees.get("cas_utilisation", {}), projet.nom),
+        code_plantuml=json_vers_usecase(
+            lire(donnees, "cas_utilisation", "use_cases", defaut={}), projet.nom),
     )
+    code_classes, nb_classes = json_vers_classes(lire(donnees, "classes", "diagramme_classes", defaut={}))
     Diagramme.objects.create(
         projet=projet, type_diagramme="classe", source="ia",
         titre=f"Diagramme de classes — {projet.nom}",
-        code_plantuml=json_vers_classes(donnees.get("classes", {})),
+        code_plantuml=code_classes,
     )
+
+    # L'estimation (Estimation_App) est lancée automatiquement après la génération
+    # par Estimation_App.middleware.DeclencheurEstimationMiddleware.
+    return nb_classes
 
 
 # ---------------------------------------------------------------------------
@@ -216,6 +336,9 @@ class Bilan:
     modele: str
     secours: bool = False                     # True : le générateur historique a été utilisé
     avertissements: list = field(default_factory=list)
+
+    def __iter__(self):  # [integration] permet aussi « modele, avertissement = generer_analyse(projet) » (code de l'équipe)
+        return iter((self.modele, " ".join(self.avertissements)))
 
 
 def texte_du_projet(projet):
@@ -278,9 +401,9 @@ def generer_analyse(projet, progression=None):
         logger.warning("Pipeline avancé en échec (%s: %s) -> générateur de secours", type(e).__name__, e)
         if progression:
             progression("secours", 75, "Génération simplifiée (mode de secours)…")
-        modele = generer_analyse_legacy(projet)
-        return Bilan(modele, secours=True,
-                     avertissements=["Le pipeline avancé a échoué : résultat produit par le générateur simplifié."])
+        modele, avertissement = generer_analyse_legacy(projet)   # [integration] renvoie aussi un avertissement
+        avertissements = ["Le pipeline avancé a échoué : résultat produit par le générateur simplifié."]
+        return Bilan(modele, secours=True, avertissements=avertissements + ([avertissement] if avertissement else []))
     enregistrer_resultat(projet, resultat)
     if progression:
         progression("termine", 100, "Terminé")

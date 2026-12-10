@@ -19,6 +19,8 @@
     <link rel="preload" href="{% static 'vendor/inter/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
     {# {% static %} construit le bon chemin vers le dossier static/ #}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {# Styles des pages Utilisateurs / Abonnements (reprend les couleurs de style.css) #}
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
     {% block head_extra %}{% endblock %}
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5c4a'/%3E%3Cpath d='M9 11h9v4H9zM14 19h9v4h-9z' fill='%23fff'/%3E%3C/svg%3E">
 </head>
@@ -30,6 +32,8 @@
    fenêtre de confirmation sont écrits une seule fois, ici.
    ------------------------------------------------------------------ {% endcomment %}
 {% block body %}
+{% with page=request.resolver_match.url_name ns=request.resolver_match.namespace %}
+{% if user.is_authenticated %}
 <a href="#contenu" class="skip-link">Aller au contenu</a>
 <div class="app" id="app">
     <script>
@@ -83,6 +87,27 @@
         </nav>
         {% endif %}
 
+        {# Utilisateurs et abonnements, selon le rôle #}
+        {% if user.is_superuser or user.role == 'ADMIN' %}
+        <nav class="nav-section">
+            <div class="nav-label">Gestion</div>
+            <a href="{% url 'utilisateur:utilisateur_list' %}" class="nav-link {% if 'utilisateur_' in page %}active{% endif %}">Utilisateurs</a>
+            <a href="{% url 'entreprise:entreprise_list' %}" class="nav-link {% if 'entreprise_' in page %}active{% endif %}">Entreprises</a>
+            <a href="{% url 'abonnement:plan_list' %}" class="nav-link {% if 'plan_' in page %}active{% endif %}">Plans d'abonnement</a>
+            <a href="{% url 'abonnement:abonnement_list' %}" class="nav-link {% if 'abonnement_' in page %}active{% endif %}">Abonnements</a>
+            <a href="{% url 'abonnement:paiement_list' %}" class="nav-link {% if page == 'paiement_list' %}active{% endif %}">Paiements</a>
+        </nav>
+        {% else %}
+        <nav class="nav-section">
+            <div class="nav-label">Mon compte</div>
+            <a href="{% url 'abonnement:offres' %}" class="nav-link {% if page == 'offres' or page == 'souscrire' or page == 'paiement' %}active{% endif %}">Plans</a>
+            <a href="{% url 'abonnement:mon_abonnement' %}" class="nav-link {% if page == 'mon_abonnement' or page == 'annuler' %}active{% endif %}">Mon abonnement</a>
+        </nav>
+        {% endif %}
+        <nav class="nav-section">
+            <a href="{% url 'utilisateur:profil' %}" class="nav-link {% if 'profil' in page %}active{% endif %}">Mon profil</a>
+        </nav>
+
         <button type="button" class="palette-indice" data-palette title="Palette de commandes : navigation et actions rapides (Ctrl+K)" aria-label="Ouvrir la palette de commandes (Ctrl+K)">
             {% icone "recherche" 15 %}<span class="nav-text"><kbd>Ctrl</kbd> <kbd>K</kbd> · Commandes</span>
         </button>
@@ -97,7 +122,9 @@
             {# Depuis Django 5, la déconnexion doit se faire en POST #}
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
-                <button type="submit" class="link-button">Quitter</button>
+                <button type="submit" class="btn-logout" title="Se déconnecter" aria-label="Se déconnecter">
+                    {% include "components/_icon.html" with name="logout" %}
+                </button>
             </form>
         </div>
     </aside>
@@ -111,21 +138,37 @@
             </button>
             <a href="{% url 'dashboard' %}" class="brand brand-mobile">{% include "partials/logo.html" %}<span class="brand-nom">SmartProjects</span></a>
         </header>
+{% else %}
+{# Visiteur non connecté (accueil, connexion, inscription) : mêmes blocs, sans barre latérale #}
+<header class="public-header">
+    <a class="brand" href="{% url 'utilisateur:accueil' %}">
+        {% include "partials/logo.html" %}
+        SmartProjects
+    </a>
+    <nav class="public-nav">
+        <a class="btn btn-sm" href="{% url 'utilisateur:login' %}">Connexion</a>
+        <a class="btn btn-primary btn-sm" href="{% url 'utilisateur:inscription' %}">Créer un compte</a>
+    </nav>
+</header>
+<div class="app-main">
+{% endif %}
 
-        <main class="main" id="contenu" tabindex="-1">
+
+        <main class="main{% if ns == 'utilisateur' or ns == 'abonnement' %} ext{% endif %}{% if not user.is_authenticated %} public-main{% endif %}" id="contenu" tabindex="-1">
             {% block breadcrumb %}{% endblock %}
 
             {# Messages flash envoyés par les vues (messages.success(...)). Le JavaScript les transforme en toasts ; sans JS ils restent visibles. #}
             {% if messages %}
             <ul class="flash-list" id="flash-messages" role="status">
-                {% for message in messages %}<li data-niveau="{{ message.tags }}">{{ message }}</li>{% endfor %}
+                {% for message in messages %}<li class="flash flash-{{ message.tags }}" data-niveau="{{ message.tags }}">{{ message }}</li>{% endfor %}
             </ul>
             {% endif %}
 
             {% block content %}{% endblock %}
         </main>
     </div>
-</div>
+{% if user.is_authenticated %}</div>{% endif %}
+{% endwith %}
 
 {# Fenêtre de confirmation réutilisable (window.confirmer) et conteneur de toasts (window.notifier) #}
 <dialog class="modale" id="modale-confirmation" aria-labelledby="modale-titre" aria-describedby="modale-texte">
@@ -142,6 +185,33 @@
 </dialog>
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 {% endblock %}
+
+{% if user.is_authenticated %}
+{# [integration] Liens de suppression de l'équipe (<a href=... data-confirm=...>) : même fenêtre de confirmation que le reste du site, puis POST vers le lien #}
+<form method="post" id="form-confirmation-lien" hidden>{% csrf_token %}</form>
+<script>
+    document.addEventListener("click", function (evenement) {
+        const lien = evenement.target.closest("a[data-confirm]:not([data-supprimer])");
+        if (!lien || !window.confirmer) return;
+        evenement.preventDefault();
+        window.confirmer({ titre: lien.dataset.confirmTitre || "Confirmer la suppression", texte: lien.dataset.confirm, bouton: "Oui, supprimer" }).then(function (oui) {
+            if (!oui) return;
+            const f = document.getElementById("form-confirmation-lien");
+            f.action = lien.href; f.submit();
+        });
+    });
+</script>
+{% endif %}
+
+{% if user.is_authenticated %}
+<script>
+    // Si le navigateur ré-affiche la page depuis sa mémoire (flèche « retour »), on la recharge :
+    // après une déconnexion, le serveur renvoie alors vers la page de connexion.
+    window.addEventListener("pageshow", function (evenement) {
+        if (evenement.persisted) window.location.reload();
+    });
+</script>
+{% endif %}
 
 {% palette_commandes as palette %}{{ palette|json_script:"palette-donnees" }}
 <script src="{% static 'js/app.js' %}" defer></script>

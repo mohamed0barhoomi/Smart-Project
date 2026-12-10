@@ -5,6 +5,7 @@ __pycache__/
 db.sqlite3
 db.sqlite3.*
 .env
+db.sqlite3.avant-integration
 .env.bak*
 *.bak
 *.bak[0-9]*

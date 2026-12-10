@@ -41,6 +41,17 @@
     </a>
 </div>
 
+{% if estimation %}
+<div class="stats">
+    <a href="{% url 'estimation_accueil' projet.pk %}" class="card stat">
+        <div class="value">{{ estimation.cout_total|floatformat:"2g" }} DT</div><div class="label">Coût estimé</div>
+    </a>
+    <a href="{% url 'estimation_accueil' projet.pk %}" class="card stat">
+        <div class="value">{{ estimation.duree_semaines|floatformat:"-1" }} semaines</div><div class="label">Délai estimé</div>
+    </a>
+</div>
+{% endif %}
+
 {% if vide %}
 {% url 'chat' projet.pk as url_chat %}
 {% include "partials/etat_vide.html" with titre="Ce projet est vide pour le moment" texte="Décrivez votre idée dans le chat : l'assistant vous posera quelques questions, puis générera les besoins et les diagrammes UML." cta_url=url_chat cta_label="Commencer dans le chat" %}

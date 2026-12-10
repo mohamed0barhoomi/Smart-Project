@@ -3,7 +3,8 @@ import copy
 from unittest import skipUnless
 from unittest.mock import patch
 
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
+User = get_user_model()   # [integration] modèle utilisateur de l'équipe (UtilisateursApp.User)
 from django.test import TestCase
 from django.urls import reverse
 from pydantic import ValidationError
