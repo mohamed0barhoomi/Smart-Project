@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static ui estimation_ui %}
+{% block title %}Historique des estimations · {{ projet.nom }}{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{% static 'css/estimation.css' %}">{% endblock %}
+{% block breadcrumb %}{% with section="Historique des estimations" %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
+
+{% block content %}
+{% include "estimation/_entete.html" with sous_titre="Chaque estimation est conservée : une nouvelle est générée quand les données importantes du projet changent." page_estimation="historique" %}
+
+{% if estimations %}
+<div class="card">
+    <div class="table-wrap"><table class="table est-table">
+        <thead><tr><th>Estimation</th><th>Date</th><th>État</th><th>Coût</th><th>Charge</th><th>Délai</th><th>Méthode</th><th>Statut</th></tr></thead>
+        <tbody>
+        {% for e in estimations %}
+        <tr{% if e.etat == "terminee" %} data-href="{{ e.get_absolute_url }}"{% endif %}>
+            <td>{% if e.etat == "terminee" %}<a href="{{ e.get_absolute_url }}" class="cell-title">{{ e.libelle }}</a>{% else %}{{ e.libelle }}{% endif %}</td>
+            <td class="small" style="white-space: nowrap;">{{ e.created_at|il_y_a }}</td>
+            {% if e.etat == "terminee" %}
+            <td><span class="est-pill est-ok">Terminée</span></td>
+            <td class="mono" style="white-space: nowrap;">{{ e.cout_total|tnd:0 }}</td>
+            <td class="mono" style="white-space: nowrap;">{{ e.charge_jh|nombre:1 }} JH</td>
+            <td class="mono" style="white-space: nowrap;">{{ e.duree_semaines|nombre:1 }} sem.</td>
+            {% elif e.etat == "en_cours" %}
+            <td><span class="est-pill est-info">Analyse en cours</span></td><td colspan="3" class="muted small">{{ e.message }}</td>
+            {% else %}
+            <td><span class="est-pill est-critique">Erreur</span></td><td colspan="3" class="muted small">{{ e.erreur_ia|truncatechars:120 }}</td>
+            {% endif %}
+            <td class="small">{% if e.origine == "ia" %}IA · {{ e.get_declencheur_display|lower|default:"—" }}{% else %}Ancienne méthode{% endif %}</td>
+            <td>{% if e.etat == "terminee" %}<span class="est-pill {% if e.statut == 'validee' %}est-ok{% else %}est-info{% endif %}">{{ e.get_statut_display }}</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+</div>
+{% include "partials/pagination.html" %}
+{% else %}
+{% url 'estimation_accueil' projet.pk as url_estimation %}
+<div class="card">{% include "partials/etat_vide.html" with titre="Aucune estimation" texte="L'estimation est générée automatiquement par l'IA dès que le projet contient assez d'informations." cta_url=url_estimation cta_label="Voir l'estimation" %}</div>
+{% endif %}
+<div class="est-barre-actions est-barre-fixe">{% include "estimation/_help.html" %}</div>
+{% endblock %}

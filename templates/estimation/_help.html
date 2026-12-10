@@ -1,0 +1,4 @@
+{% load estimation_ui %}{# Bouton « Help » (pages du module Estimation uniquement) : formulaire de réclamation en tiroir, ou page complète sans JS #}
+<a href="{% url 'reclamation_create' %}?depuis={{ request.get_full_path|urlencode }}{% if projet.pk %}&amp;projet={{ projet.pk }}{% endif %}" class="aide-bouton" data-tiroir title="Help : envoyer une réclamation à l'administrateur">
+    {% icone_e "circle-help" 18 %}<span>Help</span>
+</a>
