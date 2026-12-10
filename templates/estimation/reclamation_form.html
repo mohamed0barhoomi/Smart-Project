@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static estimation_ui %}
+{% block title %}Help · Réclamation{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{% static 'css/estimation.css' %}">{% endblock %}
+
+{% block breadcrumb %}
+<nav class="breadcrumb" aria-label="Fil d'Ariane"><ol>
+    <li><a href="{% url 'dashboard' %}">Accueil</a></li>
+    <li aria-current="page">Help</li>
+</ol></nav>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Help · Envoyer une réclamation</h1>
+        <p>Votre message est transmis à l'administrateur de SmartProjects. Vous suivez sa réponse dans <a href="{% url 'reclamation_list' %}">Mes réclamations</a>.</p>
+    </div>
+</div>
+
+<div class="card form-card">
+    <div class="card-body">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% include "partials/form_fields.html" %}
+            <div class="form-actions">
+                <a href="{% url 'reclamation_list' %}" class="btn">Mes réclamations</a>
+                <button type="submit" class="btn btn-primary">{% icone_e "send" 15 %} Envoyer</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+{% load static ui estimation_ui %}
+{% block title %}Estimation · {{ projet.nom }}{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{% static 'css/estimation.css' %}">{% endblock %}
+{% block breadcrumb %}{% with section="Estimation de projet" %}{% include "partials/breadcrumb_projet.html" %}{% endwith %}{% endblock %}
+
+{% block content %}
+{% if estimation %}
+{% include "estimation/_entete.html" with sous_titre=estimation.libelle|add:" · "|add:estimation.get_origine_display %}
+{% else %}
+{% include "estimation/_entete.html" with sous_titre="Estimation automatique du coût, du délai et des risques" %}
+{% endif %}
+
+{# ================================================================== Bandeaux d'état #}
+{% if page_courante %}
+    {% if en_cours and estimation %}
+    <div class="est-bandeau est-bandeau-info" data-est-suivi="{% url 'estimation_statut' projet.pk en_cours.pk %}" role="status">
+        <span class="est-rond" aria-hidden="true"></span>
+        <div><strong>Les données du projet ont changé : nouvelle estimation en cours.</strong>
+            <span class="est-suivi-message">{{ en_cours.message }}</span> Le résultat ci-dessous est la dernière estimation, conservée dans l'historique.</div>
+        <span class="est-jauge"><span class="est-suivi-barre" style="width: {{ en_cours.pourcentage }}%"></span></span>
+    </div>
+    {% elif erreur and estimation %}
+    <div class="est-bandeau est-bandeau-erreur" role="alert">
+        {% icone_e "triangle-alert" 18 %}
+        <div><strong>La mise à jour automatique de l'estimation a échoué.</strong> {{ erreur.erreur_ia }} Le résultat ci-dessous est la dernière estimation valide.</div>
+        <form method="post" action="{% url 'estimation_relancer' projet.pk %}" data-est-calcul>{% csrf_token %}<button type="submit" class="btn btn-sm">{% icone_e "refresh-cw" 14 %} Réessayer</button></form>
+    </div>
+    {% elif obsolete and not evaluation.suffisant %}
+    <div class="est-bandeau est-bandeau-alerte" role="status">
+        {% icone_e "triangle-alert" 18 %}
+        <div><strong>Les données du projet ont changé mais ne suffisent plus pour une nouvelle estimation.</strong>
+            {% for m in evaluation.manquants %}{{ m.texte }} {% endfor %}</div>
+    </div>
+    {% endif %}
+{% elif estimation %}
+    <div class="est-bandeau est-bandeau-neutre" role="status">
+        {% icone_e "history" 18 %}
+        <div>Vous consultez <strong>{{ estimation.libelle }}</strong> du {{ estimation.created_at|date:"j F Y à H:i" }}{% if est_la_derniere %} (estimation actuelle){% endif %}.</div>
+        {% if not est_la_derniere %}<a href="{% url 'estimation_accueil' projet.pk %}" class="btn btn-sm">Voir l'estimation actuelle</a>{% endif %}
+    </div>
+{% endif %}
+
+{% if estimation %}
+{# ================================================================== 3 cartes clés #}
+<div class="est-kpis">
+    <section class="card est-kpi" aria-labelledby="t-cout">
+        <h2 id="t-cout" class="est-kpi-titre">{% icone_e "coins" 20 %} Estimation du Coût</h2>
+        <div class="est-kpi-ligne">
+            <div>
+                <div class="est-chiffre">{{ estimation.cout_total|tnd:0 }}</div>
+                <div class="est-sous">Hors marge : {{ estimation.cout_hors_marge|tnd:0 }} · marge {{ estimation.marge_risque|nombre:0 }} %</div>
+            </div>
+            {% if sparkline %}
+            <svg class="est-sparkline" viewBox="0 0 {{ sparkline.largeur }} {{ sparkline.hauteur }}" width="{{ sparkline.largeur }}" height="{{ sparkline.hauteur }}"
+                 role="img" aria-label="Évolution du coût sur les {{ sparkline.n }} dernières estimations">
+                {% if sparkline.n > 1 %}<polygon class="est-spark-aire" points="{{ sparkline.aire }}"/>
+                <polyline class="est-spark-ligne" points="{{ sparkline.ligne }}"/>{% endif %}
+                {% for p in sparkline.points %}
+                <g class="est-spark-point{% if forloop.last %} dernier{% endif %}"><circle cx="{{ p.x }}" cy="{{ p.y }}" r="{% if forloop.last %}4{% else %}2.5{% endif %}"/><circle class="cible" cx="{{ p.x }}" cy="{{ p.y }}" r="9"/><title>{{ p.libelle }} : {{ p.valeur }} TND</title></g>
+                {% endfor %}
+            </svg>
+            {% endif %}
+        </div>
+        <div class="est-kpi-pied">
+            <span>Complétude des données : <strong class="mono">{{ estimation.detail.completude }} %</strong></span>
+            <span class="est-jauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ estimation.detail.completude }}" aria-label="Complétude des données"><span style="width: {{ estimation.detail.completude }}%"></span></span>
+        </div>
+    </section>
+
+    <section class="card est-kpi" aria-labelledby="t-delai">
+        <h2 id="t-delai" class="est-kpi-titre">{% icone_e "calendar" 20 %} Estimation du Délai</h2>
+        <div class="est-kpi-ligne">
+            <div>
+                <div class="est-chiffre">{{ estimation.duree_semaines|nombre:1 }} <span class="est-unite">semaine{{ estimation.duree_semaines|pluralize }}</span></div>
+                <div class="est-sous">{{ jours_ouvres|nombre:0 }} jours ouvrés · {{ estimation.charge_jh|nombre:1 }} jours-homme</div>
+            </div>
+            <svg class="est-frise" viewBox="0 0 96 48" width="96" height="48" aria-hidden="true">
+                <line x1="20" y1="2" x2="20" y2="46"/><line x1="44" y1="2" x2="44" y2="46"/><line x1="68" y1="2" x2="68" y2="46"/><line x1="92" y1="2" x2="92" y2="46"/>
+                <rect class="b1" x="4" y="8" width="34" height="6" rx="3"/>
+                <rect class="b2" x="28" y="20" width="36" height="6" rx="3"/>
+                <rect class="b3" x="54" y="32" width="36" height="6" rx="3"/>
+            </svg>
+        </div>
+        <div class="est-kpi-pied"><span>Fin estimée : <strong>{{ fin_estimee|date:"F Y" }}</strong></span>
+            <span class="muted">{{ estimation.taille_equipe }} pers. à {{ estimation.disponibilite }} %{% if estimation.origine == "ia" %} <span class="est-tag-hyp" title="Hypothèse proposée par l'IA : la taille de l'équipe n'est pas renseignée dans le projet">hypothèse</span>{% endif %}</span></div>
+    </section>
+
+    <section class="card est-kpi" aria-labelledby="t-risque">
+        <h2 id="t-risque" class="est-kpi-titre">{% icone_e "triangle-alert" 20 %} Statut &amp; Niveau de Risque</h2>
+        <div><span class="est-pill est-pill-grand est-{{ niveau.classe }}">{% icone_e niveau.icone 15 %} {{ niveau.libelle }}</span></div>
+        <div class="est-pills">
+            <span class="est-pill {% if estimation.statut == 'validee' %}est-ok{% else %}est-info{% endif %}">Statut : {{ estimation.get_statut_display }}</span>
+            <span class="est-pill est-attention">{% if estimation.origine == "ia" %}Analyse : IA{% else %}Ancienne méthode{% endif %}</span>
+        </div>
+        <p class="muted small est-kpi-note">{% if estimation.detail.justification_risque %}{{ estimation.detail.justification_risque|truncatechars:180 }}{% else %}Niveau déduit de la complétude des données.{% endif %}</p>
+    </section>
+</div>
+
+{# ================================================================== Résumé + détail des coûts #}
+<div class="est-grille">
+    <section class="card est-carte" aria-labelledby="t-resume">
+        <h2 id="t-resume" class="est-carte-titre">Résumé du Projet</h2>
+        {% if estimation.resume_ia %}<p class="est-resume">{{ estimation.resume_ia }}</p>
+        {% else %}<p class="muted">Aucun résumé pour cette estimation.</p>{% endif %}
+        <div class="est-pills">
+            <span class="est-pill {% if estimation.statut == 'validee' %}est-ok{% else %}est-info{% endif %}">Statut : {{ estimation.get_statut_display }}</span>
+            <span class="est-pill est-attention">Niveau de risque : {{ niveau.libelle }}</span>
+            <span class="est-pill est-neutre">Responsable : {{ projet.proprietaire.username }}</span>
+        </div>
+        {% if estimation.hypotheses %}
+        <h3 class="est-sous-titre">Hypothèses</h3>
+        <ul class="est-puces">{% for h in estimation.hypotheses %}<li>{{ h }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if estimation.recommandations %}
+        <h3 class="est-sous-titre">Recommandations</h3>
+        <ul class="est-puces">{% for r in estimation.recommandations %}<li>{{ r }}</li>{% endfor %}</ul>
+        {% endif %}
+        <p class="est-ia-pied muted small">
+            {% if estimation.origine == "ia" %}Estimation générée automatiquement par l'IA{% if estimation.modele_ia %} ({{ estimation.modele_ia }}){% endif %}
+            {% if estimation.declencheur %}· {{ estimation.get_declencheur_display|lower }}{% endif %} · {{ estimation.created_at|il_y_a }}.
+            Analyse par un modèle de langage avec hypothèses, et non prédiction d'un modèle statistique entraîné.
+            {% else %}Estimation calculée avec l'ancienne méthode (paramètres saisis, Use Case Points).{% endif %}
+        </p>
+    </section>
+
+    <section class="card est-carte" aria-labelledby="t-couts">
+        <h2 id="t-couts" class="est-carte-titre">Détail de l'Estimation des Coûts</h2>
+        <div class="est-segments" aria-hidden="true">
+            {% for s in segments %}<span class="est-c-{{ s.code }}" style="flex: {{ s.pct|stringformat:'f' }} 1 0%"></span>{% endfor %}
+        </div>
+        <div class="est-couts">
+            <ul class="est-postes">
+                {% for s in segments %}
+                <li>
+                    <div class="est-poste-ligne">
+                        <span class="est-puce est-c-{{ s.code }}" aria-hidden="true"></span>
+                        <span class="est-poste-nom">{{ s.libelle }}{% if s.charge_jh %} <span class="muted small">· {{ s.charge_jh|nombre:1 }} JH</span>{% elif s.points %} <span class="muted small">· {{ s.points }} pts</span>{% endif %}</span>
+                        <strong class="mono">{{ s.montant|tnd:0 }}</strong>
+                    </div>
+                    <span class="est-piste" title="{{ s.pct|nombre:1 }} % du coût total"><span class="est-c-{{ s.code }}" style="width: {{ s.pct|stringformat:'f' }}%"></span></span>
+                </li>
+                {% endfor %}
+            </ul>
+            <svg class="est-anneau" viewBox="0 0 42 42" width="150" height="150" role="img" aria-label="Répartition du coût total : {% for s in segments %}{{ s.libelle }} {{ s.pct|nombre:1 }} %{% if not forloop.last %}, {% endif %}{% endfor %}">
+                <circle class="est-anneau-fond" cx="21" cy="21" r="15.9155"/>
+                {% for s in segments %}
+                <circle class="est-anneau-seg est-c-{{ s.code }}" cx="21" cy="21" r="15.9155" stroke-dasharray="{{ s.dash }}" stroke-dashoffset="{{ s.offset }}"><title>{{ s.libelle }} : {{ s.montant|tnd:0 }} ({{ s.pct|nombre:1 }} %)</title></circle>
+                {% endfor %}
+                <text x="21" y="20.5" class="est-anneau-valeur">{{ estimation.charge_jh|nombre:0 }}</text>
+                <text x="21" y="25.5" class="est-anneau-unite">jours-homme</text>
+            </svg>
+        </div>
+        <h3 class="est-sous-titre">Paramètres {% if estimation.origine == "ia" %}<span class="est-tag-hyp">hypothèses de l'IA</span>{% else %}<span class="muted small">(saisis)</span>{% endif %}</h3>
+        <dl class="est-parametres">
+            <div><dt>Taux journalier</dt><dd class="mono">{{ estimation.taux_journalier|tnd:0 }} / JH</dd></div>
+            <div><dt>Équipe</dt><dd class="mono">{{ estimation.taille_equipe }} pers. à {{ estimation.disponibilite }} %</dd></div>
+            <div><dt>Marge de risque</dt><dd class="mono">{{ estimation.marge_risque|nombre:0 }} %</dd></div>
+            <div><dt>Jours ouvrés / semaine</dt><dd class="mono">{{ estimation.jours_par_semaine }}</dd></div>
+        </dl>
+        {% if estimation.detail.justification_parametres %}<p class="muted small est-note">{{ estimation.detail.justification_parametres }}</p>{% endif %}
+        {% if estimation.origine == "ia" %}<p class="small est-note est-note-hyp">Ces paramètres ne figurent pas dans les données du projet : ce sont des hypothèses proposées par l'IA, pas des informations connues.</p>{% endif %}
+    </section>
+</div>
+
+{# ================================================================== Risques + limites #}
+<div class="est-grille">
+    <section class="card est-carte" aria-labelledby="t-risques">
+        <h2 id="t-risques" class="est-carte-titre">Risques identifiés</h2>
+        {% if estimation.risques %}
+        <ul class="est-risques">
+            {% for r in estimation.risques %}
+            <li>
+                <div class="est-risque-tete"><span>{{ r.risque }}</span><span class="est-pill est-{% if r.impact == 'eleve' %}critique{% elif r.impact == 'moyen' %}attention{% else %}ok{% endif %}">Impact {{ libelles_impact|cle:r.impact|lower }}</span></div>
+                {% if r.mitigation %}<div class="muted small">Parade : {{ r.mitigation }}</div>{% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}<p class="muted">Aucun risque enregistré pour cette estimation.</p>{% endif %}
+    </section>
+
+    <section class="card est-carte" aria-labelledby="t-limites">
+        <h2 id="t-limites" class="est-carte-titre">Limites des données et avertissements</h2>
+        {% if estimation.detail.limites or estimation.detail.avertissements %}
+        <ul class="est-alertes">
+            {% for a in estimation.detail.limites %}<li>{% icone_e "info" 15 %} {{ a }}</li>{% endfor %}
+            {% for a in estimation.detail.avertissements %}<li>{% icone_e "triangle-alert" 15 %} {{ a }}</li>{% endfor %}
+        </ul>
+        {% else %}<p class="muted">Aucune limite : toutes les données utiles étaient disponibles.</p>{% endif %}
+        {% if estimation.detail.criteres_completude %}
+        <h3 class="est-sous-titre">Complétude des données : {{ estimation.detail.completude }} %</h3>
+        <ul class="est-criteres">
+            {% for c in estimation.detail.criteres_completude %}<li><span>{{ c.libelle }}</span><span class="mono">{{ c.valeur }} %</span></li>{% endfor %}
+        </ul>
+        {% endif %}
+    </section>
+</div>
+
+{# ================================================================== Comment les chiffres sont obtenus #}
+<section class="card est-section" aria-labelledby="t-calcul">
+    <div class="card-header">
+        <h2 id="t-calcul">Comment ces chiffres sont obtenus</h2>
+        <span class="small"><span class="est-pill est-adapte">IA</span> proposé par l'IA · <span class="est-pill est-karner">Calcul</span> arithmétique vérifiée par l'application</span>
+    </div>
+    <ol class="est-formules">
+        {% if estimation.origine == "ia" %}
+        <li><span class="est-pill est-adapte">IA</span> Charge par catégorie de travail (tableau ci-dessous), hors marge : <strong class="mono">{{ estimation.charge_brute_jh|nombre }} JH</strong></li>
+        <li><span class="est-pill est-adapte">IA</span> Hypothèses : taux {{ estimation.taux_journalier|tnd:0 }}/JH, équipe de {{ estimation.taille_equipe }} à {{ estimation.disponibilite }} %, marge {{ estimation.marge_risque|nombre:0 }} %</li>
+        {% endif %}
+        <li><span class="est-pill est-karner">Calcul</span> <code>Charge = {{ estimation.charge_brute_jh|nombre }} × (1 + {{ estimation.marge_risque|nombre:1 }} %)</code> = <strong class="mono">{{ estimation.charge_jh|nombre }} JH</strong></li>
+        <li><span class="est-pill est-karner">Calcul</span> <code>Coût = {{ estimation.charge_jh|nombre }} JH × {{ estimation.taux_journalier|tnd }}</code> = <strong class="mono">{{ estimation.cout_total|tnd }}</strong></li>
+        <li><span class="est-pill est-karner">Calcul</span> <code>Délai = {{ estimation.charge_jh|nombre }} ÷ ({{ estimation.taille_equipe }} × {{ estimation.jours_par_semaine }} j × {{ estimation.disponibilite }} %)</code> = <strong class="mono">{{ estimation.duree_semaines|nombre }} semaines</strong> ({{ jours_ouvres|nombre:1 }} jours ouvrés)</li>
+        {% if reference %}
+        <li><span class="est-pill est-karner">Contrôle</span> Ordre de grandeur indépendant (méthode Use Case Points de Karner, paramètres neutres) :
+            <strong class="mono">{{ reference.charge_jh|nombre }} JH</strong>{% if ratio_reference %} — charge de l'IA = <strong class="mono">{{ ratio_reference|nombre:2 }} ×</strong> cette référence{% endif %}.
+            <span class="muted">Un écart supérieur à ×3 est renvoyé à l'IA pour correction, puis signalé.</span></li>
+        {% endif %}
+    </ol>
+    {% if estimation.origine == "ia" %}
+    <details class="est-details" open>
+        <summary>Charge par catégorie (proposée et justifiée par l'IA)</summary>
+        <div class="table-wrap"><table class="table est-table">
+            <thead><tr><th>Catégorie</th><th>Charge (JH)</th><th>Montant</th><th>Part</th><th>Justification</th></tr></thead>
+            <tbody>{% for p in estimation.detail.postes %}
+            <tr><td>{{ p.libelle }}</td><td class="mono">{{ p.charge_jh|nombre }}</td><td class="mono" style="white-space: nowrap;">{{ p.montant|tnd:0 }}</td>
+                <td class="mono">{{ p.pct|nombre:1 }} %</td><td class="small muted">{{ p.justification }}</td></tr>
+            {% endfor %}</tbody>
+        </table></div>
+    </details>
+    {% endif %}
+</section>
+
+{# ================================================================== Barre d'actions (bas de page, comme EstimaPro) #}
+<div class="est-barre-actions est-barre-fixe">
+    {% include "estimation/_help.html" %}
+    <div class="actions">
+        <a href="{% url 'estimation_export' projet.pk estimation.pk %}" class="btn">{% icone_e "download" 15 %} Exporter le rapport</a>
+        <button type="button" class="btn" data-est-partager>{% icone_e "share-2" 15 %} Partager</button>
+        {% if estimation.statut == "validee" %}
+        <span class="btn btn-primary est-valide" aria-disabled="true">{% icone_e "check" 15 %} Validée le {{ estimation.validee_le|date:"j F Y" }}</span>
+        {% else %}
+        <form method="post" action="{% url 'estimation_valider' projet.pk estimation.pk %}">
+            {% csrf_token %}<input type="hidden" name="suite" value="{{ request.get_full_path }}">
+            <button type="submit" class="btn btn-primary">{% icone_e "check" 15 %} Valider l'estimation</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{{ texte_partage|json_script:"est-texte-partage" }}
+
+{% else %}
+{# ================================================================== Pas encore d'estimation #}
+{% if en_cours %}
+<section class="card est-etat" data-est-suivi="{% url 'estimation_statut' projet.pk en_cours.pk %}" role="status" aria-live="polite">
+    <span class="est-rond est-rond-grand" aria-hidden="true"></span>
+    <h2>Analyse du projet par l'IA…</h2>
+    <p class="est-suivi-message muted">{{ en_cours.message }}</p>
+    <span class="est-jauge est-jauge-large"><span class="est-suivi-barre" style="width: {{ en_cours.pourcentage }}%"></span></span>
+    <p class="small muted">L'IA analyse les besoins, les diagrammes et la description du projet pour estimer le coût, le délai et les risques.
+        Cela prend généralement de 10 à 60 secondes. La page se met à jour toute seule.</p>
+</section>
+{% elif erreur %}
+<section class="card est-etat" role="alert">
+    <span class="est-etat-icone est-critique">{% icone_e "triangle-alert" 28 %}</span>
+    <h2>L'estimation n'a pas pu être générée</h2>
+    <p>{{ erreur.erreur_ia }}</p>
+    <form method="post" action="{% url 'estimation_relancer' projet.pk %}" data-est-calcul>{% csrf_token %}
+        <button type="submit" class="btn btn-primary">{% icone_e "refresh-cw" 15 %} Réessayer</button></form>
+</section>
+{% elif not evaluation.suffisant %}
+<section class="card est-etat" aria-labelledby="t-manquants">
+    <span class="est-etat-icone est-attention">{% icone_e "info" 28 %}</span>
+    <h2 id="t-manquants">Données insuffisantes pour estimer ce projet</h2>
+    <p class="muted">Aucun chiffre n'est généré tant que le projet n'est pas assez décrit. Complétez :</p>
+    <ul class="est-manquants">
+        {% for m in evaluation.manquants %}
+        <li>{% icone_e "triangle-alert" 15 %} <span>{{ m.texte }}</span>
+            {% if m.lien == "besoins" %}<a href="{% url 'besoin_list' projet.pk %}" class="btn btn-sm">Besoins</a>{% elif m.lien == "chat" %}<a href="{% url 'chat' projet.pk %}" class="btn btn-sm">Chat</a>{% endif %}</li>
+        {% endfor %}
+    </ul>
+    <p class="small muted">L'estimation se lancera automatiquement dès que les données seront suffisantes (après la génération IA ou à la prochaine ouverture de cette page).</p>
+</section>
+{% endif %}
+<div class="est-barre-actions est-barre-fixe">{% include "estimation/_help.html" %}</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/estimation.js' %}" defer></script>{% endblock %}

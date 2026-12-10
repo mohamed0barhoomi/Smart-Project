@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static ui estimation_ui %}
+{% block title %}Mes réclamations{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{% static 'css/estimation.css' %}">{% endblock %}
+
+{% block breadcrumb %}
+<nav class="breadcrumb" aria-label="Fil d'Ariane"><ol>
+    <li><a href="{% url 'dashboard' %}">Accueil</a></li>
+    <li aria-current="page">Mes réclamations</li>
+</ol></nav>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Mes réclamations</h1>
+        <p>Suivez le traitement de vos réclamations et la réponse de l'administrateur.</p>
+    </div>
+    <div class="actions">
+        <a href="{% url 'reclamation_create' %}?depuis={{ request.get_full_path|urlencode }}" class="btn btn-primary" data-tiroir>{% icone_e "circle-help" 15 %} Nouvelle réclamation</a>
+    </div>
+</div>
+
+{% if reclamations %}
+<ul class="est-reclamations">
+    {% for r in reclamations %}
+    <li class="card">
+        <div class="card-body">
+            <div class="est-risque-tete">
+                <strong>{{ r.objet }}</strong>
+                <span class="est-pill {% if r.statut == 'traitee' %}est-ok{% elif r.statut == 'en_cours' %}est-attention{% else %}est-info{% endif %}">{{ r.get_statut_display }}</span>
+            </div>
+            <p class="muted small">Envoyée {{ r.created_at|il_y_a }}{% if r.projet %} · projet {{ r.projet.nom }}{% endif %}</p>
+            <p class="est-texte">{{ r.description|linebreaksbr }}</p>
+            {% if r.reponse_admin %}
+            <div class="est-reponse"><strong>Réponse de l'administrateur</strong><p>{{ r.reponse_admin|linebreaksbr }}</p></div>
+            {% endif %}
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% include "partials/pagination.html" %}
+{% else %}
+<div class="card">{% include "partials/etat_vide.html" with titre="Aucune réclamation" texte="Un problème ou une question ? Utilisez le bouton « Help » des pages Estimation, ou le bouton ci-dessus." %}</div>
+{% endif %}
+{% endblock %}

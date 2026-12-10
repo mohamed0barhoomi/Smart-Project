@@ -18,4 +18,6 @@ urlpatterns = [
     path("projets/<int:projet_pk>/chat/", include("Chat_App.urls")),
     path("projets/<int:projet_pk>/besoins/", include("Besoin_App.urls")),
     path("projets/<int:projet_pk>/diagrammes/", include("Diagramme_App.urls")),
+    path("projets/<int:projet_pk>/estimation/", include("Estimation_App.urls")),
+    path("aide/", include("Estimation_App.urls_aide")),   # bouton « Help » : réclamations
 ]

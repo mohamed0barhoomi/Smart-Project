@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     "Chat_App",         # chat + génération IA
     "Besoin_App",       # CRUD des besoins fonctionnels / non fonctionnels
     "Diagramme_App",    # CRUD des diagrammes (cas d'utilisation, classes)
+    "Estimation_App",   # estimation coût / charge / délai (Use Case Points) + réclamations (bouton Help)
 ]
 
 MIDDLEWARE = [
@@ -41,6 +42,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "Estimation_App.middleware.DeclencheurEstimationMiddleware",   # estimation automatique après la génération IA
 ]
 
 ROOT_URLCONF = "config.urls"

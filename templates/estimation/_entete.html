@@ -1,0 +1,13 @@
+{% load estimation_ui %}{# En-tête commun aux pages Estimation. Variables : sous_titre, page_estimation (« historique » ou vide) #}
+<div class="page-header">
+    <div>
+        <h1>Projet : {{ projet.nom }}</h1>
+        {% if sous_titre %}<p class="muted">{{ sous_titre }}</p>{% endif %}
+    </div>
+    <div class="actions">
+        {% if page_estimation == "historique" or not page_courante %}
+        <a href="{% url 'estimation_accueil' projet.pk %}" class="btn">{% icone_e "calculator" 15 %} Estimation actuelle</a>
+        {% endif %}
+        <a href="{% url 'estimation_historique' projet.pk %}" class="btn{% if page_estimation == 'historique' %} est-actif{% endif %}">{% icone_e "history" 15 %} Historique</a>
+    </div>
+</div>

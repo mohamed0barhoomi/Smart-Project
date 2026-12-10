@@ -1,4 +1,4 @@
-{% load static ui %}
+{% load static ui estimation_ui %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -76,6 +76,9 @@
             </a>
             <a href="{% url 'diagramme_list' projet.pk %}" class="nav-link" {% if onglet == 'diagrammes' %}aria-current="page"{% endif %} title="Diagrammes">
                 {% icone "diagramme" %}<span class="nav-text">Diagrammes</span> <span class="count">{{ projet.diagrammes.count }}</span>
+            </a>
+            <a href="{% url 'estimation_accueil' projet.pk %}" class="nav-link" {% if onglet == 'estimation' %}aria-current="page"{% endif %} title="Estimation">
+                {% icone_e "calculator" %}<span class="nav-text">Estimation</span>
             </a>
         </nav>
         {% endif %}
