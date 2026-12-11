@@ -710,6 +710,48 @@ class InscriptionOTPTests(TestCase):
         reponse = self.client.get(reverse('utilisateur:inscription_verifier'))
         self.assertRedirects(reponse, reverse('utilisateur:inscription'))
 
+    def test_liste_deroulante_trier_par(self):
+        chef = User.objects.create_superuser('chef', 'chef@gmail.com', 'Soleil#2026')
+        User.objects.create_user('alice', 'alice@gmail.com', 'Soleil#2026')
+        User.objects.create_user('zoe', 'zoe@gmail.com', 'Soleil#2026')
+        self.client.force_login(chef)
+        url = reverse('utilisateur:utilisateur_list')
+        reponse = self.client.get(url, {'tri': '-nom', 'actif': '1'})
+        self.assertContains(reponse, '<option value="-nom" selected>')        # le choix reste affiché
+        self.assertContains(reponse, '<option value="nom">')
+        page = reponse.content.decode()
+        self.assertLess(page.index('zoe@gmail.com'), page.index('alice@gmail.com'))   # Z → A
+        page = self.client.get(url, {'tri': 'nom'}).content.decode()
+        self.assertLess(page.index('alice@gmail.com'), page.index('zoe@gmail.com'))   # A → Z
+        for nom in ['abonnement:plan_list', 'abonnement:abonnement_list', 'abonnement:paiement_list']:
+            self.assertContains(self.client.get(reverse(nom)), 'name="tri" onchange')
+
+    def test_super_utilisateur_compte_comme_administrateur(self):
+        chef = User.objects.create_superuser('chef', 'chef@gmail.com', 'Soleil#2026')   # rôle USER par défaut
+        client = User.objects.create_user('cli', 'cli@gmail.com', 'Soleil#2026')
+        self.assertEqual(chef.libelle_role, 'Administrateur')
+        self.client.force_login(chef)
+        admins = self.client.get(reverse('utilisateur:utilisateur_list'), {'role': 'ADMIN'}).content.decode()
+        clients = self.client.get(reverse('utilisateur:utilisateur_list'), {'role': 'USER'}).content.decode()
+        self.assertIn('chef@gmail.com', admins)
+        self.assertNotIn('cli@gmail.com', admins)
+        self.assertIn('cli@gmail.com', clients)
+        self.assertNotIn('chef@gmail.com', clients)
+
+    def test_champs_gardes_apres_une_erreur(self):
+        reponse = self.inscrire(password2='Autre#2026')
+        for valeur in ['Ali', 'Ben Salah', 'ali.ben@gmail.com', '+216 22 123 456', 'Soleil#2026', 'Autre#2026']:
+            self.assertContains(reponse, f'value="{valeur}"')
+
+    def test_modifier_mon_adresse_garde_les_informations(self):
+        self.inscrire()
+        reponse = self.client.post(reverse('utilisateur:inscription_annuler'), follow=True)
+        for valeur in ['Ali', 'Ben Salah', 'ali.ben@gmail.com', '+21622123456']:
+            self.assertContains(reponse, f'value="{valeur}"')
+        self.assertNotContains(reponse, 'Soleil#2026')   # le mot de passe n'est jamais réaffiché
+        # une seule fois : en revenant plus tard, le formulaire est vide
+        self.assertNotContains(self.client.get(reverse('utilisateur:inscription')), 'value="Ali"')
+
     def test_connexion_par_email(self):
         User.objects.create_user('ali.ben', 'ali.ben@gmail.com', 'Soleil#2026')
         reponse = self.client.post(reverse('utilisateur:login'), {'username': 'ALI.BEN@gmail.com',

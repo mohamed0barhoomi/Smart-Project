@@ -149,7 +149,7 @@ def pdf_fiche_utilisateur(utilisateur, abonnement, paiements, nb_projets=None):
         ("Nom complet", utilisateur.get_full_name() or "—"),
         ("E-mail", utilisateur.email),
         ("Téléphone", utilisateur.telephone or "—"),
-        ("Rôle", utilisateur.get_role_display()),
+        ("Rôle", utilisateur.libelle_role),
         ("Statut", "Actif" if utilisateur.is_active else "Désactivé"),
         ("Inscrit le", f"{timezone.localtime(utilisateur.date_joined):%d/%m/%Y}"),
         ("Dernière connexion", f"{timezone.localtime(utilisateur.last_login):%d/%m/%Y %H:%M}"

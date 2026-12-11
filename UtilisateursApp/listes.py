@@ -21,6 +21,17 @@ def trier(request, queryset, colonnes, defaut):
     return queryset.order_by(sens + colonnes[cle], "-pk"), tri
 
 
+def options_tri(*criteres):
+    """Choix de la liste déroulante « Trier par » : chaque critère en ordre croissant puis décroissant.
+
+    criteres : (cle, libellé, texte croissant, texte décroissant), avec les mêmes clés que dans trier().
+    """
+    options = []
+    for cle, libelle, croissant, decroissant in criteres:
+        options += [(cle, f"{libelle} : {croissant}"), (f"-{cle}", f"{libelle} : {decroissant}")]
+    return options
+
+
 def lire_date(request, nom):
     """Date au format AAAA-MM-JJ (champ <input type="date">), ou None si vide ou invalide."""
     try:

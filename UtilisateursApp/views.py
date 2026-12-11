@@ -21,7 +21,7 @@ from Estimation_App.models import Estimation
 from . import otp
 from .forms import (CodeOTPForm, ConnexionForm, InscriptionForm, MotDePasseForm, ProfilForm,
                     ReinitialiserMotDePasseForm, UtilisateurCreateForm, UtilisateurUpdateForm)
-from .listes import lire_choix, lire_date, trier, veut_pdf
+from .listes import lire_choix, lire_date, options_tri, trier, veut_pdf
 from .models import User
 from .pdf import pdf_fiche_utilisateur, pdf_liste
 
@@ -110,13 +110,18 @@ def _nom_utilisateur_libre(email):
     return nom
 
 
+CLE_PREREMPLIR = "inscription_preremplir"   # infos gardées par « Modifier mon adresse »
+
+
 @never_cache
 def inscription(request):
     """Étape 1 : formulaire. Si tout est valide, on envoie un code par e-mail (le compte n'est pas encore créé)."""
     if request.user.is_authenticated:
         return redirect('utilisateur:dashboard')
 
-    form = InscriptionForm(request.POST if request.method == "POST" else None)
+    # Après « Modifier mon adresse », on reprend les informations déjà saisies (sauf le mot de passe).
+    form = InscriptionForm(request.POST if request.method == "POST" else None,
+                           initial=request.session.pop(CLE_PREREMPLIR, None))
     if request.method == "POST" and form.is_valid():
         try:
             otp.demarrer(request, form.cleaned_data)
@@ -191,8 +196,11 @@ def inscriptionRenvoyer(request):
 
 @require_POST
 def inscriptionAnnuler(request):
-    """« Modifier mon adresse » : on abandonne l'inscription en attente."""
-    otp.terminer(request)
+    """« Modifier mon adresse » : on abandonne l'inscription en attente, mais le formulaire reste prérempli."""
+    attente = otp.terminer(request)
+    if attente:
+        request.session[CLE_PREREMPLIR] = {cle: attente.get(cle, "")
+                                           for cle in ("first_name", "last_name", "email", "telephone")}
     return redirect('utilisateur:inscription')
 
 
@@ -234,8 +242,8 @@ def dashboard(request):
         return render(request, 'dashboard/admin.html', {
             **stats_estimations(),
             "nb_total": User.objects.count(),
-            "nb_clients": User.objects.filter(role='USER').count(),
-            "nb_admins": User.objects.filter(role='ADMIN').count(),
+            "nb_clients": User.objects.exclude(Q(role='ADMIN') | Q(is_superuser=True)).count(),
+            "nb_admins": User.objects.filter(Q(role='ADMIN') | Q(is_superuser=True)).count(),
             "nb_abonnements_actifs": nb_abonnements_actifs(),
             "revenus_du_mois": revenus_du_mois(),
             "derniers": User.objects.order_by('-date_joined')[:5],
@@ -316,7 +324,9 @@ def listUtilisateurs(request):
                                                | Q(last_name__icontains=mot) | Q(email__icontains=mot))
         filtres.append(f"Recherche « {recherche} »")
     if role:
-        utilisateurs = utilisateurs.filter(role=role)
+        # un super-utilisateur compte comme administrateur (même règle que le badge)
+        est_admin_q = Q(role='ADMIN') | Q(is_superuser=True)
+        utilisateurs = utilisateurs.filter(est_admin_q) if role == 'ADMIN' else utilisateurs.exclude(est_admin_q)
         filtres.append(f"Rôle : {dict(User.ROLE_CHOICES)[role]}")
     if actif:
         utilisateurs = utilisateurs.filter(is_active=actif == '1')
@@ -340,7 +350,7 @@ def listUtilisateurs(request):
     utilisateurs, tri = trier(request, utilisateurs, colonnes, '-inscription')
 
     if veut_pdf(request):
-        lignes = [[u.username, u.get_full_name() or "—", u.email, u.get_role_display(),
+        lignes = [[u.username, u.get_full_name() or "—", u.email, u.libelle_role,
                    "Actif" if u.is_active else "Désactivé", f"{u.date_joined:%d/%m/%Y}",
                    f"{u.last_login:%d/%m/%Y}" if u.last_login else "Jamais"] for u in utilisateurs]
         return pdf_liste("Liste des utilisateurs",
@@ -353,6 +363,15 @@ def listUtilisateurs(request):
         "recherche": recherche, "role": role, "actif": actif, "abonne": abonne,
         "du": request.GET.get('du', '') if du else '', "au": request.GET.get('au', '') if au else '',
         "tri": tri,
+        "options_tri": options_tri(
+            ("inscription", "Date d'inscription", "plus anciens", "plus récents"),
+            ("nom", "Nom d'utilisateur", "A → Z", "Z → A"),
+            ("email", "E-mail", "A → Z", "Z → A"),
+            ("connexion", "Dernière connexion", "plus ancienne", "plus récente"),
+            ("role", "Rôle", "Administrateurs d'abord", "Clients d'abord"),
+            ("statut", "Statut", "désactivés d'abord", "actifs d'abord"),
+            *([("projets", "Projets", "moins de projets", "plus de projets")] if "projets" in colonnes else []),
+        ),
         "avec_projets": "projets" in colonnes,
         "filtre": bool(filtres),
     })

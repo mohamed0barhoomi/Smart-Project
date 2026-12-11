@@ -38,9 +38,11 @@ class InscriptionForm(forms.Form):
                                 widget=forms.TextInput(attrs={"autocomplete": "tel", "placeholder": "Facultatif",
                                                               "inputmode": "tel"}))
     password1 = forms.CharField(label="Mot de passe", error_messages=MESSAGES_OBLIGATOIRE, strip=False,
-                                widget=forms.PasswordInput(attrs={**NOUVEAU_MOT_DE_PASSE, "placeholder": "8 caractères min."}))
+                                widget=forms.PasswordInput(render_value=True,   # pas besoin de retaper après une erreur
+                                                           attrs={**NOUVEAU_MOT_DE_PASSE, "placeholder": "8 caractères min."}))
     password2 = forms.CharField(label="Confirmation", error_messages=MESSAGES_OBLIGATOIRE, strip=False,
-                                widget=forms.PasswordInput(attrs={**NOUVEAU_MOT_DE_PASSE, "placeholder": "Retapez le mot de passe"}))
+                                widget=forms.PasswordInput(render_value=True,
+                                                           attrs={**NOUVEAU_MOT_DE_PASSE, "placeholder": "Retapez le mot de passe"}))
 
     def clean_email(self):
         email = self.cleaned_data['email'].strip().lower()

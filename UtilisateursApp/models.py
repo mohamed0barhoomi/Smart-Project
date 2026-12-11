@@ -22,9 +22,13 @@ class User(AbstractUser):
     telephone = models.CharField("téléphone", max_length=20, blank=True)
     role = models.CharField("rôle", max_length=10, choices=ROLE_CHOICES, default="USER")
 
+    @property
+    def libelle_role(self):
+        """Rôle affiché : un super-utilisateur (createsuperuser) est toujours un administrateur."""
+        return "Administrateur" if self.is_superuser else self.get_role_display()
 
     def __str__(self):
-        return f"{self.username} ({self.get_role_display()})"
+        return f"{self.username} ({self.libelle_role})"
 
 
 class VisageUtilisateur(models.Model):

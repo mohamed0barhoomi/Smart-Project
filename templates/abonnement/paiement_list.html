@@ -8,12 +8,12 @@
         <h1>Paiements</h1>
         <p class="muted">{{ liste.paginator.count }} paiement{{ liste.paginator.count|pluralize }}{% if filtre %} trouvé{{ liste.paginator.count|pluralize }}{% endif %} · <strong>{{ total_encaisse|floatformat:2 }} DT</strong> encaissés.</p>
     </div>
-    <div class="page-actions">{% include "components/_bouton_pdf.html" %}</div>
+    <div class="page-actions">{% include "components/_bouton_stats.html" %}{% include "components/_bouton_pdf.html" %}</div>
 </div>
 
 <section class="panel">
     <form method="get" class="filters" role="search">
-        <input type="hidden" name="tri" value="{{ tri }}">
+        {% include "components/_select_tri.html" %}
         <div class="search">
             {% include "components/_icon.html" with name="search" %}
             <input type="search" name="q" value="{{ recherche }}" placeholder="Client, e-mail ou plan" aria-label="Rechercher un paiement">

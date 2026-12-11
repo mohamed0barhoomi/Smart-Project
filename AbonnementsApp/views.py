@@ -10,7 +10,7 @@ from django.views.decorators.http import require_POST
 from django.db.models import Count, Q, Sum
 from django.http import Http404
 
-from UtilisateursApp.listes import lire_choix, lire_date, lire_decimal, trier, veut_pdf
+from UtilisateursApp.listes import lire_choix, lire_date, lire_decimal, options_tri, trier, veut_pdf
 from UtilisateursApp.pdf import numero_facture, pdf_facture, pdf_liste
 from UtilisateursApp.views import admin_requis, est_admin, paginer
 
@@ -52,6 +52,13 @@ def listPlans(request):
 
     return render(request, 'abonnement/plan_list.html', {
         "liste": paginer(request, plans), "tri": tri, "recherche": recherche, "actif": proposes,
+        "options_tri": options_tri(
+            ("prix", "Prix", "croissant", "décroissant"),
+            ("nom", "Nom", "A → Z", "Z → A"),
+            ("duree", "Durée", "plus courte", "plus longue"),
+            ("abonnes", "Abonnés", "moins d'abonnés", "plus d'abonnés"),
+            ("statut", "Statut", "désactivés d'abord", "proposés d'abord"),
+        ),
         "prix_min": request.GET.get('prix_min', '') if prix_min is not None else '',
         "prix_max": request.GET.get('prix_max', '') if prix_max is not None else '',
         "filtre": bool(filtres),
@@ -255,6 +262,16 @@ def listAbonnements(request):
 
     return render(request, 'abonnement/abonnement_list.html', {
         "liste": paginer(request, abonnements), "tri": tri,
+        "options_tri": options_tri(
+            ("creation", "Date de création", "plus anciens", "plus récents"),
+            ("client", "Client", "A → Z", "Z → A"),
+            ("plan", "Plan", "A → Z", "Z → A"),
+            ("prix", "Prix", "croissant", "décroissant"),
+            ("debut", "Date de début", "plus ancienne", "plus récente"),
+            ("fin", "Date de fin", "plus proche", "plus lointaine"),
+            ("statut", "Statut", "actifs d'abord", "expirés d'abord"),
+            ("paiement", "Paiement", "payés d'abord", "en attente d'abord"),
+        ),
         "statuts": UserSubscription.STATUS_CHOICES, "paiements_choix": UserSubscription.PAYMENT_CHOICES,
         "plans": SubscriptionPlan.objects.order_by('name'),
         "recherche": recherche, "statut": statut, "paiement": paiement_statut, "plan": plan,
@@ -361,6 +378,14 @@ def listPaiements(request):
 
     return render(request, 'abonnement/paiement_list.html', {
         "liste": paginer(request, paiements), "tri": tri, **valeurs,
+        "options_tri": options_tri(
+            ("date", "Date", "plus anciens", "plus récents"),
+            ("montant", "Montant", "croissant", "décroissant"),
+            ("client", "Client", "A → Z", "Z → A"),
+            ("plan", "Plan", "A → Z", "Z → A"),
+            ("methode", "Méthode", "carte d'abord", "virement d'abord"),
+            ("statut", "Statut", "échoués d'abord", "remboursés d'abord"),
+        ),
         "statuts": Paiement.STATUS_CHOICES, "methodes": Paiement.METHOD_CHOICES,
         "total_encaisse": total_encaisse, "filtre": bool(filtres),
     })

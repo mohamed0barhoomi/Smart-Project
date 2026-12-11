@@ -18,7 +18,7 @@
 
 <section class="panel">
     <form method="get" class="filters" role="search">
-        <input type="hidden" name="tri" value="{{ tri }}">
+        {% include "components/_select_tri.html" %}
         <div class="search">
             {% include "components/_icon.html" with name="search" %}
             <input type="search" name="q" value="{{ recherche }}" placeholder="Nom ou description" aria-label="Rechercher un plan">
