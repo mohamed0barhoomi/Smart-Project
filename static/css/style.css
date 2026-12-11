@@ -202,6 +202,9 @@ img { max-width: 100%; }
 .app[data-sidebar="collapsed"] .sidebar { align-items: center; padding-inline: var(--sp-2); }
 .app[data-sidebar="collapsed"] .nav-link { justify-content: center; }
 .app[data-sidebar="collapsed"] .sidebar-footer { justify-content: center; padding-inline: 0; flex-direction: column; }
+/* Menu replié : logo centré en haut, bouton « déplier » juste en dessous */
+.app[data-sidebar="collapsed"] .sidebar-tete { flex-direction: column; justify-content: center; gap: var(--sp-2); }
+.app[data-sidebar="collapsed"] .brand { padding: 0; justify-content: center; }
 
 .app-main { min-width: 0; display: flex; flex-direction: column; }
 .topbar {
@@ -549,6 +552,8 @@ textarea.inline-champ { min-height: 70px; resize: vertical; }
     .btn.menu-mobile { display: inline-flex; }
     .topbar-mobile { display: flex; }
     .app[data-sidebar="collapsed"] .sidebar-footer { flex-direction: row; justify-content: space-between; padding-inline: var(--sp-2); }
+    .app[data-sidebar="collapsed"] .sidebar-tete { flex-direction: row; justify-content: space-between; }
+    .app[data-sidebar="collapsed"] .brand { padding: 0 var(--sp-2); justify-content: flex-start; }
     :root { --topbar-actuel: var(--topbar-h); }
     .btn.bouton-replier { display: none; }
     .topbar { padding: 0 var(--sp-3); }

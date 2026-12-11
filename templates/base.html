@@ -18,7 +18,7 @@
     {# Inter est hébergée localement (static/vendor/inter/, @font-face dans style.css) : aucune ressource externe #}
     <link rel="preload" href="{% static 'vendor/inter/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
     {# {% static %} construit le bon chemin vers le dossier static/ #}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
     {# Styles des pages Utilisateurs / Abonnements (reprend les couleurs de style.css) #}
     <link rel="stylesheet" href="{% static 'css/app.css' %}">
     {% block head_extra %}{% endblock %}
@@ -91,22 +91,40 @@
         {% if user.is_superuser or user.role == 'ADMIN' %}
         <nav class="nav-section">
             <div class="nav-label">Gestion</div>
-            <a href="{% url 'utilisateur:utilisateur_list' %}" class="nav-link {% if 'utilisateur_' in page %}active{% endif %}">Utilisateurs</a>
-            <a href="{% url 'entreprise:entreprise_list' %}" class="nav-link {% if 'entreprise_' in page %}active{% endif %}">Entreprises</a>
-            <a href="{% url 'abonnement:plan_list' %}" class="nav-link {% if 'plan_' in page %}active{% endif %}">Plans d'abonnement</a>
-            <a href="{% url 'abonnement:abonnement_list' %}" class="nav-link {% if 'abonnement_' in page %}active{% endif %}">Abonnements</a>
-            <a href="{% url 'abonnement:paiement_list' %}" class="nav-link {% if page == 'paiement_list' %}active{% endif %}">Paiements</a>
+            <a href="{% url 'utilisateur:utilisateur_list' %}" class="nav-link {% if 'utilisateur_' in page %}active{% endif %}" title="Utilisateurs">
+                {% icone "users" %}<span class="nav-text">Utilisateurs</span>
+            </a>
+            <a href="{% url 'entreprise:entreprise_list' %}" class="nav-link {% if 'entreprise_' in page %}active{% endif %}" title="Entreprises">
+                {% icone "building-2" %}<span class="nav-text">Entreprises</span>
+            </a>
+            <a href="{% url 'abonnement:plan_list' %}" class="nav-link {% if 'plan_' in page %}active{% endif %}" title="Plans d'abonnement">
+                {% icone "layers" %}<span class="nav-text">Plans d'abonnement</span>
+            </a>
+            <a href="{% url 'abonnement:abonnement_list' %}" class="nav-link {% if 'abonnement_' in page %}active{% endif %}" title="Abonnements">
+                {% icone "credit-card" %}<span class="nav-text">Abonnements</span>
+            </a>
+            <a href="{% url 'abonnement:paiement_list' %}" class="nav-link {% if page == 'paiement_list' %}active{% endif %}" title="Paiements">
+                {% icone "receipt" %}<span class="nav-text">Paiements</span>
+            </a>
         </nav>
         {% else %}
         <nav class="nav-section">
             <div class="nav-label">Mon compte</div>
-            <a href="{% url 'entreprise:entreprise_list' %}" class="nav-link {% if ns == 'entreprise' %}active{% endif %}">Recommandations</a>
-            <a href="{% url 'abonnement:offres' %}" class="nav-link {% if page == 'offres' or page == 'souscrire' or page == 'paiement' %}active{% endif %}">Plans</a>
-            <a href="{% url 'abonnement:mon_abonnement' %}" class="nav-link {% if page == 'mon_abonnement' or page == 'annuler' %}active{% endif %}">Mon abonnement</a>
+            <a href="{% url 'entreprise:entreprise_list' %}" class="nav-link {% if ns == 'entreprise' %}active{% endif %}" title="Recommandations">
+                {% icone "building-2" %}<span class="nav-text">Recommandations</span>
+            </a>
+            <a href="{% url 'abonnement:offres' %}" class="nav-link {% if page == 'offres' or page == 'souscrire' or page == 'paiement' %}active{% endif %}" title="Plans">
+                {% icone "layers" %}<span class="nav-text">Plans</span>
+            </a>
+            <a href="{% url 'abonnement:mon_abonnement' %}" class="nav-link {% if page == 'mon_abonnement' or page == 'annuler' %}active{% endif %}" title="Mon abonnement">
+                {% icone "credit-card" %}<span class="nav-text">Mon abonnement</span>
+            </a>
         </nav>
         {% endif %}
         <nav class="nav-section">
-            <a href="{% url 'utilisateur:profil' %}" class="nav-link {% if 'profil' in page %}active{% endif %}">Mon profil</a>
+            <a href="{% url 'utilisateur:profil' %}" class="nav-link {% if 'profil' in page %}active{% endif %}" title="Mon profil">
+                {% icone "user" %}<span class="nav-text">Mon profil</span>
+            </a>
         </nav>
 
         <button type="button" class="palette-indice" data-palette title="Palette de commandes : navigation et actions rapides (Ctrl+K)" aria-label="Ouvrir la palette de commandes (Ctrl+K)">

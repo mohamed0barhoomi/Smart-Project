@@ -149,9 +149,9 @@ class EntrepriseCrudTests(TestCase):
         self.assertNotContains(r, reverse('utilisateur:utilisateur_list'))
         r = self.client.get(reverse('dashboard'))                 # /tableau-de-bord/ (Projet_App) : menu latéral
         self.assertContains(r, lien, count=1)
-        self.assertContains(r, '>Recommandations</a>')
+        self.assertContains(r, '<span class="nav-text">Recommandations</span>')   # même forme que les autres liens (icône + texte)
         r = self.client.get(reverse('entreprise:entreprise_list'))
-        self.assertContains(r, 'class="nav-link active">Recommandations</a>')   # lien actif sur la page
+        self.assertContains(r, 'class="nav-link active" title="Recommandations"')   # lien actif sur la page
 
 # =====================================================================================
 # Recommandation avancée (US 14 à 18)
