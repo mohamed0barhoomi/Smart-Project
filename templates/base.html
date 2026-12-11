@@ -100,6 +100,7 @@
         {% else %}
         <nav class="nav-section">
             <div class="nav-label">Mon compte</div>
+            <a href="{% url 'entreprise:entreprise_list' %}" class="nav-link {% if ns == 'entreprise' %}active{% endif %}">Recommandations</a>
             <a href="{% url 'abonnement:offres' %}" class="nav-link {% if page == 'offres' or page == 'souscrire' or page == 'paiement' %}active{% endif %}">Plans</a>
             <a href="{% url 'abonnement:mon_abonnement' %}" class="nav-link {% if page == 'mon_abonnement' or page == 'annuler' %}active{% endif %}">Mon abonnement</a>
         </nav>
