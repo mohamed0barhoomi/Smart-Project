@@ -205,7 +205,9 @@ class Command(BaseCommand):
     def mot_de_passe(self, options, user):
         valeur = options.get("password") or os.environ.get("DEMO_CLIENT_PASSWORD")
         if not valeur:
-            valeur = "Demo-" + secrets.token_urlsafe(9)
+            # « Demo- » apporte majuscule, minuscule et caractère spécial ; le nombre final garantit
+            # le chiffre exigé par ComplexiteMotDePasseValidator (token_urlsafe n'en contient pas toujours).
+            valeur = f"Demo-{secrets.token_urlsafe(9)}-{secrets.randbelow(90) + 10}"
         try:
             validate_password(valeur, user)
         except ValidationError as e:

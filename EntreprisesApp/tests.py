@@ -622,7 +622,9 @@ class CorrectionsFiltresTests(RechercheMixin, TestCase):
 
 
 # ------------------------------------------------------------------ Démo : commande de données
+import os  # noqa: E402
 from io import StringIO  # noqa: E402
+from unittest.mock import patch  # noqa: E402
 
 from django.core.management import call_command  # noqa: E402
 from django.core.management.base import CommandError  # noqa: E402
@@ -676,6 +678,14 @@ class CommandeDemoTests(TestCase):
     def test_mot_de_passe_genere_si_absent(self):
         sortie = self.lancer()
         self.assertIn("Mot de passe : Demo-", sortie)
+
+    def test_mot_de_passe_genere_toujours_valide(self):
+        # Le mot de passe aléatoire doit toujours respecter les validateurs du projet (dont le chiffre obligatoire).
+        commande, compte = demo.Command(), User(username=demo.DEMO_USERNAME, email=demo.DEMO_EMAIL)
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("DEMO_CLIENT_PASSWORD", None)
+            for _ in range(500):
+                commande.mot_de_passe({}, compte)          # lève CommandError si un mot de passe est refusé
 
     def test_nom_deja_pris_par_une_entreprise_reelle(self):
         vraie = Entreprise.objects.create(nom="Atlas Data Science (démo)", secteur="X", competences="Y",
