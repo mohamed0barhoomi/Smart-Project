@@ -1,40 +1,146 @@
 {% extends "base.html" %}
 {% block title %}Entreprises{% endblock %}
 
+{% block head_extra %}
+<style>
+    .ext .recherche-entreprises { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); align-items: end; }
+    .ext .recherche-entreprises .field { margin: 0; }
+    .ext .recherche-entreprises .field-competences { grid-column: span 2; }
+    .ext .recherche-entreprises input[type=range] { width: 100%; padding: 0; accent-color: var(--accent); }
+    .ext .recherche-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; grid-column: 1 / -1; }
+    .ext .score-badge { font-size: 14px; font-weight: 600; min-width: 52px; justify-content: center; }
+    .ext .score-detail { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .ext .score-detail strong { color: var(--ink); font-weight: 600; }
+    .ext .match { white-space: nowrap; }
+    .ext .recherche-aide { margin-right: auto; align-self: center; }
+    .ext .filtres-appliques .chip { margin: 2px 2px; }
+    @media (max-width: 640px) { .ext .recherche-entreprises .field-competences { grid-column: auto; } }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="ext">
 <div class="page-head">
     <div>
-        <span class="eyebrow">Gestion</span>
+        <span class="eyebrow">{% if est_admin %}Gestion{% else %}Recommandations{% endif %}</span>
         <h1>Entreprises</h1>
-        <p class="muted">{{ liste.paginator.count }} entreprise{{ liste.paginator.count|pluralize }} enregistrée{{ liste.paginator.count|pluralize }}.</p>
+        <p class="muted">{{ nb_total }} entreprise{{ nb_total|pluralize }} enregistrée{{ nb_total|pluralize }}{% if nb_total %} · {{ liste.paginator.count }} affichée{{ liste.paginator.count|pluralize }}, {% if reference_vide %}triée{{ liste.paginator.count|pluralize }} par nom{% else %}classée{{ liste.paginator.count|pluralize }} par pertinence{% endif %}{% endif %}.</p>
     </div>
     <div class="page-actions">
+        <a href="{% url 'entreprise:entreprise_preferences' %}" class="btn btn-secondary">
+            {% include "components/_icon.html" with name="user" %}Mes préférences
+        </a>
+        {% if est_admin %}
         <a href="{% url 'entreprise:entreprise_create' %}" class="btn btn-primary">
             {% include "components/_icon.html" with name="plus" %}Ajouter une entreprise
         </a>
+        {% endif %}
     </div>
 </div>
 
 <section class="panel">
+    {# 14.1 Formulaire de recherche multicritère #}
+    <form method="get" class="recherche-entreprises" role="search" aria-label="Rechercher des entreprises" novalidate>
+        <input type="hidden" name="recherche" value="1">
+        {% with f=form.competences %}
+        <div class="field field-competences{% if f.errors %} has-error{% endif %}">
+            <label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}
+            <small class="field-help">{{ f.help_text }}</small>
+            {% for e in f.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
+        </div>
+        {% endwith %}
+        {% for f in form %}{% if f.name == 'secteur' or f.name == 'localisation' or f.name == 'type_opportunite' %}
+        <div class="field{% if f.errors %} has-error{% endif %}">
+            <label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}
+            {% for e in f.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
+        </div>
+        {% endif %}{% endfor %}
+        {# 17.1 Curseur de score minimum #}
+        {% with f=form.score_min %}
+        <div class="field{% if f.errors %} has-error{% endif %}">
+            <label for="{{ f.id_for_label }}">{{ f.label }} : <output id="score-min-valeur" for="{{ f.id_for_label }}">{{ score_min }}</output> %</label>
+            {{ f }}
+            {% for e in f.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
+        </div>
+        {% endwith %}
+        <datalist id="liste-secteurs">{% for s in secteurs %}<option value="{{ s }}">{% endfor %}</datalist>
+        <datalist id="liste-localisations">{% for l in localisations %}<option value="{{ l }}">{% endfor %}</datalist>
+        <div class="recherche-actions">
+            <small class="muted recherche-aide">Le type et le score minimum s'appliquent dès qu'ils changent ; validez les champs texte avec Entrée.</small>
+            {% if a_un_profil %}<a href="{% url 'entreprise:entreprise_list' %}" class="btn btn-ghost btn-sm" title="Pré-remplir le formulaire avec mes préférences">Recharger mes préférences</a>{% endif %}
+            {# 18.3 Réinitialiser la recherche #}
+            <a href="{% url 'entreprise:entreprise_list' %}?reinitialiser=1" class="btn btn-ghost btn-sm">Réinitialiser</a>
+            <button type="submit" class="btn btn-primary btn-sm">{% include "components/_icon.html" with name="search" %}Rechercher</button>
+        </div>
+    </form>
+
+    {% if prerempli %}
+    <div class="filters-resume" role="status">
+        <span>Critères pré-remplis depuis <a href="{% url 'entreprise:entreprise_preferences' %}">vos préférences</a> : ils servent au calcul du score mais ne filtrent pas encore la liste. Modifiez-les ou cliquez sur « Rechercher » pour les appliquer comme filtres.</span>
+    </div>
+    {% elif not a_un_profil and not recherche_envoyee %}
+    <div class="filters-resume" role="status">
+        <span>Renseignez <a href="{% url 'entreprise:entreprise_preferences' %}">vos compétences et préférences</a> pour classer les entreprises selon votre profil.</span>
+    </div>
+    {% endif %}
+    {% if recherche_envoyee %}
+    <div class="filters-resume filtres-appliques" role="status">
+        <span>{% if filtres_appliques %}Filtres appliqués :
+            {% for libelle, valeur in filtres_appliques %}<span class="chip"><strong>{{ libelle }}</strong> {{ valeur }}</span> {% endfor %}
+            {% else %}Aucun filtre : toutes les entreprises sont affichées.{% endif %}</span>
+        <span><strong>{{ liste.paginator.count }}</strong> résultat{{ liste.paginator.count|pluralize }}</span>
+    </div>
+    {% endif %}
+    {% if score_ignore %}
+    <div class="filters-resume" role="status">
+        <span>Score minimum ignoré : aucun critère de référence (recherche ou préférences) ne permet de calculer un score.</span>
+    </div>
+    {% endif %}
+
     <div class="table-wrap">
         <table class="table">
             <thead>
                 <tr>
+                    <th>Score</th>
                     <th>Entreprise</th>
                     <th>Secteur</th>
                     <th>Localisation</th>
                     <th>Opportunité</th>
-                    <th class="col-actions">Actions</th>
+                    {% if est_admin %}<th class="col-actions">Actions</th>{% endif %}
                 </tr>
             </thead>
             <tbody>
                 {% for e in liste %}
                 <tr>
-                    <td><a href="{% url 'entreprise:entreprise_detail' e.pk %}"><strong>{{ e.nom }}</strong></a></td>
+                    {# 15.6 Score global et 15.7 détail par critère #}
+                    <td>
+                        {% if e.score is None %}
+                            <span class="badge badge-muted score-badge" title="Aucun critère de référence">—</span>
+                        {% else %}
+                            <span class="badge score-badge {% if e.score >= 70 %}badge-success{% elif e.score >= 40 %}badge-warning{% else %}badge-muted{% endif %}" data-score="{{ e.score }}">{{ e.score }} %</span>
+                            <ul class="score-detail" aria-label="Détail du score de {{ e.nom }}">
+                                {% for c in e.criteres %}{% if c.note is not None %}
+                                <li>{{ c.libelle }} : <strong>{{ c.note }} %</strong> <span title="poids">(×{{ c.poids }})</span></li>
+                                {% endif %}{% endfor %}
+                            </ul>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'entreprise:entreprise_detail' e.pk %}"><strong>{{ e.nom }}</strong></a>
+                        {% if e.details_competences %}
+                        <div class="muted small">
+                            {% for d in e.details_competences %}
+                                <span class="match">{% if d.type %}✓ {{ d.reference }}{% if d.type != 'exacte' %} → {{ d.trouvee }}{% endif %} <em>({{ d.type }})</em>{% else %}✗ {{ d.reference }}{% endif %}</span>{% if not forloop.last %} · {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="muted small">{{ e.competences|truncatechars:70 }}</div>
+                        {% endif %}
+                    </td>
                     <td>{{ e.secteur }}</td>
                     <td>{{ e.localisation }}</td>
                     <td><span class="badge">{{ e.get_type_opportunite_display }}</span></td>
+                    {% if est_admin %}
                     <td class="col-actions">
                         <div class="row-actions">
                             <a href="{% url 'entreprise:entreprise_detail' e.pk %}" class="btn btn-ghost btn-sm btn-icon" title="Voir" aria-label="Voir {{ e.nom }}">{% include "components/_icon.html" with name="open" %}</a>
@@ -42,14 +148,25 @@
                             <a href="{% url 'entreprise:entreprise_delete' e.pk %}" data-confirm-titre="Supprimer l'entreprise" data-confirm="Voulez-vous vraiment supprimer {{ e.nom }} ? Cette action est définitive." class="btn btn-ghost btn-sm btn-icon is-danger" title="Supprimer" aria-label="Supprimer {{ e.nom }}">{% include "components/_icon.html" with name="trash" %}</a>
                         </div>
                     </td>
+                    {% endif %}
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="5" class="empty-cell">
+                    <td colspan="{% if est_admin %}6{% else %}5{% endif %}" class="empty-cell">
                         <div class="empty-state">
                             <div class="empty-icon">{% include "components/_icon.html" with name="building" %}</div>
-                            <h3>Aucune entreprise</h3>
-                            <p>Ajoutez une première entreprise pour commencer.</p>
+                            {% if not nb_total %}
+                                <h3>Aucune entreprise</h3>
+                                <p>{% if est_admin %}Ajoutez une première entreprise pour commencer.{% else %}Aucune entreprise n'est encore enregistrée.{% endif %}</p>
+                            {% elif not nb_correspondances %}
+                                {# 14.8 #}
+                                <h3>Aucun résultat</h3>
+                                <p>Aucune entreprise ne correspond à vos critères de recherche. Modifiez-les ou <a href="{% url 'entreprise:entreprise_list' %}?reinitialiser=1">réinitialisez la recherche</a>.</p>
+                            {% else %}
+                                {# 17.3 #}
+                                <h3>Aucun résultat</h3>
+                                <p>Aucune entreprise n'atteint le score minimum de {{ score_min }} %. Baissez le seuil pour voir plus de résultats.</p>
+                            {% endif %}
                         </div>
                     </td>
                 </tr>
@@ -60,4 +177,35 @@
     {% include "partials/pagination.html" %}
 </section>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Affiche la valeur du curseur de score minimum pendant qu'on le déplace.
+    (function () {
+        var curseur = document.getElementById("{{ form.score_min.id_for_label }}");
+        var sortie = document.getElementById("score-min-valeur");
+        if (!curseur || !sortie) return;
+        if (!curseur.value) curseur.value = "{{ score_min }}";
+        sortie.textContent = curseur.value;
+        curseur.addEventListener("input", function () { sortie.textContent = curseur.value; });
+    })();
+
+    // Application immédiate : liste déroulante, curseur (au relâchement) et choix dans les suggestions
+    // (secteur, localisation). Les champs texte se valident avec Entrée ou « Rechercher ».
+    // Sans JavaScript, le bouton « Rechercher » suffit.
+    (function () {
+        var form = document.querySelector("form.recherche-entreprises");
+        if (!form) return;
+        function envoyer() { form.requestSubmit ? form.requestSubmit() : form.submit(); }
+        form.querySelectorAll("select, input[type=range]").forEach(function (champ) {
+            champ.addEventListener("change", envoyer);
+        });
+        form.querySelectorAll("input[list]").forEach(function (champ) {
+            champ.addEventListener("input", function (e) {
+                if (e.inputType === undefined || e.inputType === "insertReplacementText") envoyer();
+            });
+        });
+    })();
+</script>
 {% endblock %}

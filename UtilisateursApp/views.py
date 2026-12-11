@@ -198,7 +198,7 @@ def inscriptionAnnuler(request):
 
 MODULES_CLIENT = [
     {"titre": "Mes projets", "description": "Décrire une idée et générer les besoins et les diagrammes UML.", "url": "projet_list", "icone": "layers"},
-    {"titre": "Recommandations", "description": "Les entreprises les plus adaptées à votre projet.", "url": None},
+    {"titre": "Recommandations", "description": "Les entreprises les plus adaptées à votre profil.", "url": "entreprise:entreprise_list", "icone": "building"},
     {"titre": "Rapports", "description": "Coût, délai et résumé de vos projets.", "url": None},
     {"titre": "Espace Scrum", "description": "Backlog, sprints et suivi des tâches.", "url": None},
     {"titre": "Mon abonnement", "description": "Votre offre, ses dates et le statut de vos paiements.", "url": "abonnement:offres", "icone": "card"},

@@ -94,8 +94,8 @@ class PagesDesignTests(TestCase):
         self.assertContains(reponse, 'Mon abonnement')
         for nom in ['utilisateur:utilisateur_list', 'abonnement:plan_list', 'abonnement:abonnement_list']:
             self.assertNotContains(reponse, 'href="%s"' % reverse(nom))
-        # Pas de modules non développés
-        for texte in ['Recommandations', 'Espace Scrum', 'Bientôt']:
+        # Pas de modules non développés (Recommandations est développé : EntreprisesApp, US 14 à 18)
+        for texte in ['Espace Scrum', 'Bientôt']:
             self.assertNotContains(reponse, texte)
 
     def test_un_seul_type_de_client(self):
