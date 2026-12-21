@@ -19,7 +19,7 @@ from Projet_App.filtres import SuppressionAjaxMixin
 from Projet_App.mixins import ProjetCourantMixin
 from Projet_App.models import Projet
 
-from . import amelioration_taches, services, tracabilite
+from . import amelioration_taches, services
 from .forms import DiagrammeForm
 from .models import Diagramme
 
@@ -438,27 +438,3 @@ def appliquer_amelioration(request, projet_pk, pk, tache):
     reponse = _etat(diagramme, version)
     reponse.update(resume=p["resume"], version_precedente=precedente)
     return JsonResponse(reponse)
-
-
-# ------------------------------------------------------------------------------------ matrice de traçabilité
-@login_required
-@require_GET
-def matrice_tracabilite(request, projet_pk):
-    """Matrice BF x cas d'utilisation. ?format=csv ou ?format=pdf pour l'exporter."""
-    projet = _projet(request, projet_pk)
-    m = tracabilite.matrice(projet)
-    fmt = request.GET.get("format", "")
-    nom = slugify(projet.nom) or "projet"
-    if fmt == "csv":
-        r = HttpResponse(tracabilite.vers_csv(m), content_type="text/csv; charset=utf-8")
-        r["Content-Disposition"] = f'attachment; filename="tracabilite-{nom}.csv"'
-        return r
-    if fmt == "pdf":
-        rendu = tracabilite.vers_pdf(m, projet.nom)
-        if not rendu.ok:
-            return HttpResponse(f"Export impossible : {rendu.erreur}", status=422, content_type="text/plain; charset=utf-8")
-        r = HttpResponse(rendu.contenu, content_type="application/pdf")
-        r["Content-Disposition"] = f'attachment; filename="tracabilite-{nom}.pdf"'
-        return r
-    from django.shortcuts import render
-    return render(request, "diagramme/matrice.html", {"projet": projet, "m": m, "onglet": "diagrammes"})

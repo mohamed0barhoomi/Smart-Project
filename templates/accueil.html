@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}De l'idée au projet logiciel{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{% static 'css/accueil.css' %}">
+<script>document.documentElement.classList.add("js-actif");</script>{% endblock %}
+{% block page_class %}page-accueil{% endblock %}
+
+{% comment %}
+  Page d'accueil publique (visiteur non connecté). Elle remplace tout le bloc « body » de base.html :
+  barre de navigation, hero animé, étapes, fonctionnalités, tarifs (essai gratuit + Pro).
+  Animations : static/css/accueil.css (CSS) + static/js/accueil.js (apparition au défilement).
+{% endcomment %}
+{% block body %}
+<header class="lp-nav" id="lp-nav">
+    <a class="lp-logo" href="{% url 'utilisateur:accueil' %}">{% include "partials/logo.html" %}<span>SmartProjects</span></a>
+    <nav class="lp-liens" aria-label="Sections de la page">
+        <a href="#fonctionnement">Comment ça marche</a>
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#tarifs">Tarifs</a>
+    </nav>
+    <div class="lp-actions">
+        <button type="button" class="lp-theme btn-theme" aria-label="Basculer entre thème clair et sombre" title="Thème clair / sombre">
+            <span class="theme-lune">{% icone "lune" 18 %}</span><span class="theme-soleil" hidden>{% icone "soleil" 18 %}</span>
+        </button>
+        <a class="lp-btn lp-btn-ghost" href="{% url 'utilisateur:login' %}">Connexion</a>
+        <a class="lp-btn lp-btn-vif" href="{% url 'utilisateur:inscription' %}">Essai gratuit</a>
+    </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+    {# ------------------------------------------------------------ Hero #}
+    <section class="lp-hero">
+        <div class="lp-grille" aria-hidden="true"></div>
+        <div class="lp-orbe lp-orbe-1" aria-hidden="true"></div>
+        <div class="lp-orbe lp-orbe-2" aria-hidden="true"></div>
+
+        <div class="lp-hero-texte">
+            <span class="lp-pill lp-entree" style="--d: 0s"><b>Nouveau</b> Gestion Scrum intégrée à chaque projet</span>
+            <h1 class="lp-entree" style="--d: .08s">De l'idée au projet logiciel, <em>en quelques minutes</em></h1>
+            <p class="lp-lead lp-entree" style="--d: .16s">Décrivez votre idée. L'IA rédige les besoins, dessine les diagrammes UML, estime le coût et le délai, puis vous aide à piloter le projet en Scrum.</p>
+            <div class="lp-ctas lp-entree" style="--d: .24s">
+                <a class="lp-btn lp-btn-vif lp-btn-lg" href="{% url 'utilisateur:inscription' %}">Commencer l'essai gratuit {% icone "arrow-right" 18 %}</a>
+                <a class="lp-btn lp-btn-verre lp-btn-lg" href="#fonctionnement">{% icone "play" 16 %} Voir comment ça marche</a>
+            </div>
+            <ul class="lp-notes lp-entree" style="--d: .32s">
+                <li>{% icone "check" 15 %}{{ essai_projets }} projets gratuits</li>
+                <li>{% icone "check" 15 %}Sans carte bancaire</li>
+                <li>{% icone "check" 15 %}Puis {{ prix_pro|floatformat:"-2" }} DT / mois</li>
+            </ul>
+        </div>
+
+        {# Aperçu animé du produit : chat -> besoins -> diagramme (boucle) #}
+        <div class="lp-demo lp-entree" style="--d: .4s" aria-hidden="true">
+            <div class="lp-demo-barre"><i></i><i></i><i></i><span>smartprojects · Bibliothèque universitaire</span></div>
+            <div class="lp-demo-corps">
+                <div class="lp-demo-col">
+                    <div class="lp-demo-titre">{% icone "chat" 15 %} Description</div>
+                    <div class="lp-bulle lp-bulle-u">Une plateforme pour gérer les emprunts et les réservations d'une bibliothèque universitaire…</div>
+                    <div class="lp-bulle lp-bulle-a"><span class="lp-frappe"><i></i><i></i><i></i></span><span class="lp-bulle-texte">Description complète : génération en cours</span></div>
+                    <div class="lp-progression"><i></i></div>
+                </div>
+                <div class="lp-demo-col">
+                    <div class="lp-demo-titre">{% icone "list-checks" 15 %} Besoins générés</div>
+                    <ul class="lp-besoins">
+                        <li style="--i:0"><span class="lp-ref">BF-01</span>Inscription d'un étudiant<span class="lp-moscow m-must">Must</span></li>
+                        <li style="--i:1"><span class="lp-ref">BF-02</span>Rechercher un livre<span class="lp-moscow m-must">Must</span></li>
+                        <li style="--i:2"><span class="lp-ref">BF-03</span>Réserver un exemplaire<span class="lp-moscow m-must">Must</span></li>
+                        <li style="--i:3"><span class="lp-ref">BF-04</span>Prolonger un emprunt<span class="lp-moscow m-should">Should</span></li>
+                        <li style="--i:4"><span class="lp-ref lp-ref-nf">BNF-01</span>Temps de réponse &lt; 2 s<span class="lp-moscow m-must">Must</span></li>
+                    </ul>
+                </div>
+                <div class="lp-demo-col lp-demo-uml">
+                    <div class="lp-demo-titre">{% icone "workflow" 15 %} Cas d'utilisation</div>
+                    <svg viewBox="0 0 260 190" class="lp-uml">
+                        <g class="lp-trace"><circle cx="34" cy="58" r="9"/><path d="M34 67v22M22 76h24M34 89l-10 15M34 89l10 15"/></g>
+                        <text x="34" y="122" text-anchor="middle" class="lp-uml-txt">Étudiant</text>
+                        <rect x="88" y="10" width="164" height="172" rx="12" class="lp-trace lp-cadre"/>
+                        <g class="lp-cas" style="--i:0"><ellipse cx="170" cy="46" rx="68" ry="15"/><text x="170" y="50" text-anchor="middle">Rechercher</text></g>
+                        <g class="lp-cas" style="--i:1"><ellipse cx="170" cy="92" rx="68" ry="15"/><text x="170" y="96" text-anchor="middle">Réserver</text></g>
+                        <g class="lp-cas" style="--i:2"><ellipse cx="170" cy="138" rx="68" ry="15"/><text x="170" y="142" text-anchor="middle">Emprunter</text></g>
+                        <path class="lp-trace lp-lien" d="M48 76L102 46M48 78L102 92M48 80L102 138"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# ------------------------------------------------------------ Bandeau défilant #}
+    <div class="lp-bandeau" aria-hidden="true">
+        <div class="lp-bandeau-piste">
+            {% for _ in "12" %}
+            <span>{% icone "list-checks" 16 %}Besoins fonctionnels</span><span>{% icone "shield-check" 16 %}Non fonctionnels ISO 25010</span>
+            <span>{% icone "workflow" 16 %}Cas d'utilisation</span><span>{% icone "layers" 16 %}Diagramme de classes</span>
+            <span>{% icone "mic" 16 %}Dictée vocale</span><span>{% icone "calculator" 16 %}Coût et délai</span>
+            <span>{% icone "kanban" 16 %}Sprints et Kanban</span><span>{% icone "building-2" 16 %}Entreprises recommandées</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    {# ------------------------------------------------------------ Scène 3D : diagrammes UML et gestion de projet #}
+    <section class="lp-3d" id="apercu-3d" aria-labelledby="lp-3d-titre">
+        <div class="lp-wrap lp-centre lp-3d-tete">
+            <div class="lp-kicker lp-kicker-clair lp-revele">En 3D</div>
+            <h2 class="lp-h2 lp-revele" id="lp-3d-titre">Vos diagrammes et votre Scrum, réunis dans un seul espace</h2>
+            <p class="lp-sub lp-revele">Cas d'utilisation, diagramme de classes, sprint et Kanban : tout est généré, relié et modifiable.</p>
+        </div>
+
+        <div class="lp-3d-stage" id="lp-3d-stage" aria-hidden="true">
+            <div class="lp-3d-sol"></div>
+            <div class="lp-3d-scene" id="lp-3d-scene">
+
+                {# Panneau gauche : cas d'utilisation #}
+                <div class="lp-3d-carte lp-3d-gauche">
+                    <div class="lp-3d-carte-tete">{% icone "workflow" 14 %} Cas d'utilisation</div>
+                    <div class="lp-3d-uc">
+                        <svg class="lp-3d-liens" viewBox="0 0 300 220" preserveAspectRatio="none">
+                            <path d="M58 104 L150 52 M58 108 L150 112 M58 112 L150 172"/>
+                            <path class="lp-3d-pointille" d="M209 130 L209 154"/>
+                        </svg>
+                        <div class="lp-3d-acteur">
+                            <svg viewBox="0 0 32 48"><circle cx="16" cy="8" r="6"/><path d="M16 14v16M5 21h22M16 30 7 44M16 30l9 14"/></svg>
+                            <span>Étudiant</span>
+                        </div>
+                        <div class="lp-3d-systeme"><span>Bibliothèque</span></div>
+                        <div class="lp-3d-cas" style="--x: 150px; --y: 34px; --z: 34px; --i: 0">Rechercher</div>
+                        <div class="lp-3d-cas" style="--x: 150px; --y: 94px; --z: 46px; --i: 1">Réserver</div>
+                        <div class="lp-3d-cas" style="--x: 150px; --y: 154px; --z: 34px; --i: 2">Emprunter</div>
+                        <span class="lp-3d-stereo" style="--x: 215px; --y: 134px">«include»</span>
+                    </div>
+                </div>
+
+                {# Panneau central : diagramme de classes #}
+                <div class="lp-3d-carte lp-3d-centre">
+                    <div class="lp-3d-carte-tete">{% icone "layers" 14 %} Diagramme de classes</div>
+                    <div class="lp-3d-cl">
+                        <svg class="lp-3d-liens" viewBox="0 0 360 250" preserveAspectRatio="none">
+                            <path d="M122 70 H238"/>
+                            <path d="M180 70 V150"/>
+                            <path class="lp-3d-losange" d="M122 70 l10 -6 l10 6 l-10 6 z"/>
+                        </svg>
+                        <div class="lp-3d-classe" style="--x: 12px; --y: 22px; --z: 40px; --i: 0">
+                            <b>Livre</b>
+                            <span>- isbn : String</span><span>- titre : String</span><hr><span>+ disponible()</span>
+                        </div>
+                        <div class="lp-3d-classe" style="--x: 238px; --y: 22px; --z: 56px; --i: 1">
+                            <b>Exemplaire</b>
+                            <span>- code : String</span><span>- etat : Etat</span><hr><span>+ reserver()</span>
+                        </div>
+                        <div class="lp-3d-classe lp-3d-classe-accent" style="--x: 118px; --y: 150px; --z: 70px; --i: 2">
+                            <b>Emprunt</b>
+                            <span>- debut : Date</span><span>- retour : Date</span><hr><span>+ prolonger(j)</span>
+                        </div>
+                        <span class="lp-3d-mult" style="--x: 136px; --y: 50px">1</span>
+                        <span class="lp-3d-mult" style="--x: 214px; --y: 50px">0..*</span>
+                    </div>
+                </div>
+
+                {# Panneau droit : sprint et Kanban #}
+                <div class="lp-3d-carte lp-3d-droite">
+                    <div class="lp-3d-carte-tete">{% icone "kanban" 14 %} Sprint 3 · Kanban <em>J-4</em></div>
+                    <div class="lp-3d-kanban">
+                        <div class="lp-3d-colonne"><h4>À faire</h4>
+                            <div class="lp-3d-ticket" style="--z: 22px"><i class="t-bleu"></i>Notifications de retard<small>3 pts</small></div>
+                            <div class="lp-3d-ticket" style="--z: 30px"><i class="t-ocre"></i>Export PDF<small>2 pts</small></div>
+                        </div>
+                        <div class="lp-3d-colonne"><h4>En cours</h4>
+                            <div class="lp-3d-ticket" style="--z: 28px"><i class="t-vert"></i>Réserver un exemplaire<small>5 pts</small></div>
+                        </div>
+                        <div class="lp-3d-colonne"><h4>Terminé</h4>
+                            <div class="lp-3d-ticket lp-3d-fait" style="--z: 20px"><i class="t-vert"></i>Rechercher un livre<small>3 pts</small></div>
+                            <div class="lp-3d-ticket lp-3d-fait" style="--z: 26px"><i class="t-bleu"></i>Connexion<small>2 pts</small></div>
+                        </div>
+                        <div class="lp-3d-ticket lp-3d-voyage" style="--z: 48px"><i class="t-vert"></i>Prolonger un emprunt<small>3 pts</small></div>
+                    </div>
+                    <div class="lp-3d-burndown">
+                        <span>Burndown</span>
+                        <svg viewBox="0 0 200 50" preserveAspectRatio="none"><path class="lp-3d-ideal" d="M0 4 L200 46"/><path class="lp-3d-reel" d="M0 4 L40 10 L80 14 L120 26 L150 30 L170 38"/></svg>
+                    </div>
+                </div>
+
+                {# Objets flottants : cube, vélocité en barres 3D, étiquettes #}
+                <div class="lp-3d-cube" style="--x: -545px; --y: -205px; --z: 120px"><div class="lp-3d-cube-in">
+                    <i class="f-avant">{% icone "workflow" 22 %}</i><i class="f-arriere">{% icone "kanban" 22 %}</i>
+                    <i class="f-droite">{% icone "layers" 22 %}</i><i class="f-gauche">{% icone "calculator" 22 %}</i>
+                    <i class="f-haut">{% icone "list-checks" 22 %}</i><i class="f-bas">{% icone "sparkles" 22 %}</i>
+                </div></div>
+                <div class="lp-3d-barres" style="--x: 330px; --y: 200px; --z: 140px">
+                    <span class="lp-3d-barres-titre">Vélocité</span>
+                    <div class="lp-3d-barre" style="--h: 38px; --i: 0"></div>
+                    <div class="lp-3d-barre" style="--h: 56px; --i: 1"></div>
+                    <div class="lp-3d-barre" style="--h: 48px; --i: 2"></div>
+                    <div class="lp-3d-barre" style="--h: 72px; --i: 3"></div>
+                    <div class="lp-3d-barre lp-3d-barre-vif" style="--h: 86px; --i: 4"></div>
+                </div>
+                <span class="lp-3d-puce" style="--x: -330px; --y: 175px; --z: 160px; --i: 0">{% icone "list-checks" 14 %} BF-03 · Must</span>
+                <span class="lp-3d-puce" style="--x: 120px; --y: -215px; --z: 170px; --i: 1">{% icone "zap" 14 %} 34 story points</span>
+                <span class="lp-3d-puce" style="--x: 500px; --y: -228px; --z: 90px; --i: 2">{% icone "calculator" 14 %} 18 400 DT · 9 sem.</span>
+                <span class="lp-3d-puce lp-3d-puce-vif" style="--x: -110px; --y: 215px; --z: 200px; --i: 3">{% icone "circle-check" 14 %} Sprint 2 terminé</span>
+            </div>
+        </div>
+    </section>
+
+    {# ------------------------------------------------------------ Étapes #}
+    <section class="lp-section" id="fonctionnement">
+        <div class="lp-wrap lp-centre">
+            <div class="lp-kicker lp-revele">Comment ça marche</div>
+            <h2 class="lp-h2 lp-revele">Trois étapes, un projet prêt à démarrer</h2>
+            <p class="lp-sub lp-revele">Chaque projet avance étape par étape : Description, Besoins, Diagrammes, Estimation, puis Scrum.</p>
+            <ol class="lp-etapes">
+                <li class="lp-revele" style="--d: 0s"><span class="lp-etape-n">1</span><h3>Décrivez votre idée</h3><p>Écrivez librement dans le chat. L'assistant pose les bonnes questions pour compléter votre description.</p></li>
+                <li class="lp-revele" style="--d: .12s"><span class="lp-etape-n">2</span><h3>L'IA structure le projet</h3><p>Besoins fonctionnels et non fonctionnels, diagrammes de cas d'utilisation et de classes, estimation du coût et du délai.</p></li>
+                <li class="lp-revele" style="--d: .24s"><span class="lp-etape-n">3</span><h3>Pilotez en Scrum</h3><p>Backlog, sprints, tableau Kanban et burndown, puis l'entreprise la plus adaptée pour réaliser le projet.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    {# ------------------------------------------------------------ Fonctionnalités #}
+    <section class="lp-section lp-section-serree" id="fonctionnalites">
+        <div class="lp-wrap">
+            <div class="lp-kicker lp-revele">Fonctionnalités</div>
+            <h2 class="lp-h2 lp-revele">Tout le cycle du projet, au même endroit</h2>
+            <div class="lp-features">
+                <article class="lp-feature lp-revele" style="--d: 0s"><span class="lp-f-icone">{% icone "list-checks" 20 %}</span><h3>Besoins générés par l'IA</h3><p>Fonctionnels et non fonctionnels (ISO 25010), priorisés et modifiables en ligne.</p></article>
+                <article class="lp-feature lp-revele" style="--d: .06s"><span class="lp-f-icone">{% icone "workflow" 20 %}</span><h3>Diagrammes UML éditables</h3><p>Cas d'utilisation et classes, avec éditeur visuel et historique des versions.</p></article>
+                <article class="lp-feature lp-revele" style="--d: .12s"><span class="lp-f-icone">{% icone "mic" 20 %}</span><h3>Dictée vocale</h3><p>Décrivez votre projet à la voix : le texte s'écrit pendant que vous parlez.</p></article>
+                <article class="lp-feature lp-revele" style="--d: .18s"><span class="lp-f-icone">{% icone "calculator" 20 %}</span><h3>Estimation coût et délai</h3><p>Méthode des points de cas d'utilisation, avec analyse des risques.</p></article>
+                <article class="lp-feature lp-revele" style="--d: .24s"><span class="lp-f-icone">{% icone "kanban" 20 %}</span><h3>Gestion Scrum</h3><p>Sprints, backlog, Kanban, burndown et planning poker.</p></article>
+                <article class="lp-feature lp-revele" style="--d: .30s"><span class="lp-f-icone">{% icone "building-2" 20 %}</span><h3>Entreprises recommandées</h3><p>Selon les compétences demandées, les tarifs et vos préférences.</p></article>
+            </div>
+        </div>
+    </section>
+
+    {# ------------------------------------------------------------ Tarifs #}
+    <section class="lp-section lp-tarifs" id="tarifs">
+        <div class="lp-wrap lp-centre">
+            <div class="lp-kicker lp-revele">Tarifs</div>
+            <h2 class="lp-h2 lp-revele">Commencez gratuitement</h2>
+            <p class="lp-sub lp-revele">Essayez SmartProjects sur {{ essai_projets }} projets. Passez à Pro quand vous êtes prêt.</p>
+            <div class="lp-plans">
+                <article class="lp-plan lp-revele" style="--d: 0s">
+                    <h3>Essai gratuit</h3>
+                    <div class="lp-prix"><b>0 DT</b><span>pour commencer</span></div>
+                    <p class="lp-plan-desc">Idéal pour découvrir la plateforme sur vos premiers projets.</p>
+                    <ul>
+                        <li>{% icone "check" 17 %}Jusqu'à {{ essai_projets }} projets</li>
+                        <li>{% icone "check" 17 %}Besoins et diagrammes UML par l'IA</li>
+                        <li>{% icone "check" 17 %}Estimation coût et délai</li>
+                        <li>{% icone "check" 17 %}Gestion Scrum</li>
+                        <li>{% icone "check" 17 %}Sans carte bancaire</li>
+                    </ul>
+                    <a class="lp-btn lp-btn-contour" href="{% url 'utilisateur:inscription' %}">Commencer gratuitement</a>
+                </article>
+                <article class="lp-plan lp-plan-pro lp-revele" style="--d: .12s">
+                    <span class="lp-plan-tag">Recommandé</span>
+                    <h3>Pro</h3>
+                    <div class="lp-prix"><b>{{ prix_pro|floatformat:"-2" }} DT</b><span>/ mois</span></div>
+                    <p class="lp-plan-desc">Pour les étudiants, freelances et équipes qui mènent plusieurs projets.</p>
+                    <ul>
+                        <li>{% icone "check" 17 %}Projets illimités</li>
+                        <li>{% icone "check" 17 %}Toutes les fonctionnalités de l'essai</li>
+                        <li>{% icone "check" 17 %}Exports PDF et CSV</li>
+                        <li>{% icone "check" 17 %}Recommandations d'entreprises</li>
+                        <li>{% icone "check" 17 %}Sans engagement, résiliable à tout moment</li>
+                    </ul>
+                    <a class="lp-btn lp-btn-vif" href="{% url 'utilisateur:inscription' %}">Passer à Pro</a>
+                </article>
+            </div>
+            <ul class="lp-garanties lp-revele">
+                <li>{% icone "credit-card" 16 %}Paiement par carte bancaire</li>
+                <li>{% icone "lock" 16 %}Paiement sécurisé</li>
+                <li>{% icone "refresh-ccw" 16 %}Renouvellement mensuel</li>
+            </ul>
+        </div>
+    </section>
+
+    {# ------------------------------------------------------------ Appel final #}
+    <section class="lp-wrap lp-cta lp-revele">
+        <div>
+            <h2>Lancez votre prochain projet dès aujourd'hui</h2>
+            <p>{{ essai_projets }} projets gratuits, sans carte bancaire.</p>
+        </div>
+        <a class="lp-btn lp-btn-vif lp-btn-lg" href="{% url 'utilisateur:inscription' %}">Commencer l'essai gratuit {% icone "arrow-right" 18 %}</a>
+    </section>
+</main>
+
+<footer class="lp-pied">
+    <div class="lp-wrap">
+        <a class="lp-logo" href="{% url 'utilisateur:accueil' %}">{% include "partials/logo.html" %}<span>SmartProjects</span></a>
+        <nav aria-label="Liens du pied de page"><a href="#fonctionnalites">Fonctionnalités</a><a href="#tarifs">Tarifs</a><a href="{% url 'utilisateur:login' %}">Connexion</a></nav>
+        <span>© {% now "Y" %} SmartProjects</span>
+    </div>
+</footer>
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/accueil.js' %}" defer></script>{% endblock %}

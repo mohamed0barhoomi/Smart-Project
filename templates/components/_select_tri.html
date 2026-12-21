@@ -1,0 +1,10 @@
+{% comment %}
+  Liste déroulante « Trier par » (à mettre dans le formulaire de filtres). Paramètres du contexte : options_tri, tri.
+  Le tri s'applique dès qu'on choisit un critère ; les filtres en cours sont conservés.
+{% endcomment %}<span class="filtre-groupe">Trier par
+    <select name="tri" onchange="this.form.submit()" aria-label="Trier la liste">
+        {% for valeur, libelle in options_tri %}
+            <option value="{{ valeur }}"{% if tri == valeur %} selected{% endif %}>{{ libelle }}</option>
+        {% endfor %}
+    </select>
+</span>

@@ -1,0 +1,4 @@
+{# Accès aux statistiques admin (US 27) depuis les pages de gestion : le menu « Tableau de bord » mène aux projets #}
+<a href="{% url 'utilisateur:dashboard' %}" class="btn btn-secondary" title="Statistiques des utilisateurs, abonnements et revenus">
+    {% include "components/_icon.html" with name="trending" %}Statistiques
+</a>

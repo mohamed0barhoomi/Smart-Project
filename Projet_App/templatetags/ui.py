@@ -106,3 +106,10 @@ def il_y_a(valeur):
     texte = "à l'instant" if reste.startswith("0 ") or valeur > timezone.now() else f"il y a {reste}"
     exact = date_fr(timezone.localtime(valeur), "l j F Y à H:i")
     return format_html('<time datetime="{}" title="{}">{}</time>', valeur.isoformat(), exact, texte)
+
+
+@register.simple_tag
+def etapes_projet(projet):
+    """{% etapes_projet projet as etapes %} : les 5 étapes du projet (onglets en haut des pages du projet)."""
+    from Projet_App.etapes import etapes_projet as calculer
+    return calculer(projet)

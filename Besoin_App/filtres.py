@@ -17,8 +17,6 @@ TRI_BESOINS = {
     "-cat": ("-categorie", "titre"),
     "prio": ("rang_priorite", "titre"),
     "-prio": ("-rang_priorite", "titre"),
-    "moscow": ("rang_moscow", "titre"),
-    "-moscow": ("-rang_moscow", "titre"),
 }
 TRI_CHOICES = [
     ("", "Ordre par défaut"),
@@ -30,7 +28,6 @@ TRI_CHOICES = [
     ("cat", "Catégorie"),
     ("prio", "Priorité (haute d'abord)"),
     ("-prio", "Priorité (basse d'abord)"),
-    ("moscow", "MoSCoW (Must d'abord)"),
 ]
 
 
@@ -80,8 +77,5 @@ def filtrer_besoins(qs, form):
         qs = filtrer_par_dates(qs, "created_at", debut, fin)
     # rangs de tri « métier » (l'ordre alphabétique de « haute / moyenne / basse » n'aurait aucun sens)
     qs = qs.annotate(
-        rang_priorite=Case(When(priorite="haute", then=Value(0)), When(priorite="moyenne", then=Value(1)), default=Value(2), output_field=IntegerField()),
-        rang_moscow=Case(When(priorite_moscow="must", then=Value(0)), When(priorite_moscow="should", then=Value(1)),
-                         When(priorite_moscow="could", then=Value(2)), When(priorite_moscow="wont", then=Value(3)),
-                         default=Value(4), output_field=IntegerField()))
+        rang_priorite=Case(When(priorite="haute", then=Value(0)), When(priorite="moyenne", then=Value(1)), default=Value(2), output_field=IntegerField()))
     return trier(qs, d.get("tri"), TRI_BESOINS)

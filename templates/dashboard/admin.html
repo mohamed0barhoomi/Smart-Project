@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord administrateur{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <span class="eyebrow">Administration</span>
+        <h1>Tableau de bord</h1>
+        <p class="muted">Bonjour {{ user.first_name|default:user.username }}, voici l'activité de la plateforme.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn-primary" href="{% url 'utilisateur:utilisateur_create' %}">
+            {% include "components/_icon.html" with name="plus" %}Ajouter un utilisateur
+        </a>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <span class="stat-icon">{% include "components/_icon.html" with name="users" %}</span>
+        <div>
+            <div class="stat-label">Utilisateurs</div>
+            <div class="stat-value">{{ nb_total }}</div>
+            <div class="stat-sub">{{ nb_clients }} client{{ nb_clients|pluralize }} · {{ nb_admins }} admin{{ nb_admins|pluralize }}</div>
+        </div>
+    </div>
+    <div class="stat">
+        <span class="stat-icon is-success">{% include "components/_icon.html" with name="card" %}</span>
+        <div>
+            <div class="stat-label">Abonnements actifs</div>
+            <div class="stat-value">{{ nb_abonnements_actifs }}</div>
+            <div class="stat-sub"><a href="{% url 'abonnement:abonnement_list' %}?statut=ACTIVE">Voir la liste</a></div>
+        </div>
+    </div>
+    <div class="stat">
+        <span class="stat-icon is-warning">{% include "components/_icon.html" with name="trending" %}</span>
+        <div>
+            <div class="stat-label">Revenus du mois</div>
+            <div class="stat-value">{{ revenus_du_mois|floatformat:2 }} <span class="stat-unit">DT</span></div>
+            <div class="stat-sub">
+                {% if revenus_evolution is not None %}<span class="{% if revenus_evolution >= 0 %}evolution-up{% else %}evolution-down{% endif %}">{% if revenus_evolution >= 0 %}+{% endif %}{{ revenus_evolution }} %</span> vs mois dernier · {% endif %}
+                <a href="{% url 'abonnement:paiement_list' %}?statut=PAID">Paiements reçus</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ---- Alertes : ce que l'admin doit traiter ---- #}
+{% if alertes %}
+<h2 class="section-title" style="margin-bottom: 12px;">À traiter</h2>
+<div class="alertes">
+    {% for a in alertes %}
+    <a class="alerte is-{{ a.niveau }}" href="{% url a.url %}?{{ a.params }}">
+        {% include "components/_icon.html" with name="alert" %}<strong>{{ a.nombre }}</strong>{{ a.texte }}
+        <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{# ---- Abonnements : revenus et répartition par plan ---- #}
+<div class="grid-2" style="margin-bottom: 22px;">
+    <section class="panel">
+        <div class="panel-head">
+            <h2 class="section-title">Revenus des 12 derniers mois (DT)</h2>
+            <span class="muted small">Total : <strong>{{ revenus_total_annee|floatformat:2 }} DT</strong></span>
+        </div>
+        <div class="panel-body"><canvas id="graphRevenus" height="220"></canvas></div>
+    </section>
+    <section class="panel">
+        <div class="panel-head">
+            <h2 class="section-title">Abonnements actifs par plan</h2>
+            {% if plan_le_plus_vendu %}<span class="muted small">Le plus vendu : <strong>{{ plan_le_plus_vendu }}</strong></span>{% endif %}
+        </div>
+        <div class="panel-body">
+            {% if plans_labels %}<canvas id="graphPlans" height="220"></canvas>
+            {% else %}<div class="empty-state"><p>Aucun abonnement actif pour le moment.</p></div>{% endif %}
+        </div>
+    </section>
+</div>
+
+{# ---- Estimations des projets (coût, délai) ---- #}
+<h2 class="section-title" style="margin-bottom: 12px;">Estimations des projets</h2>
+<div class="stats">
+    <div class="stat">
+        <span class="stat-icon">{% include "components/_icon.html" with name="layers" %}</span>
+        <div>
+            <div class="stat-label">Projets estimés</div>
+            <div class="stat-value">{{ nb_estimations }}</div>
+        </div>
+    </div>
+    <div class="stat">
+        <span class="stat-icon is-warning">{% include "components/_icon.html" with name="trending" %}</span>
+        <div>
+            <div class="stat-label">Coût total estimé</div>
+            <div class="stat-value">{{ cout_total|floatformat:"2g" }} <span class="stat-unit">DT</span></div>
+        </div>
+    </div>
+    <div class="stat">
+        <span class="stat-icon is-company">{% include "components/_icon.html" with name="calendar" %}</span>
+        <div>
+            <div class="stat-label">Délai moyen</div>
+            <div class="stat-value">{{ delai_moyen|floatformat:"-1" }} <span class="stat-unit">semaines</span></div>
+        </div>
+    </div>
+</div>
+
+{% if graph_labels %}
+<div class="grid-2" style="margin-bottom: 22px;">
+    <section class="panel">
+        <div class="panel-head"><h2 class="section-title">Coût estimé par projet (DT)</h2></div>
+        <div class="panel-body"><canvas id="graphCout" height="220"></canvas></div>
+    </section>
+    <section class="panel">
+        <div class="panel-head"><h2 class="section-title">Délai estimé par projet (semaines)</h2></div>
+        <div class="panel-body"><canvas id="graphDelai" height="220"></canvas></div>
+    </section>
+</div>
+{% endif %}
+
+<div class="grid-2">
+    <section class="panel">
+        <div class="panel-head">
+            <h2 class="section-title">Derniers inscrits</h2>
+            <a class="btn btn-ghost btn-sm" href="{% url 'utilisateur:utilisateur_list' %}">Voir tout {% include "components/_icon.html" with name="arrow-right" %}</a>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr><th>Utilisateur</th><th>Rôle</th><th>Inscrit le</th></tr>
+                </thead>
+                <tbody>
+                    {% for u in derniers %}
+                    <tr>
+                        <td>
+                            <a class="cell-user" href="{% url 'utilisateur:utilisateur_detail' u.pk %}">
+                                <span class="avatar" aria-hidden="true">{{ u.username|slice:":1" }}</span>
+                                <span><strong>{{ u.username }}</strong><span class="muted small">{{ u.email }}</span></span>
+                            </a>
+                        </td>
+                        <td>{% include "components/_badge_role.html" with u=u %}</td>
+                        <td class="nowrap">{{ u.date_joined|date:'d/m/Y' }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="empty-cell"><div class="empty-state"><p>Aucun utilisateur.</p></div></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head"><h2 class="section-title">Gestion</h2></div>
+        <ul class="link-list">
+            <li><a href="{% url 'utilisateur:utilisateur_list' %}">{% include "components/_icon.html" with name="users" %}Gérer les utilisateurs<svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+            <li><a href="{% url 'abonnement:plan_list' %}">{% include "components/_icon.html" with name="layers" %}Plans d'abonnement<svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+            <li><a href="{% url 'abonnement:abonnement_list' %}">{% include "components/_icon.html" with name="card" %}Abonnements des clients<svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+            <li><a href="{% url 'abonnement:paiement_list' %}">{% include "components/_icon.html" with name="receipt" %}Paiements<svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+        </ul>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{# json_script : passe les listes Python au JavaScript sans risque d'injection #}
+{{ revenus_labels|json_script:"data-revenus-labels" }}
+{{ revenus_valeurs|json_script:"data-revenus" }}
+{{ plans_labels|json_script:"data-plans-labels" }}
+{{ plans_valeurs|json_script:"data-plans" }}
+{% if graph_labels %}
+{{ graph_labels|json_script:"data-labels" }}
+{{ graph_couts|json_script:"data-couts" }}
+{{ graph_delais|json_script:"data-delais" }}
+{% endif %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+    (function () {
+        if (typeof Chart === "undefined") return;   // CDN indisponible : on n'affiche pas les graphiques
+        const lire = (id) => JSON.parse(document.getElementById(id).textContent);
+        const css = getComputedStyle(document.documentElement);
+        const vert = css.getPropertyValue("--accent").trim() || "#166534";
+        const ocre = css.getPropertyValue("--ochre").trim() || "#a8700f";
+        const options = { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } };
+
+        new Chart(document.getElementById("graphRevenus"), {
+            type: "line",
+            data: { labels: lire("data-revenus-labels"), datasets: [{
+                label: "Revenus (DT)", data: lire("data-revenus"), borderColor: vert,
+                backgroundColor: vert + "22", fill: true, tension: 0.3, pointRadius: 3 }] },
+            options: options,
+        });
+
+        const plans = document.getElementById("graphPlans");
+        if (plans) {
+            new Chart(plans, {
+                type: "doughnut",
+                data: { labels: lire("data-plans-labels"), datasets: [{ data: lire("data-plans"),
+                    backgroundColor: [vert, ocre, "#3b6ea5", "#7a5ea8", "#b42318", "#8b8f84"] }] },
+                options: { plugins: { legend: { position: "bottom" } } },
+            });
+        }
+
+        const cout = document.getElementById("graphCout");
+        if (cout) {
+            const labels = lire("data-labels");
+            new Chart(cout, {
+                type: "bar",
+                data: { labels: labels, datasets: [{ label: "Coût (DT)", data: lire("data-couts"), backgroundColor: vert }] },
+                options: options,
+            });
+            new Chart(document.getElementById("graphDelai"), {
+                type: "bar",
+                data: { labels: labels, datasets: [{ label: "Délai (semaines)", data: lire("data-delais"), backgroundColor: ocre }] },
+                options: options,
+            });
+        }
+    })();
+</script>
+{% endblock %}

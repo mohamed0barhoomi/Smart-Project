@@ -16,6 +16,10 @@ class Message(models.Model):
     contenu = models.TextField()
     # Nom du modèle Groq qui a répondu (utile pour montrer le fallback)
     modele = models.CharField(max_length=100, blank=True)
+    # Réponse de l'assistant : {"pret": bool, "couverture": {...}, "questions": [...]} (voir ai/prompts/chat.py)
+    meta = models.JSONField(null=True, blank=True)
+    # Message de l'utilisateur dicté à la voix (micro)
+    dicte = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

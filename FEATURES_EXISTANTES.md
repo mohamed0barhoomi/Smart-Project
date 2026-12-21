@@ -65,7 +65,7 @@ sur le serveur de développement, et vérification visuelle dans un vrai navigat
 - **Liens en base** : table `LienTracabilite` (diagramme, élément, besoin) + drapeau `Diagramme.suivi_besoins` (migration réversible `0005_tracabilite_besoins`). Le modèle visuel JSON (`element.besoins`) reste la source de vérité ; la table en est une projection reconstruite à chaque enregistrement d'un diagramme (signal).
 - **Enregistrement** : à chaque génération par le pipeline IA, à chaque « Améliorer avec l'IA » (champ `liens` renvoyé par l'IA, codes BF-01…), et manuellement dans l'éditeur visuel (panneau Propriétés d'un cas : cases à cocher des BF, filtre au-delà de 6 BF, badge « N BF » sur le cas).
 - **Mises à jour** : renommer un cas conserve ses liens (id stable) ; supprimer un cas les supprime ; supprimer un BF le retire des modèles et des liens ; seuls les BF fonctionnels du même projet sont acceptés.
-- **Matrice de traçabilité** : `/projets/<id>/diagrammes/tracabilite/` (BF en lignes, cas en colonnes), accessible depuis l'Aperçu et la page Besoins ; export `?format=csv` (séparateur « ; », UTF-8 avec BOM) et `?format=pdf` (via PlantUML).
+- ~~Matrice de traçabilité~~ : fonctionnalité supprimée (page, exports CSV/PDF et boutons). Les liens restent enregistrés : ils servent à la couverture de l'Aperçu et à l'estimation.
 - **Aperçu** : couverture « Exacte » (liens enregistrés) ou « Estimation » par mots-clés, signalée clairement, uniquement pour les anciens projets sans lien.
 - **Menu latéral** : indice discret « Ctrl K · Commandes » (ouvre la palette).
 - Tests : `tests/test_tracabilite.py`.

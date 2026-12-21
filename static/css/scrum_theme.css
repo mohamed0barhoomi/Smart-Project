@@ -1,0 +1,558 @@
+/* ==========================================================
+   SmartProjects - scrum_theme.css
+   Harmonise intégralement le module Gestion de Projets Scrum
+   avec le design system de SmartProjects (style.css) :
+   - Fond beige clair (#f7f5ef), cartes blanches (#ffffff)
+   - Bordures chaudes (#e4e0d5 / #efece4)
+   - Accent vert sapin (#166534), ocre (#a1560f), danger (#b42318)
+   - Typographie IBM Plex Sans + IBM Plex Mono
+   ========================================================== */
+
+.main.scrum-main-wide {
+    max-width: 1380px;
+}
+
+.scrum-workspace {
+    font-family: var(--sans);
+    color: var(--ink);
+}
+
+.scrum-workspace .font-mono,
+.scrum-workspace .font-mono-code,
+.scrum-workspace kbd,
+.scrum-workspace code,
+.scrum-workspace pre,
+.scrum-workspace .ticket-id,
+.scrum-workspace .ticket-key,
+.scrum-workspace .ticket-code,
+.scrum-workspace .table-ticket-code {
+    font-family: var(--mono) !important;
+}
+
+/* ---------- Barre d'onglets Scrum (style .tabs de SmartProjects) ---------- */
+.scrum-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.scrum-tabs .crud-tab {
+    width: auto !important;
+    padding: 9px 14px !important;
+    margin-bottom: -1px;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--muted) !important;
+    font-family: var(--sans) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    transition: color .15s, border-color .15s;
+}
+
+.scrum-tabs .crud-tab:hover {
+    color: var(--ink) !important;
+    background: transparent !important;
+}
+
+.scrum-tabs .crud-tab[data-active="true"] {
+    color: var(--accent) !important;
+    border-bottom-color: var(--accent) !important;
+    background: transparent !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+.scrum-tabs .crud-tab svg {
+    width: 15px;
+    height: 15px;
+    color: currentColor !important;
+}
+
+/* ---------- Barre d'outils Scrum dans le page-header ---------- */
+.scrum-project-select-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 13px;
+    color: var(--ink-2);
+}
+
+.scrum-project-select-wrap select {
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    outline: none;
+}
+
+.scrum-rbac-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    background: var(--ochre-soft);
+    border: 1px solid #e6cfa9;
+    border-left: 4px solid var(--ochre);
+    color: var(--ochre);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+.scrum-rbac-banner.hidden { display: none !important; }
+
+/* ---------- KPI strip (style .stats / .stat de SmartProjects) ---------- */
+.scrum-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.scrum-kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color .15s;
+}
+
+.scrum-kpi-card:hover {
+    border-color: var(--accent);
+}
+
+.scrum-kpi-card:nth-child(2) { border-top-color: #5b7f6a; }
+.scrum-kpi-card:nth-child(3) { border-top-color: var(--ochre); }
+.scrum-kpi-card:nth-child(4) { border-top-color: var(--danger); }
+.scrum-kpi-card:nth-child(5) { border-top-color: #9a8f74; }
+.scrum-kpi-card:nth-child(6) { border-top-color: var(--accent); }
+
+.scrum-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.scrum-kpi-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+
+.scrum-kpi-value {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-top: 6px;
+}
+
+.scrum-kpi-sub {
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Harmonisation globale des cartes, bordures & couleurs Tailwind ---------- */
+.scrum-workspace .bg-white,
+.scrum-modals .bg-white {
+    background-color: var(--surface) !important;
+}
+
+.scrum-workspace .bg-\[\#f8fafc\],
+.scrum-workspace .bg-\[\#F8FAFC\],
+.scrum-workspace .bg-\[\#f9fafb\],
+.scrum-workspace .bg-slate-50,
+.scrum-workspace .bg-slate-50\/80,
+.scrum-workspace .bg-slate-50\/60,
+.scrum-workspace .bg-slate-50\/50,
+.scrum-modals .bg-\[\#f8fafc\],
+.scrum-modals .bg-slate-50 {
+    background-color: #fbfaf6 !important;
+}
+
+.scrum-workspace .bg-\[\#f5f6f8\],
+.scrum-workspace .bg-slate-100,
+.scrum-workspace .bg-slate-100\/80,
+.scrum-modals .bg-\[\#f5f6f8\],
+.scrum-modals .bg-slate-100 {
+    background-color: var(--paper) !important;
+}
+
+.scrum-workspace .bg-slate-200,
+.scrum-workspace .bg-\[\#e3e6eb\] {
+    background-color: var(--line-soft) !important;
+}
+
+/* Bordures chaudes */
+.scrum-workspace [class*="border-[#e3e6eb]"],
+.scrum-workspace [class*="border-[#d0d5dd]"],
+.scrum-workspace [class*="border-slate-200"],
+.scrum-workspace [class*="border-slate-100"],
+.scrum-workspace [class*="border-slate-300"],
+.scrum-modals [class*="border-[#e3e6eb]"],
+.scrum-modals [class*="border-[#d0d5dd]"],
+.scrum-modals [class*="border-slate-200"] {
+    border-color: var(--line) !important;
+}
+
+.scrum-workspace .divide-\[\#e3e6eb\] > :not([hidden]) ~ :not([hidden]),
+.scrum-workspace .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.scrum-workspace .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--line-soft) !important;
+}
+
+/* Textes -> encre chaude SmartProjects */
+.scrum-workspace .text-\[\#0f172a\],
+.scrum-workspace .text-slate-900,
+.scrum-workspace .text-slate-800,
+.scrum-modals .text-\[\#0f172a\],
+.scrum-modals .text-slate-900 {
+    color: var(--ink) !important;
+}
+
+.scrum-workspace .text-\[\#334155\],
+.scrum-workspace .text-\[\#475467\],
+.scrum-workspace .text-slate-700,
+.scrum-workspace .text-slate-600,
+.scrum-modals .text-\[\#334155\],
+.scrum-modals .text-\[\#475467\] {
+    color: var(--ink-2) !important;
+}
+
+.scrum-workspace .text-\[\#5b6a85\],
+.scrum-workspace .text-\[\#64748b\],
+.scrum-workspace .text-\[\#6b7486\],
+.scrum-workspace .text-\[\#a7b2c6\],
+.scrum-workspace .text-slate-500,
+.scrum-workspace .text-slate-400,
+.scrum-modals .text-\[\#5b6a85\],
+.scrum-modals .text-\[\#64748b\] {
+    color: var(--muted) !important;
+}
+
+/* Remappage accent bleu/cobalt -> Vert sapin SmartProjects (#166534) */
+.scrum-workspace .bg-\[\#2f6bd8\],
+.scrum-workspace .bg-\[\#2459bd\],
+.scrum-workspace .bg-dynamic-accent,
+.scrum-modals .bg-\[\#2f6bd8\],
+.scrum-modals .bg-\[\#2459bd\] {
+    background: var(--accent) !important;
+    background-color: var(--accent) !important;
+    color: #ffffff !important;
+}
+
+.scrum-workspace .hover\:bg-\[\#2459bd\]:hover,
+.scrum-workspace .hover\:bg-\[\#2f6bd8\]:hover,
+.scrum-modals .hover\:bg-\[\#2459bd\]:hover {
+    background-color: var(--accent-hover) !important;
+    color: #ffffff !important;
+}
+
+.scrum-workspace .bg-\[\#eef4fd\],
+.scrum-workspace .bg-\[\#eef3fc\],
+.scrum-workspace .bg-\[\#dce8fb\],
+.scrum-workspace .bg-\[\#e9f6f0\],
+.scrum-workspace .bg-\[\#ecf7f2\],
+.scrum-workspace .bg-emerald-50,
+.scrum-workspace .bg-blue-50,
+.scrum-workspace .bg-sky-50,
+.scrum-modals .bg-\[\#eef4fd\],
+.scrum-modals .bg-\[\#e9f6f0\] {
+    background-color: var(--accent-soft) !important;
+}
+
+.scrum-workspace .text-\[\#2f6bd8\],
+.scrum-workspace .text-\[\#2459bd\],
+.scrum-workspace .text-\[\#12805c\],
+.scrum-workspace .text-emerald-700,
+.scrum-workspace .text-blue-700,
+.scrum-workspace .text-sky-700,
+.scrum-modals .text-\[\#2f6bd8\],
+.scrum-modals .text-\[\#12805c\] {
+    color: var(--accent) !important;
+}
+
+.scrum-workspace [class*="border-[#dce8fb]"],
+.scrum-workspace [class*="border-[#2f6bd8]"],
+.scrum-workspace [class*="border-[#34c38f]"],
+.scrum-workspace [class*="border-emerald-200"] {
+    border-color: #bfd8c5 !important;
+}
+
+.scrum-workspace .bg-\[\#12805c\],
+.scrum-workspace .bg-\[\#34c38f\],
+.scrum-modals .bg-\[\#12805c\] {
+    background-color: var(--accent) !important;
+}
+
+/* Remappage violet/ambre -> Ocre SmartProjects (#a1560f) */
+.scrum-workspace .bg-\[\#7a5af8\],
+.scrum-workspace .bg-\[\#b7791f\],
+.scrum-modals .bg-\[\#7a5af8\],
+.scrum-modals .bg-\[\#b7791f\] {
+    background-color: var(--ochre) !important;
+    color: #ffffff !important;
+}
+
+.scrum-workspace .bg-\[\#f1eefd\],
+.scrum-workspace .bg-\[\#fdf6e7\],
+.scrum-workspace .bg-amber-50,
+.scrum-workspace .bg-purple-50,
+.scrum-modals .bg-\[\#f1eefd\],
+.scrum-modals .bg-\[\#fdf6e7\] {
+    background-color: var(--ochre-soft) !important;
+}
+
+.scrum-workspace .text-\[\#7a5af8\],
+.scrum-workspace .text-\[\#b7791f\],
+.scrum-workspace .text-purple-700,
+.scrum-workspace .text-amber-700,
+.scrum-modals .text-\[\#7a5af8\],
+.scrum-modals .text-\[\#b7791f\] {
+    color: var(--ochre) !important;
+}
+
+.scrum-workspace [class*="border-[#b9a6ff]"],
+.scrum-workspace [class*="border-[#f5b545]"],
+.scrum-workspace [class*="border-amber-200"] {
+    border-color: #e6cfa9 !important;
+}
+
+/* Remappage rouge -> Danger SmartProjects (#b42318) */
+.scrum-workspace .bg-\[\#c4372f\],
+.scrum-workspace .bg-\[\#a92d26\],
+.scrum-modals .bg-\[\#c4372f\],
+.scrum-modals .bg-\[\#a92d26\] {
+    background-color: var(--danger) !important;
+    color: #ffffff !important;
+}
+
+.scrum-workspace .bg-\[\#fcefee\],
+.scrum-workspace .bg-rose-50,
+.scrum-modals .bg-\[\#fcefee\] {
+    background-color: var(--danger-soft) !important;
+}
+
+.scrum-workspace .text-\[\#c4372f\],
+.scrum-workspace .text-\[\#a92d26\],
+.scrum-workspace .text-rose-700,
+.scrum-modals .text-\[\#c4372f\] {
+    color: var(--danger) !important;
+}
+
+.scrum-workspace [class*="border-[#ff7b72]"],
+.scrum-workspace [class*="border-rose-200"] {
+    border-color: #efc6c1 !important;
+}
+
+/* Cartes arrondies et ombres calées sur .card */
+.scrum-workspace .rounded-2xl,
+.scrum-modals .rounded-2xl {
+    border-radius: 10px !important;
+}
+.scrum-workspace .rounded-xl,
+.scrum-modals .rounded-xl {
+    border-radius: var(--radius) !important;
+}
+
+.scrum-workspace .bg-white.rounded-2xl.border {
+    border-color: var(--line) !important;
+    box-shadow: var(--shadow) !important;
+}
+
+/* Hero Itération Active -> style carte claire SmartProjects avec bordure supérieure verte */
+.scrum-workspace .scrum-hero-card {
+    background: var(--surface) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--line) !important;
+    border-top: 3px solid var(--accent) !important;
+    border-radius: 10px !important;
+    box-shadow: var(--shadow) !important;
+}
+
+.scrum-workspace .scrum-hero-card .scrum-hero-days {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    text-align: right;
+    font-family: var(--mono);
+}
+
+.scrum-workspace .scrum-hero-card .scrum-progress-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--line-soft);
+    overflow: hidden;
+}
+
+.scrum-workspace .scrum-hero-card #ov-points-bar {
+    background: var(--accent) !important;
+}
+
+/* Flow pills inside hero card (rendered dynamically by JS) */
+.scrum-workspace #ov-flow > div {
+    background: var(--paper) !important;
+    border: 1px solid var(--line) !important;
+    color: var(--ink) !important;
+}
+.scrum-workspace #ov-flow > div * {
+    color: var(--ink-2) !important;
+}
+.scrum-workspace #ov-flow > div .font-bold,
+.scrum-workspace #ov-flow > div .text-lg,
+.scrum-workspace #ov-flow > div .text-xl {
+    color: var(--ink) !important;
+}
+
+/* Tableaux dans Scrum (style .table de SmartProjects) */
+.scrum-workspace table thead tr {
+    background: #fbfaf6 !important;
+}
+.scrum-workspace table th {
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    color: var(--muted) !important;
+    border-bottom: 1px solid var(--line) !important;
+}
+.scrum-workspace table tbody tr:hover {
+    background-color: #fcfbf7 !important;
+}
+
+/* Champs de formulaires dans Scrum & Modales */
+.scrum-workspace input:not([type="checkbox"]):not([type="radio"]),
+.scrum-workspace select,
+.scrum-workspace textarea,
+.scrum-modals input:not([type="checkbox"]):not([type="radio"]),
+.scrum-modals select,
+.scrum-modals textarea {
+    border: 1px solid #d9d4c7;
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    background: #ffffff;
+    color: var(--ink);
+}
+.scrum-workspace input:focus,
+.scrum-workspace select:focus,
+.scrum-workspace textarea:focus,
+.scrum-modals input:focus,
+.scrum-modals select:focus,
+.scrum-modals textarea:focus {
+    outline: none;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(22, 101, 52, .13) !important;
+}
+
+/* Kanban & Planning Poker */
+.kanban-col-drop-active {
+    background-color: var(--accent-soft) !important;
+    border-color: var(--accent) !important;
+}
+.kanban-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    cursor: grab;
+    background: var(--surface) !important;
+    border-color: var(--line) !important;
+}
+.kanban-card:active { cursor: grabbing; transform: scale(0.98); }
+.kanban-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(40, 35, 20, .08);
+    border-color: var(--accent) !important;
+}
+.poker-card {
+    transition: all 0.18s ease;
+    background: var(--surface) !important;
+    border-color: var(--line) !important;
+}
+.poker-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent) !important;
+}
+.poker-card.selected {
+    transform: translateY(-6px);
+    border-color: var(--accent) !important;
+    background-color: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    box-shadow: 0 6px 16px rgba(22, 101, 52, .16);
+}
+
+.rbac-locked {
+    opacity: 0.45;
+    pointer-events: none;
+    filter: grayscale(60%);
+}
+
+.view-enter { animation: scrumViewIn .25s ease-out; }
+@keyframes scrumViewIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+
+.custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scroll::-webkit-scrollbar-thumb { background: #cfc9ba; border-radius: 4px; }
+
+#cmdk-list .cmdk-item[aria-selected="true"] { background: var(--accent-soft); }
+#cmdk-list .cmdk-item[aria-selected="true"] .cmdk-arrow { opacity: 1; }
+
+/* Menu déroulant rôle RBAC */
+.scrum-role-menu {
+    position: relative;
+}
+.scrum-role-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    width: 280px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(40, 35, 20, .12);
+    padding: 14px;
+    z-index: 50;
+}
+
+/* Responsive */
+@media (max-width: 1180px) {
+    .scrum-kpi-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+    .scrum-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Impression Rapport Exécutif PDF */
+@media print {
+    .sidebar, .scrum-tabs, .page-header, .scrum-rbac-banner, .no-print { display: none !important; }
+    .layout { display: block !important; }
+    .main { padding: 0 !important; max-width: 100% !important; }
+    body { background: #ffffff !important; }
+    #print-report-header { display: flex !important; }
+}

@@ -570,6 +570,7 @@ function afficherOnglets() {
   ongletVisuel.setAttribute("aria-selected", String(v)); ongletCode.setAttribute("aria-selected", String(!v));
   ongletVisuel.tabIndex = v ? 0 : -1; ongletCode.tabIndex = v ? -1 : 0;
   racine.dataset.mode = racine.dataset.mode; racine.dataset.vue = mode;
+  racine.__menus?.synchroniser();
 }
 async function basculer(cible, { sansConversion = false } = {}) {
   if (cible === mode) return true;
@@ -657,6 +658,10 @@ async function demarrer() {
     if (cfg.conversion_erreur) montrerBandeau(`Ce diagramme ne peut pas être converti en éditeur visuel (${cfg.conversion_erreur}). Il est ouvert en mode code : rien n'est perdu.`);
   }
   afficherOnglets();
+  try {
+    const menus = await import("./editeur-menus.js");
+    racine.__menus = menus.installerMenus({ racine, visuel, editeur: () => editeur, notifier });
+  } catch (erreur) { console.warn("Barre de menus indisponible :", erreur); }
   if (mode === "visuel") requestAnimationFrame(() => { visuel.redimensionner(); visuel.ajuster(); });
   modifie = false;
   afficherEtat("ok", edition ? "Enregistré" : "Nouveau diagramme (non enregistré)");

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Mes préférences de recommandation{% endblock %}
+
+{% block content %}
+<div class="ext">
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <a href="{% url 'entreprise:entreprise_list' %}">Entreprises</a><span class="sep">/</span><span aria-current="page">Mes préférences</span>
+</nav>
+<div class="page-head">
+    <div>
+        <span class="eyebrow">Recommandations</span>
+        <h1>Mes préférences de recommandation</h1>
+        <p class="muted">Ces informations pré-remplissent la recherche d'entreprises et servent à calculer le score de pertinence.
+            Tous les champs sont facultatifs : seuls les critères renseignés comptent dans le score.</p>
+    </div>
+</div>
+
+<form method="post" class="panel" autocomplete="off" novalidate>
+    {% csrf_token %}
+    <div class="panel-body">
+        {% include "partials/form_fields_ext.html" %}
+    </div>
+    <div class="panel-foot">
+        <span class="spacer"></span>
+        <a href="{% url 'entreprise:entreprise_list' %}" class="btn btn-secondary">Annuler</a>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </div>
+</form>
+</div>
+{% endblock %}

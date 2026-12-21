@@ -1,0 +1,15 @@
+{# Affiché dans le tiroir « Nouveau projet » (ou en page complète) quand l'essai gratuit est épuisé #}
+<div class="limite-essai">
+    <div class="limite-icone" aria-hidden="true">{% include "components/_icon.html" with name="lock" %}</div>
+    <h2 id="tiroir-titre">Vous avez utilisé vos {{ essai.limite }} projets gratuits</h2>
+    <p class="muted">Passez à l'offre Pro pour créer des projets illimités. Vos projets actuels restent accessibles.</p>
+    <div class="limite-offre">
+        <div>
+            <strong>Pro</strong>
+            <span class="muted small">Projets illimités · sans engagement</span>
+        </div>
+        <div class="limite-prix">{{ essai.prix_pro|floatformat:"-2" }} DT<span class="muted small"> / mois</span></div>
+    </div>
+    <a href="{% url 'abonnement:passer_pro' %}" class="btn btn-primary btn-bloc">Passer à Pro</a>
+    <button type="button" class="btn btn-ghost btn-bloc" data-tiroir-fermer>Plus tard</button>
+</div>

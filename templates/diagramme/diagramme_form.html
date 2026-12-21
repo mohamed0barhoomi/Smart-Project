@@ -24,7 +24,9 @@
 {% endblock %}
 
 {% block content %}
-<div class="ed" id="editeur-app" data-mode="{% if object %}edition{% else %}creation{% endif %}">
+{% comment %}Éditeur de diagrammes inspiré de draw.io : menus, barre d'outils, bibliothèque de formes, plan, panneau Format, barre de pages.
+   Les couleurs, le thème clair/sombre et les composants restent ceux de la plateforme.{% endcomment %}
+<div class="ed dio" id="editeur-app" data-mode="{% if object %}edition{% else %}creation{% endif %}">
 <form method="post" id="form-editeur" novalidate>
     {% csrf_token %}
     {% if form.non_field_errors or form.code_plantuml.errors or form.titre.errors %}
@@ -35,23 +37,91 @@
     </div>
     {% endif %}
 
-    <header class="ed-entete">
-        <div class="ed-identite">
-            <label class="sr-only" for="id_type_diagramme">Type de diagramme</label>
-            {{ form.type_diagramme }}
-            <label class="sr-only" for="id_titre">Titre du diagramme</label>
-            {{ form.titre }}
+    <header class="ed-entete dio-entete">
+        <span class="dio-logo" aria-hidden="true">{% icone "workflow" 22 %}</span>
+        <div class="dio-titres">
+            <div class="ed-identite">
+                <label class="sr-only" for="id_titre">Titre du diagramme</label>
+                {{ form.titre }}
+                <label class="sr-only" for="id_type_diagramme">Type de diagramme</label>
+                {{ form.type_diagramme }}
+                <div class="ed-etat" id="ed-etat" data-etat="ok" role="status" aria-live="polite">{% if object %}Enregistré{% else %}Nouveau diagramme{% endif %}</div>
+            </div>
+            <nav class="dio-menus" role="menubar" aria-label="Menus de l'éditeur">
+                <div class="dio-menu">
+                    <button type="button" class="dio-menu-titre" role="menuitem" aria-haspopup="menu" aria-expanded="false">Fichier</button>
+                    <div class="dio-menu-liste" role="menu" hidden>
+                        <button type="button" role="menuitem" data-cmd="enregistrer">{% icone "save" 15 %}<span>Enregistrer</span><kbd>Ctrl+S</kbd></button>
+                        {% if object %}
+                        <button type="button" role="menuitem" data-cmd="historique">{% icone "history" 15 %}<span>Historique des versions</span></button>
+                        <hr class="dio-sep">
+                        <button type="button" role="menuitem" data-export="png">{% icone "image" 15 %}<span>Exporter en PNG</span></button>
+                        <button type="button" role="menuitem" data-export="svg">{% icone "image" 15 %}<span>Exporter en SVG</span></button>
+                        <button type="button" role="menuitem" data-export="pdf">{% icone "file-text" 15 %}<span>Exporter en PDF</span></button>
+                        <button type="button" role="menuitem" data-export="puml">{% icone "code" 15 %}<span>Exporter le code PlantUML</span></button>
+                        {% endif %}
+                        <hr class="dio-sep">
+                        <a role="menuitem" href="{% if object %}{% url 'diagramme_detail' projet.pk object.pk %}{% else %}{% url 'diagramme_list' projet.pk %}{% endif %}">{% icone "x" 15 %}<span>{% if object %}Fermer{% else %}Annuler{% endif %}</span></a>
+                    </div>
+                </div>
+                <div class="dio-menu">
+                    <button type="button" class="dio-menu-titre" role="menuitem" aria-haspopup="menu" aria-expanded="false">Édition</button>
+                    <div class="dio-menu-liste" role="menu" hidden>
+                        <button type="button" role="menuitem" data-cmd="annuler">{% icone "undo-2" 15 %}<span>Annuler</span><kbd>Ctrl+Z</kbd></button>
+                        <button type="button" role="menuitem" data-cmd="retablir">{% icone "redo-2" 15 %}<span>Rétablir</span><kbd>Ctrl+Y</kbd></button>
+                        <hr class="dio-sep">
+                        <button type="button" role="menuitem" data-cmd="couper" data-visuel>{% icone "scissors" 15 %}<span>Couper</span><kbd>Ctrl+X</kbd></button>
+                        <button type="button" role="menuitem" data-cmd="copier" data-visuel>{% icone "copy" 15 %}<span>Copier</span><kbd>Ctrl+C</kbd></button>
+                        <button type="button" role="menuitem" data-cmd="coller" data-visuel>{% icone "clipboard-paste" 15 %}<span>Coller</span><kbd>Ctrl+V</kbd></button>
+                        <button type="button" role="menuitem" data-cmd="dupliquer" data-visuel>{% icone "layers" 15 %}<span>Dupliquer</span><kbd>Ctrl+D</kbd></button>
+                        <button type="button" role="menuitem" data-cmd="supprimer" data-visuel>{% icone "trash-2" 15 %}<span>Supprimer</span><kbd>Suppr</kbd></button>
+                        <hr class="dio-sep">
+                        <button type="button" role="menuitem" data-cmd="tout" data-visuel>{% icone "square-dashed-mouse-pointer" 15 %}<span>Tout sélectionner</span><kbd>Ctrl+A</kbd></button>
+                        <button type="button" role="menuitem" data-cmd="rien" data-visuel>{% icone "mouse-pointer-2" 15 %}<span>Tout désélectionner</span><kbd>Échap</kbd></button>
+                    </div>
+                </div>
+                <div class="dio-menu">
+                    <button type="button" class="dio-menu-titre" role="menuitem" aria-haspopup="menu" aria-expanded="false">Affichage</button>
+                    <div class="dio-menu-liste" role="menu" hidden>
+                        <button type="button" role="menuitemcheckbox" aria-checked="true" data-cmd="formes" data-visuel>{% icone "check" 15 %}<span>Formes</span></button>
+                        <button type="button" role="menuitemcheckbox" aria-checked="true" data-cmd="format" data-visuel>{% icone "check" 15 %}<span>Format</span></button>
+                        <button type="button" role="menuitemcheckbox" aria-checked="true" data-cmd="grille" data-visuel>{% icone "check" 15 %}<span>Grille</span></button>
+                        <button type="button" role="menuitemcheckbox" aria-checked="false" data-cmd="minimap" data-visuel>{% icone "check" 15 %}<span>Mini-carte</span></button>
+                        <hr class="dio-sep">
+                        <button type="button" role="menuitem" data-cmd="zoom-plus">{% icone "zoom-in" 15 %}<span>Zoom avant</span><kbd>+</kbd></button>
+                        <button type="button" role="menuitem" data-cmd="zoom-moins">{% icone "zoom-out" 15 %}<span>Zoom arrière</span><kbd>−</kbd></button>
+                        <button type="button" role="menuitem" data-cmd="zoom-100">{% icone "search" 15 %}<span>Taille réelle</span></button>
+                        <button type="button" role="menuitem" data-cmd="ajuster">{% icone "scan" 15 %}<span>Ajuster à la fenêtre</span><kbd>0</kbd></button>
+                        <hr class="dio-sep">
+                        <button type="button" role="menuitem" data-cmd="plein-ecran">{% icone "maximize" 15 %}<span>Plein écran</span></button>
+                        <button type="button" role="menuitem" data-cmd="vue-code">{% icone "code" 15 %}<span>Code PlantUML</span></button>
+                        <button type="button" role="menuitem" data-cmd="vue-visuel">{% icone "layout-dashboard" 15 %}<span>Éditeur visuel</span></button>
+                    </div>
+                </div>
+                <div class="dio-menu">
+                    <button type="button" class="dio-menu-titre" role="menuitem" aria-haspopup="menu" aria-expanded="false">Organiser</button>
+                    <div class="dio-menu-liste" role="menu" hidden>
+                        <button type="button" role="menuitem" data-cmd="organiser" data-visuel>{% icone "wand-sparkles" 15 %}<span>Disposition automatique</span></button>
+                        {% if object %}<button type="button" role="menuitem" data-cmd="ia">{% icone "sparkles" 15 %}<span>Améliorer avec l'IA…</span></button>{% endif %}
+                    </div>
+                </div>
+                <div class="dio-menu">
+                    <button type="button" class="dio-menu-titre" role="menuitem" aria-haspopup="menu" aria-expanded="false">Aide</button>
+                    <div class="dio-menu-liste" role="menu" hidden>
+                        <button type="button" role="menuitem" data-cmd="raccourcis">{% icone "keyboard" 15 %}<span>Raccourcis clavier</span><kbd>?</kbd></button>
+                    </div>
+                </div>
+            </nav>
         </div>
         <div class="ed-onglets" role="tablist" aria-label="Mode d'édition">
             <button type="button" role="tab" class="ed-onglet" id="ed-onglet-visuel" aria-selected="true" aria-controls="ed-vue-visuel">{% icone "layout-dashboard" 15 %} Visuel</button>
             <button type="button" role="tab" class="ed-onglet" id="ed-onglet-code" aria-selected="false" aria-controls="ed-vue-code" tabindex="-1">{% icone "code" 15 %} Code PlantUML</button>
         </div>
-        <div class="ed-etat" id="ed-etat" data-etat="ok" role="status" aria-live="polite">{% if object %}Enregistré{% else %}Nouveau diagramme{% endif %}</div>
         <div class="ed-actions">
             {% if object %}
-            <button type="button" class="btn btn-sm" id="ed-btn-versions" aria-expanded="false" aria-controls="ed-versions">
-                {% icone "history" 15 %} Historique <span class="count" id="ed-nb-versions">{{ nb_versions }}</span></button>
-            <button type="button" class="btn btn-sm" id="ed-btn-ia" aria-haspopup="dialog" aria-controls="ia-tiroir">{% icone "sparkles" 15 %} Améliorer avec l'IA</button>
+            <button type="button" class="btn btn-sm" id="ed-btn-versions" aria-expanded="false" aria-controls="ed-versions" title="Historique des versions">
+                {% icone "history" 15 %} <span class="dio-libelle">Historique</span> <span class="count" id="ed-nb-versions">{{ nb_versions }}</span></button>
+            <button type="button" class="btn btn-sm" id="ed-btn-ia" aria-haspopup="dialog" aria-controls="ia-tiroir" title="Améliorer avec l'IA">{% icone "sparkles" 15 %} <span class="dio-libelle">Améliorer avec l'IA</span></button>
             <dialog id="ia-tiroir" class="tiroir ia-tiroir" aria-labelledby="ia-titre">
                 {# Étape 1 : la demande #}
                 <section class="ia-etape" data-etape="saisie">
@@ -113,7 +183,7 @@
                 </section>
             </dialog>
             <div class="ed-menu">
-                <button type="button" class="btn btn-sm" id="ed-btn-export" aria-expanded="false" aria-controls="ed-menu-export">{% icone "download" 15 %} Exporter {% icone "chevron-down" 14 %}</button>
+                <button type="button" class="btn btn-sm" id="ed-btn-export" aria-expanded="false" aria-controls="ed-menu-export" title="Exporter">{% icone "download" 15 %} <span class="dio-libelle">Exporter</span> {% icone "chevron-down" 14 %}</button>
                 <div class="ed-popover ed-popover-export" id="ed-menu-export" hidden>
                     <a href="#" data-export="png">Image PNG</a>
                     <a href="#" data-export="svg">Image SVG</a>
@@ -123,43 +193,99 @@
             </div>
             {% endif %}
             <a href="{% if object %}{% url 'diagramme_detail' projet.pk object.pk %}{% else %}{% url 'diagramme_list' projet.pk %}{% endif %}" class="btn btn-sm">{% if object %}Fermer{% else %}Annuler{% endif %}</a>
-            <button type="submit" class="btn btn-primary btn-sm" id="ed-enregistrer" title="Ctrl+S">Enregistrer</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="ed-enregistrer" title="Ctrl+S">{% icone "save" 15 %} Enregistrer</button>
         </div>
     </header>
 
     <div class="ed-vue" id="ed-vue-visuel" role="tabpanel" aria-labelledby="ed-onglet-visuel">
         <div class="dv-message" id="dv-message" role="alert" hidden></div>
-        <div class="dv-barre" role="toolbar" aria-label="Outils du diagramme">
+        <div class="dv-barre dio-barre" role="toolbar" aria-label="Outils du diagramme">
+            <div class="ed-groupe">
+                <button type="button" class="btn btn-icone" id="dio-bascule-formes" aria-pressed="true" title="Afficher / masquer les formes" aria-label="Formes">{% icone "panel-left-close" 16 %}</button>
+            </div>
+            <div class="ed-groupe dio-zoom">
+                <button type="button" class="dio-zoom-bouton" id="dio-zoom-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="dio-zoom-liste" title="Niveau de zoom"><span class="ed-zoom-val" id="dv-zoom-val" aria-live="off">100 %</span>{% icone "chevron-down" 13 %}</button>
+                <div class="dio-menu-liste dio-zoom-liste" id="dio-zoom-liste" role="menu" hidden>
+                    <button type="button" role="menuitem" data-zoom="0.5">50 %</button>
+                    <button type="button" role="menuitem" data-zoom="0.75">75 %</button>
+                    <button type="button" role="menuitem" data-zoom="1">100 %</button>
+                    <button type="button" role="menuitem" data-zoom="1.25">125 %</button>
+                    <button type="button" role="menuitem" data-zoom="1.5">150 %</button>
+                    <button type="button" role="menuitem" data-zoom="2">200 %</button>
+                    <hr class="dio-sep">
+                    <button type="button" role="menuitem" data-zoom="ajuster">Ajuster à la fenêtre</button>
+                </div>
+                <button type="button" class="btn btn-icone" id="dv-zoom-moins" title="Zoom arrière (-)" aria-label="Zoom arrière">{% icone "zoom-out" 16 %}</button>
+                <button type="button" class="btn btn-icone" id="dv-zoom-plus" title="Zoom avant (+)" aria-label="Zoom avant">{% icone "zoom-in" 16 %}</button>
+                <button type="button" class="btn btn-icone" id="dv-ajuster" title="Ajuster à l'écran (0)" aria-label="Ajuster à l'écran">{% icone "scan" 16 %}</button>
+            </div>
             <div class="ed-groupe">
                 <button type="button" class="btn btn-icone" id="dv-annuler" title="Annuler (Ctrl+Z)" aria-label="Annuler">{% icone "undo-2" 16 %}</button>
                 <button type="button" class="btn btn-icone" id="dv-retablir" title="Rétablir (Ctrl+Y)" aria-label="Rétablir">{% icone "redo-2" 16 %}</button>
             </div>
             <div class="ed-groupe">
-                <button type="button" class="btn btn-icone" id="dv-zoom-moins" title="Zoom arrière (-)" aria-label="Zoom arrière">{% icone "zoom-out" 16 %}</button>
-                <button type="button" class="btn btn-icone" id="dv-zoom-plus" title="Zoom avant (+)" aria-label="Zoom avant">{% icone "zoom-in" 16 %}</button>
-                <button type="button" class="btn btn-icone" id="dv-ajuster" title="Ajuster à l'écran (0)" aria-label="Ajuster à l'écran">{% icone "scan" 16 %}</button>
-                <span class="ed-zoom-val" id="dv-zoom-val" aria-live="off">100 %</span>
+                <button type="button" class="btn btn-icone" id="dio-supprimer" title="Supprimer (Suppr)" aria-label="Supprimer la sélection" disabled>{% icone "trash-2" 16 %}</button>
+                <button type="button" class="btn btn-icone" id="dio-dupliquer" title="Dupliquer (Ctrl+D)" aria-label="Dupliquer la sélection" disabled>{% icone "layers" 16 %}</button>
             </div>
             <div class="ed-groupe">
                 <button type="button" class="btn btn-icone" id="dv-grille" aria-pressed="true" title="Grille magnétique" aria-label="Grille magnétique">{% icone "grid-3x3" 16 %}</button>
                 <button type="button" class="btn btn-icone" id="dv-minimap-bouton" aria-pressed="false" title="Mini-carte" aria-label="Mini-carte">{% icone "map" 16 %}</button>
-                <button type="button" class="btn btn-sm" id="dv-organiser" title="Réorganiser tous les éléments">{% icone "wand-sparkles" 15 %} Organiser automatiquement</button>
+                <button type="button" class="btn btn-sm" id="dv-organiser" title="Réorganiser tous les éléments">{% icone "wand-sparkles" 15 %} <span class="dio-libelle">Disposition auto</span></button>
             </div>
             <span class="ed-espace"></span>
-            <span class="small muted dv-astuce">Molette : zoom · Espace + glisser : déplacer</span>
+            <div class="ed-groupe">
+                <button type="button" class="btn btn-icone" id="dio-plein-ecran" aria-pressed="false" title="Plein écran" aria-label="Plein écran">{% icone "maximize" 16 %}</button>
+                <button type="button" class="btn btn-icone" id="dio-bascule-format" aria-pressed="true" title="Afficher / masquer le panneau Format" aria-label="Panneau Format">{% icone "panel-right" 16 %}</button>
+            </div>
         </div>
-        <div class="dv-corps" id="dv-corps">
-            <aside class="dv-palette" aria-label="Palette d'éléments">
-                <h2 class="dv-palette-titre">Éléments</h2>
-                <button type="button" class="dv-item" draggable="true" data-ajout="class" data-pour="classe">{% icone "square" 16 %}<span>Classe</span></button>
-                <button type="button" class="dv-item" draggable="true" data-ajout="interface" data-pour="classe">{% icone "circle" 16 %}<span>Interface</span></button>
-                <button type="button" class="dv-item" draggable="true" data-ajout="abstract" data-pour="classe">{% icone "layers" 16 %}<span>Classe abstraite</span></button>
-                <button type="button" class="dv-item" draggable="true" data-ajout="enum" data-pour="classe">{% icone "list-checks" 16 %}<span>Énumération</span></button>
-                <button type="button" class="dv-item" draggable="true" data-ajout="actor" data-pour="usecase">{% icone "user-round" 16 %}<span>Acteur</span></button>
-                <button type="button" class="dv-item" draggable="true" data-ajout="usecase" data-pour="usecase">{% icone "circle" 16 %}<span>Cas d'utilisation</span></button>
-                <button type="button" class="dv-item" draggable="true" data-ajout="boundary" data-pour="usecase">{% icone "box" 16 %}<span>Système</span></button>
-                <button type="button" class="dv-item" draggable="true" data-ajout="note" data-pour="tous">{% icone "sticky-note" 16 %}<span>Note</span></button>
-                <p class="dv-palette-aide small muted">Glissez sur le plan, ou cliquez pour ajouter.</p>
+        <div class="dv-corps dio-corps" id="dv-corps">
+            <aside class="dv-palette dio-formes" id="dio-formes" aria-label="Bibliothèque de formes">
+                <div class="dio-recherche">
+                    {% icone "search" 14 %}
+                    <label class="sr-only" for="dio-recherche-formes">Rechercher une forme</label>
+                    <input type="search" id="dio-recherche-formes" placeholder="Rechercher des formes" autocomplete="off">
+                </div>
+                <details class="dio-cat" open data-pour="classe">
+                    <summary>{% icone "chevron-right" 14 %} UML · Classes</summary>
+                    <div class="dio-grille">
+                        <button type="button" class="dv-item dio-forme" draggable="true" data-ajout="class" title="Classe">
+                            <svg viewBox="0 0 48 36" aria-hidden="true"><rect x="5" y="3" width="38" height="30" rx="2" class="f-fond"/><path d="M5 12h38M5 23h38" class="f-trait"/><path d="M15 8h18" class="f-texte"/><path d="M9 17h20M9 28h16" class="f-ligne"/></svg>
+                            <span>Classe</span></button>
+                        <button type="button" class="dv-item dio-forme" draggable="true" data-ajout="interface" title="Interface">
+                            <svg viewBox="0 0 48 36" aria-hidden="true"><rect x="5" y="3" width="38" height="30" rx="2" class="f-fond f-accent"/><path d="M5 14h38" class="f-trait f-accent"/><path d="M13 7h22" class="f-ligne"/><path d="M16 11h16" class="f-texte"/><path d="M9 20h24M9 26h18" class="f-ligne"/></svg>
+                            <span>Interface</span></button>
+                        <button type="button" class="dv-item dio-forme" draggable="true" data-ajout="abstract" title="Classe abstraite">
+                            <svg viewBox="0 0 48 36" aria-hidden="true"><rect x="5" y="3" width="38" height="30" rx="2" class="f-fond"/><path d="M5 12h38M5 23h38" class="f-trait"/><path d="M17 8l15 0" class="f-texte" transform="skewX(-20) translate(3 0)"/><path d="M9 17h20M9 28h16" class="f-ligne"/></svg>
+                            <span>Abstraite</span></button>
+                        <button type="button" class="dv-item dio-forme" draggable="true" data-ajout="enum" title="Énumération">
+                            <svg viewBox="0 0 48 36" aria-hidden="true"><rect x="5" y="3" width="38" height="30" rx="2" class="f-fond f-ocre"/><path d="M5 12h38" class="f-trait f-ocre"/><path d="M15 8h18" class="f-texte"/><path d="M9 17h12M9 22h16M9 27h10" class="f-ligne"/></svg>
+                            <span>Énumération</span></button>
+                    </div>
+                </details>
+                <details class="dio-cat" open data-pour="usecase">
+                    <summary>{% icone "chevron-right" 14 %} UML · Cas d'utilisation</summary>
+                    <div class="dio-grille">
+                        <button type="button" class="dv-item dio-forme" draggable="true" data-ajout="actor" title="Acteur">
+                            <svg viewBox="0 0 48 36" aria-hidden="true"><circle cx="24" cy="7" r="4" class="f-fond f-accent"/><path d="M24 11v13M15 16h18M24 24l-7 9M24 24l7 9" class="f-trait f-accent"/></svg>
+                            <span>Acteur</span></button>
+                        <button type="button" class="dv-item dio-forme" draggable="true" data-ajout="usecase" title="Cas d'utilisation">
+                            <svg viewBox="0 0 48 36" aria-hidden="true"><ellipse cx="24" cy="18" rx="19" ry="11" class="f-fond f-doux f-accent"/><path d="M15 18h18" class="f-ligne"/></svg>
+                            <span>Cas d'utilisation</span></button>
+                        <button type="button" class="dv-item dio-forme" draggable="true" data-ajout="boundary" title="Système (frontière)">
+                            <svg viewBox="0 0 48 36" aria-hidden="true"><rect x="4" y="3" width="40" height="30" rx="3" class="f-cadre"/><path d="M10 9h14" class="f-texte"/><ellipse cx="24" cy="22" rx="10" ry="5" class="f-fond f-doux f-accent"/></svg>
+                            <span>Système</span></button>
+                    </div>
+                </details>
+                <details class="dio-cat" open data-pour="tous">
+                    <summary>{% icone "chevron-right" 14 %} Général</summary>
+                    <div class="dio-grille">
+                        <button type="button" class="dv-item dio-forme" draggable="true" data-ajout="note" title="Note">
+                            <svg viewBox="0 0 48 36" aria-hidden="true"><path d="M8 3h24l8 8v22H8z" class="f-fond f-note"/><path d="M32 3v8h8" class="f-trait f-ocre"/><path d="M13 16h20M13 22h22M13 28h14" class="f-ligne"/></svg>
+                            <span>Note</span></button>
+                    </div>
+                </details>
+                <p class="dio-vide small muted" id="dio-formes-vide" hidden>Aucune forme ne correspond.</p>
+                <p class="dv-palette-aide small muted">Glissez une forme sur le plan, ou cliquez pour l'ajouter. Pour relier deux éléments, tirez un des points bleus qui apparaissent au survol.</p>
             </aside>
             <div class="dv-zone">
                 <div id="dv-canvas" class="dv-canvas" aria-label="Plan du diagramme (zone d'édition visuelle)"></div>
@@ -174,8 +300,38 @@
                 <div id="dv-menu" class="dv-menu" role="menu" hidden></div>
                 <div id="dv-minimap" class="dv-minimap" hidden aria-hidden="true"><div class="dv-minimap-vue"></div></div>
             </div>
-            <aside id="dv-props" class="dv-props" aria-label="Propriétés" aria-live="polite"></aside>
+            <aside class="dio-format" id="dio-format" aria-label="Panneau Format">
+                <div class="dio-format-onglets" role="tablist" aria-label="Panneau Format">
+                    <button type="button" role="tab" id="dio-onglet-format" aria-selected="true" aria-controls="dv-props">Format</button>
+                    <button type="button" role="tab" id="dio-onglet-diagramme" aria-selected="false" aria-controls="dio-diagramme" tabindex="-1">Diagramme</button>
+                </div>
+                <div id="dv-props" class="dv-props" role="tabpanel" aria-labelledby="dio-onglet-format" aria-live="polite"></div>
+                <div id="dio-diagramme" class="dio-diagramme" role="tabpanel" aria-labelledby="dio-onglet-diagramme" hidden>
+                    <h4>Affichage</h4>
+                    <label class="dv-case"><input type="checkbox" id="dio-opt-grille" checked> Grille magnétique</label>
+                    <label class="dv-case"><input type="checkbox" id="dio-opt-minimap"> Mini-carte</label>
+                    <label class="dv-case"><input type="checkbox" id="dio-opt-formes" checked> Bibliothèque de formes</label>
+                    <h4>Zoom</h4>
+                    <div class="dio-boutons">
+                        <button type="button" class="btn btn-sm" data-cmd="zoom-moins">{% icone "zoom-out" 14 %}</button>
+                        <button type="button" class="btn btn-sm" data-cmd="zoom-100">100 %</button>
+                        <button type="button" class="btn btn-sm" data-cmd="zoom-plus">{% icone "zoom-in" 14 %}</button>
+                        <button type="button" class="btn btn-sm" data-cmd="ajuster">Ajuster</button>
+                    </div>
+                    <h4>Disposition</h4>
+                    <button type="button" class="btn btn-sm dio-large" data-cmd="organiser">{% icone "wand-sparkles" 14 %} Disposition automatique</button>
+                    <h4>Contenu</h4>
+                    <p class="small muted" id="dio-stats">—</p>
+                    <button type="button" class="btn btn-ghost btn-sm dio-large" data-cmd="raccourcis">{% icone "keyboard" 14 %} Raccourcis clavier</button>
+                </div>
+            </aside>
         </div>
+        <footer class="dio-pied" aria-label="Pages et état du plan">
+            <span class="dio-page" aria-current="page">{% icone "file" 13 %} Page 1</span>
+            <span class="dio-pied-info small muted" id="dio-pied-info"></span>
+            <span class="ed-espace"></span>
+            <span class="dio-pied-astuce small muted">Molette : zoom · Espace + glisser : déplacer · Double-clic : renommer</span>
+        </footer>
     </div>
 
     <div class="ed-vue" id="ed-vue-code" role="tabpanel" aria-labelledby="ed-onglet-code" hidden>
@@ -238,6 +394,26 @@
     <ol class="ed-versions-liste" id="ed-versions-liste"></ol>
 </aside>
 {% endif %}
+<dialog class="modale dio-raccourcis" id="dio-raccourcis" aria-labelledby="dio-raccourcis-titre">
+    <div class="modale-corps">
+        <h2 id="dio-raccourcis-titre">{% icone "keyboard" 18 %} Raccourcis clavier</h2>
+        <dl class="dio-touches">
+            <dt><kbd>Ctrl</kbd> + <kbd>S</kbd></dt><dd>Enregistrer</dd>
+            <dt><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>Annuler / rétablir</dd>
+            <dt><kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></dt><dd>Copier / couper / coller</dd>
+            <dt><kbd>Ctrl</kbd> + <kbd>D</kbd></dt><dd>Dupliquer</dd>
+            <dt><kbd>Ctrl</kbd> + <kbd>A</kbd></dt><dd>Tout sélectionner</dd>
+            <dt><kbd>Suppr</kbd></dt><dd>Supprimer la sélection</dd>
+            <dt><kbd>Entrée</kbd> ou double-clic</dt><dd>Renommer l'élément</dd>
+            <dt><kbd>Flèches</kbd> (+ <kbd>Maj</kbd>)</dt><dd>Déplacer (par pas de grille)</dd>
+            <dt><kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></dt><dd>Zoom avant / arrière / ajuster</dd>
+            <dt><kbd>Espace</kbd> + glisser</dt><dd>Déplacer la vue</dd>
+            <dt><kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>F</kbd></dt><dd>Plein écran</dd>
+            <dt><kbd>Échap</kbd></dt><dd>Désélectionner / fermer un menu</dd>
+        </dl>
+    </div>
+    <form method="dialog" class="modale-pied"><button type="submit" class="btn btn-primary">Fermer</button></form>
+</dialog>
 </div>
 {{ config_editeur|json_script:"editeur-config" }}
 {% endblock %}

@@ -1,19 +1,21 @@
-"""Traçabilité besoins fonctionnels <-> cas d'utilisation : génération, amélioration IA, liaison manuelle, suppression, matrice, isolation."""
+"""Traçabilité besoins fonctionnels <-> cas d'utilisation : génération, amélioration IA, liaison manuelle, suppression, isolation.
+La page « Matrice de traçabilité » a été supprimée : les liens servent encore à l'Aperçu et à l'estimation."""
 import copy
 import json
 from types import SimpleNamespace as NS
 from unittest.mock import patch
 
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
+User = get_user_model()   # [integration] modèle utilisateur de l'équipe (UtilisateursApp.User)
 from django.core.cache import cache
 from django.test import TestCase, override_settings
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 
 from ai import modele_diagramme as md
 from ai import plantuml
 from Besoin_App.models import Besoin
 from Chat_App import generateur
-from Diagramme_App import services, tracabilite
+from Diagramme_App import services
 from Diagramme_App.models import Diagramme, LienTracabilite
 from Projet_App import apercu
 from Projet_App.models import Projet
@@ -154,44 +156,13 @@ class AmelioratonIA(Base):
         self.assertEqual({b for _, b in self.liens()}, {self.bf1.pk, self.bf2.pk})
 
 
-class MatriceEtApercu(Base):
-    def test_matrice_exacte(self):
-        self.sauver(self.modele(u1=[self.bf1.pk], u2=[self.bf2.pk]))
-        m = tracabilite.matrice(self.p)
-        self.assertTrue(m["exacte"])
-        self.assertEqual([b["code"] for b in m["besoins"]], ["BF-01", "BF-02"])
-        self.assertEqual([b["cases"] for b in m["besoins"]], [[True, False], [False, True]])
-        self.assertEqual(m["pct"], 100)
-
-    def test_matrice_estimation_sans_liens(self):
-        m = tracabilite.matrice(self.p)
-        self.assertFalse(m["exacte"])
-        r = self.client.get(reverse("matrice_tracabilite", args=[self.p.pk]))
-        self.assertContains(r, "Estimation par mots-clés")
-
-    def test_page_et_csv(self):
-        self.sauver(self.modele(u1=[self.bf1.pk]))
-        url = reverse("matrice_tracabilite", args=[self.p.pk])
-        self.assertContains(self.client.get(url), "BF-01")
-        r = self.client.get(url, {"format": "csv"})
-        self.assertEqual(r.status_code, 200)
-        self.assertIn("text/csv", r["Content-Type"])
-        texte = r.content.decode("utf-8-sig")
-        self.assertIn("Commander un article", texte)
-        self.assertIn("Passer commande", texte)
-        self.assertIn(";", texte)
-
-    @patch("ai.plantuml.rendre")
-    def test_pdf(self, rendre):
-        rendre.return_value = NS(ok=True, contenu=b"%PDF-1.5 faux", erreur="")
-        r = self.client.get(reverse("matrice_tracabilite", args=[self.p.pk]), {"format": "pdf"})
-        self.assertEqual(r.status_code, 200)
-        self.assertEqual(r["Content-Type"], "application/pdf")
-
-    def test_liens_depuis_l_apercu_et_la_page_besoins(self):
-        url = reverse("matrice_tracabilite", args=[self.p.pk])
-        self.assertContains(self.client.get(reverse("projet_detail", args=[self.p.pk])), url)
-        self.assertContains(self.client.get(reverse("besoin_list", args=[self.p.pk])), url)
+class MatriceSupprimeeEtApercu(Base):
+    def test_matrice_supprimee(self):
+        with self.assertRaises(NoReverseMatch):
+            reverse("matrice_tracabilite", args=[self.p.pk])
+        self.assertEqual(self.client.get(f"/projets/{self.p.pk}/diagrammes/tracabilite/").status_code, 404)
+        for url in (reverse("projet_detail", args=[self.p.pk]), reverse("besoin_list", args=[self.p.pk])):
+            self.assertNotContains(self.client.get(url), "Matrice de traçabilité")
 
     def test_apercu_exact_et_estimation(self):
         r = self.client.get(reverse("projet_detail", args=[self.p.pk]))
@@ -208,19 +179,12 @@ class MatriceEtApercu(Base):
 
 
 class Isolation(Base):
-    def test_matrice_d_un_autre_utilisateur_interdite(self):
-        autre = User.objects.create_user("bob", "b@x.fr", "pw12345678")
-        self.client.force_login(autre)
-        self.assertEqual(self.client.get(reverse("matrice_tracabilite", args=[self.p.pk])).status_code, 404)
-        self.assertEqual(self.client.get(reverse("matrice_tracabilite", args=[self.p.pk]), {"format": "csv"}).status_code, 404)
-
     def test_les_liens_d_un_projet_n_apparaissent_pas_dans_un_autre(self):
         self.sauver(self.modele(u1=[self.bf1.pk]))
         pb = Projet.objects.create(nom="Autre", proprietaire=self.u)
         Besoin.objects.create(projet=pb, type_besoin="F", titre="Autre besoin", description="d")
-        m = tracabilite.matrice(pb)
-        self.assertEqual(m["colonnes"], [])
-        self.assertFalse(m["exacte"])
+        self.assertFalse(LienTracabilite.objects.filter(diagramme__projet=pb).exists())
+        self.assertEqual(LienTracabilite.objects.filter(diagramme__projet=self.p).count(), 1)
 
     def test_editeur_ne_propose_que_les_besoins_du_projet(self):
         autre = User.objects.create_user("bob", "b@x.fr", "pw12345678")

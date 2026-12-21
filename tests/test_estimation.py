@@ -5,9 +5,11 @@ from datetime import timedelta
 from decimal import Decimal as D
 from unittest.mock import patch
 
-from django.contrib.auth.models import User
+from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.db import IntegrityError
 from django.test import TestCase, override_settings
+from django.shortcuts import resolve_url
 from django.urls import reverse
 from django.utils import timezone
 from pydantic import ValidationError
@@ -35,6 +37,8 @@ REPONSE_IA = {
     "risques": [{"risque": "Intégration du paiement", "impact": "élevé", "mitigation": "Prototype dès la première semaine"}],
     "recommandations": ["Livrer d'abord les besoins Must."],
 }
+
+User = get_user_model()
 
 
 class FauxLLM:
@@ -446,7 +450,7 @@ class AccesTests(Base):
         self.client.logout()
         r = self.page()
         self.assertEqual(r.status_code, 302)
-        self.assertIn(reverse("login"), r["Location"])
+        self.assertIn(resolve_url(settings.LOGIN_URL), r["Location"])
 
     def test_lien_menu_et_help_seulement_dans_estimation(self):
         r = self.client.get(reverse("projet_detail", args=[self.p.pk]))

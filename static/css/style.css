@@ -202,6 +202,9 @@ img { max-width: 100%; }
 .app[data-sidebar="collapsed"] .sidebar { align-items: center; padding-inline: var(--sp-2); }
 .app[data-sidebar="collapsed"] .nav-link { justify-content: center; }
 .app[data-sidebar="collapsed"] .sidebar-footer { justify-content: center; padding-inline: 0; flex-direction: column; }
+/* Menu replié : logo centré en haut, bouton « déplier » juste en dessous */
+.app[data-sidebar="collapsed"] .sidebar-tete { flex-direction: column; justify-content: center; gap: var(--sp-2); }
+.app[data-sidebar="collapsed"] .brand { padding: 0; justify-content: center; }
 
 .app-main { min-width: 0; display: flex; flex-direction: column; }
 .topbar {
@@ -549,6 +552,8 @@ textarea.inline-champ { min-height: 70px; resize: vertical; }
     .btn.menu-mobile { display: inline-flex; }
     .topbar-mobile { display: flex; }
     .app[data-sidebar="collapsed"] .sidebar-footer { flex-direction: row; justify-content: space-between; padding-inline: var(--sp-2); }
+    .app[data-sidebar="collapsed"] .sidebar-tete { flex-direction: row; justify-content: space-between; }
+    .app[data-sidebar="collapsed"] .brand { padding: 0 var(--sp-2); justify-content: flex-start; }
     :root { --topbar-actuel: var(--topbar-h); }
     .btn.bouton-replier { display: none; }
     .topbar { padding: 0 var(--sp-3); }
@@ -711,6 +716,15 @@ kbd { font: 500 11px var(--sans); padding: 1px 5px; border: 1px solid var(--line
     .palette { margin-top: 6vh; }
 }
 
+/* Bouton de déconnexion (icône) en bas de la barre latérale */
+.btn-logout {
+    display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0;
+    background: none; border: 1px solid transparent; border-radius: var(--radius);
+    color: var(--muted); cursor: pointer; transition: color .15s, background .15s, border-color .15s;
+}
+.btn-logout .icon { width: 18px; height: 18px; }
+.btn-logout:hover { color: var(--danger); background: #fdecea; border-color: #f5c6c1; }
+.btn-logout:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Typographie de l'interface : Inter partout (chiffres tabulaires) ; la police à chasse fixe reste réservée au code */
 .nav-label, .table th { font-family: var(--sans); font-weight: 600; letter-spacing: .05em; }
 .nav-link .count, .tabs .count, .stat .value, .project-meta, .msg-meta, .tag, .page-erreur .code { font-family: var(--sans); font-variant-numeric: tabular-nums; }
@@ -733,23 +747,6 @@ kbd { font: 500 11px var(--sans); padding: 1px 5px; border: 1px solid var(--line
 .section-tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); }
 .apercu-diagrammes { margin-bottom: var(--sp-5); }
 @media (max-width: 760px) { .apercu-grille { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* ---- Matrice de traçabilité ---- */
-.trace-etat { margin: 0 0 var(--sp-3); padding: 10px 14px; border-radius: var(--radius); font-size: var(--text-sm); border: 1px solid var(--line); background: var(--surface); }
-.trace-estimee { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
-.trace-defile { max-height: 70vh; overflow: auto; }
-.trace th, .trace td { padding: 8px 10px; }
-.trace-besoin { text-align: left; min-width: 280px; max-width: 360px; position: sticky; left: 0; background: var(--surface); z-index: 1; font-weight: 500; }
-.trace thead th { position: sticky; top: 0; background: var(--surface); z-index: 2; vertical-align: bottom; }
-.trace thead .trace-besoin { z-index: 3; }
-.trace-cas { min-width: 110px; max-width: 150px; font-weight: 500; text-align: center; }
-.trace-cas a { color: var(--ink); } .trace-cas a:hover { color: var(--accent); }
-.trace-cas small { display: block; color: var(--muted); font-weight: 400; font-size: var(--text-xs); }
-.trace-case, .trace-total { text-align: center; }
-.trace-oui { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
-.trace-approx { background: var(--warning-soft); color: var(--warning); }
-.trace-non-couvert > * { background: color-mix(in srgb, var(--warning-soft) 70%, var(--surface)); }
-.trace tfoot th, .trace tfoot td { border-top: 2px solid var(--line); color: var(--muted); }
 
 /* Indice discret de la palette (bas du menu latéral) */
 .palette-indice { margin-top: auto; display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px var(--sp-2); border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--text-xs); border-radius: var(--radius); cursor: pointer; transition: color var(--ease), background var(--ease); }

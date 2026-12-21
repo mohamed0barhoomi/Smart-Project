@@ -18,7 +18,11 @@
     {# Inter est hébergée localement (static/vendor/inter/, @font-face dans style.css) : aucune ressource externe #}
     <link rel="preload" href="{% static 'vendor/inter/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
     {# {% static %} construit le bon chemin vers le dossier static/ #}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+    {# Styles des pages Utilisateurs / Abonnements (reprend les couleurs de style.css) #}
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    {# Refonte UI/UX : nouveaux tokens (clair/sombre), menu, onglets d'étapes du projet, essai gratuit #}
+    <link rel="stylesheet" href="{% static 'css/refonte.css' %}">
     {% block head_extra %}{% endblock %}
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5c4a'/%3E%3Cpath d='M9 11h9v4H9zM14 19h9v4h-9z' fill='%23fff'/%3E%3C/svg%3E">
 </head>
@@ -30,6 +34,8 @@
    fenêtre de confirmation sont écrits une seule fois, ici.
    ------------------------------------------------------------------ {% endcomment %}
 {% block body %}
+{% with page=request.resolver_match.url_name ns=request.resolver_match.namespace %}
+{% if user.is_authenticated %}
 <a href="#contenu" class="skip-link">Aller au contenu</a>
 <div class="app" id="app">
     <script>
@@ -47,57 +53,90 @@
             </button>
         </div>
 
-        <nav class="nav-section" aria-label="Espace">
-            <div class="nav-label">Espace</div>
-            <a href="{% url 'dashboard' %}" class="nav-link" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %} title="Tableau de bord">
-                {% icone "home" %}<span class="nav-text">Tableau de bord</span>
+        {# Bouton principal : ouvre le tiroir de création (ou l'offre Pro quand l'essai gratuit est épuisé) #}
+        <a href="{% url 'projet_create' %}" class="btn btn-primary sidebar-nouveau" data-tiroir title="Nouveau projet">
+            {% icone "plus" %}<span class="nav-text">Nouveau projet</span>
+        </a>
+
+        {# Navigation principale : 5 entrées #}
+        <nav class="nav-section" aria-label="Navigation principale">
+            <a href="{% url 'dashboard' %}" class="nav-link{% if page == 'dashboard' %} active{% endif %}" title="Tableau de bord" {% if page == 'dashboard' %}aria-current="page"{% endif %}>
+                {% icone "layout-dashboard" %}<span class="nav-text">Tableau de bord</span>
             </a>
-            <a href="{% url 'projet_list' %}" class="nav-link" {% if request.resolver_match.url_name == 'projet_list' %}aria-current="page"{% endif %} title="Mes projets">
-                {% icone "dossier" %}<span class="nav-text">Mes projets</span>
+            <a href="{% url 'projet_list' %}" class="nav-link{% if page == 'projet_list' or projet %} active{% endif %}" title="Projets" {% if page == 'projet_list' or projet %}aria-current="page"{% endif %}>
+                {% icone "folder" %}<span class="nav-text">Projets</span>{% if essai %} <span class="count">{{ essai.utilises }}</span>{% endif %}
             </a>
-            <a href="{% url 'projet_create' %}" class="nav-link" {% if request.resolver_match.url_name == 'projet_create' %}aria-current="page"{% endif %} title="Nouveau projet">
-                {% icone "plus" %}<span class="nav-text">Nouveau projet</span>
+            <a href="{% url 'scrum_workspace' %}" class="nav-link{% if onglet == 'scrum' %} active{% endif %}" title="Gestion Scrum" {% if onglet == 'scrum' %}aria-current="page"{% endif %}>
+                {% icone "kanban" %}<span class="nav-text">Gestion Scrum</span>
             </a>
+            {% if user.is_superuser or user.role == 'ADMIN' %}
+            <a href="{% url 'entreprise:entreprise_list' %}" class="nav-link{% if ns == 'entreprise' %} active{% endif %}" title="Entreprises" {% if ns == 'entreprise' %}aria-current="page"{% endif %}>
+                {% icone "building-2" %}<span class="nav-text">Entreprises</span>
+            </a>
+            {% else %}
+            <a href="{% url 'entreprise:entreprise_list' %}" class="nav-link{% if ns == 'entreprise' %} active{% endif %}" title="Recommandations" {% if ns == 'entreprise' %}aria-current="page"{% endif %}>
+                {% icone "building-2" %}<span class="nav-text">Recommandations</span>
+            </a>
+            {% endif %}
+            {% if not user.is_superuser and user.role != 'ADMIN' %}
+            <a href="{% url 'abonnement:mon_abonnement' %}" class="nav-link{% if ns == 'abonnement' %} active{% endif %}" title="Abonnement" {% if ns == 'abonnement' %}aria-current="page"{% endif %}>
+                {% icone "credit-card" %}<span class="nav-text">Abonnement</span>
+            </a>
+            {% endif %}
         </nav>
 
-        {# Ce bloc n'apparaît que si la page concerne un projet #}
-        {% if projet %}
-        <nav class="nav-section" aria-label="Projet">
-            <div class="nav-label">Projet</div>
-            <div class="nav-project-name" title="{{ projet.nom }}">{{ projet.nom }}</div>
-            <a href="{% url 'projet_detail' projet.pk %}" class="nav-link" {% if onglet == 'apercu' %}aria-current="page"{% endif %} title="Aperçu">
-                {% icone "apercu" %}<span class="nav-text">Aperçu</span>
+        {# Administration (administrateurs uniquement) #}
+        {% if user.is_superuser or user.role == 'ADMIN' %}
+        <nav class="nav-section" aria-label="Administration">
+            <div class="nav-label">Administration</div>
+            <a href="{% url 'utilisateur:utilisateur_list' %}" class="nav-link{% if 'utilisateur_' in page %} active{% endif %}" title="Utilisateurs" {% if 'utilisateur_' in page %}aria-current="page"{% endif %}>
+                {% icone "users" %}<span class="nav-text">Utilisateurs</span>
             </a>
-            <a href="{% url 'chat' projet.pk %}" class="nav-link" {% if onglet == 'chat' %}aria-current="page"{% endif %} title="Chat">
-                {% icone "chat" %}<span class="nav-text">Chat</span> <span class="count">{{ projet.messages.count }}</span>
+            <a href="{% url 'abonnement:plan_list' %}" class="nav-link{% if 'plan_' in page %} active{% endif %}" title="Plans d'abonnement" {% if 'plan_' in page %}aria-current="page"{% endif %}>
+                {% icone "layers" %}<span class="nav-text">Plans</span>
             </a>
-            <a href="{% url 'besoin_list' projet.pk %}" class="nav-link" {% if onglet == 'besoins' %}aria-current="page"{% endif %} title="Besoins">
-                {% icone "liste" %}<span class="nav-text">Besoins</span> <span class="count">{{ projet.besoins.count }}</span>
+            <a href="{% url 'abonnement:abonnement_list' %}" class="nav-link{% if 'abonnement_' in page %} active{% endif %}" title="Abonnements" {% if 'abonnement_' in page %}aria-current="page"{% endif %}>
+                {% icone "credit-card" %}<span class="nav-text">Abonnements</span>
             </a>
-            <a href="{% url 'diagramme_list' projet.pk %}" class="nav-link" {% if onglet == 'diagrammes' %}aria-current="page"{% endif %} title="Diagrammes">
-                {% icone "diagramme" %}<span class="nav-text">Diagrammes</span> <span class="count">{{ projet.diagrammes.count }}</span>
-            </a>
-            <a href="{% url 'estimation_accueil' projet.pk %}" class="nav-link" {% if onglet == 'estimation' %}aria-current="page"{% endif %} title="Estimation">
-                {% icone_e "calculator" %}<span class="nav-text">Estimation</span>
+            <a href="{% url 'abonnement:paiement_list' %}" class="nav-link{% if page == 'paiement_list' %} active{% endif %}" title="Paiements" {% if page == 'paiement_list' %}aria-current="page"{% endif %}>
+                {% icone "receipt" %}<span class="nav-text">Paiements</span>
             </a>
         </nav>
+        {% endif %}
+
+        {# Essai gratuit : projets utilisés / 5, ou offre Pro active #}
+        {% if essai and not user.is_superuser and user.role != 'ADMIN' %}
+        <div class="carte-essai{% if essai.atteinte %} est-atteinte{% endif %}">
+            {% if essai.pro %}
+            <div class="carte-essai-tete"><span>Offre Pro</span><span class="badge badge-ia">Active</span></div>
+            <div class="carte-essai-sous">Projets illimités</div>
+            <div class="barre" aria-hidden="true"><i style="width:100%"></i></div>
+            {% else %}
+            <div class="carte-essai-tete"><span>Essai gratuit</span><span class="carte-essai-compte">{{ essai.utilises }}/{{ essai.limite }}</span></div>
+            <div class="carte-essai-sous">{% if essai.atteinte %}Limite atteinte{% else %}{{ essai.restants }} projet{{ essai.restants|pluralize }} restant{{ essai.restants|pluralize }}{% endif %}</div>
+            <div class="barre" role="progressbar" aria-valuemin="0" aria-valuemax="{{ essai.limite }}" aria-valuenow="{{ essai.utilises }}" aria-label="Projets de l'essai utilisés"><i style="width:{{ essai.pourcentage }}%"></i></div>
+            <a href="{% url 'abonnement:passer_pro' %}" class="btn btn-primary btn-sm">{% icone "zap" 15 %}<span>Passer à Pro · {{ essai.prix_pro|floatformat:"-2" }} DT</span></a>
+            {% endif %}
+        </div>
         {% endif %}
 
         <button type="button" class="palette-indice" data-palette title="Palette de commandes : navigation et actions rapides (Ctrl+K)" aria-label="Ouvrir la palette de commandes (Ctrl+K)">
             {% icone "recherche" 15 %}<span class="nav-text"><kbd>Ctrl</kbd> <kbd>K</kbd> · Commandes</span>
         </button>
         <div class="sidebar-footer">
-            <div class="user" title="{{ user.username }}">
+            <a href="{% url 'utilisateur:profil' %}" class="nav-link{% if 'profil' in page %} active{% endif %}" title="Mon profil ({{ user.username }})" {% if 'profil' in page %}aria-current="page"{% endif %}>
                 <span class="avatar" aria-hidden="true">{{ user.username|first }}</span>
-                <span>{{ user.username }}</span>
-            </div>
+                <span>{{ user.first_name|default:user.username }}</span>
+            </a>
             <button type="button" class="btn btn-ghost btn-icone-seul" id="btn-theme" aria-label="Basculer entre thème clair et sombre" title="Thème clair / sombre">
                 <span class="theme-lune">{% icone "lune" 18 %}</span><span class="theme-soleil" hidden>{% icone "soleil" 18 %}</span>
             </button>
             {# Depuis Django 5, la déconnexion doit se faire en POST #}
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
-                <button type="submit" class="link-button">Quitter</button>
+                <button type="submit" class="btn-logout" title="Se déconnecter" aria-label="Se déconnecter">
+                    {% include "components/_icon.html" with name="logout" %}
+                </button>
             </form>
         </div>
     </aside>
@@ -111,21 +150,39 @@
             </button>
             <a href="{% url 'dashboard' %}" class="brand brand-mobile">{% include "partials/logo.html" %}<span class="brand-nom">SmartProjects</span></a>
         </header>
+{% else %}
+{# Visiteur non connecté (accueil, connexion, inscription) : mêmes blocs, sans barre latérale #}
+<header class="public-header">
+    <a class="brand" href="{% url 'utilisateur:accueil' %}">
+        {% include "partials/logo.html" %}
+        SmartProjects
+    </a>
+    <nav class="public-nav">
+        <a class="btn btn-sm" href="{% url 'utilisateur:login' %}">Connexion</a>
+        <a class="btn btn-primary btn-sm" href="{% url 'utilisateur:inscription' %}">Créer un compte</a>
+    </nav>
+</header>
+<div class="app-main">
+{% endif %}
 
-        <main class="main" id="contenu" tabindex="-1">
+
+        <main class="main{% if ns == 'utilisateur' or ns == 'abonnement' %} ext{% endif %}{% if not user.is_authenticated %} public-main{% endif %}" id="contenu" tabindex="-1">
             {% block breadcrumb %}{% endblock %}
+
+            {% if projet.pk and onglet and onglet in "apercu chat besoins diagrammes estimation" %}{% include "partials/projet_etapes.html" %}{% endif %}
 
             {# Messages flash envoyés par les vues (messages.success(...)). Le JavaScript les transforme en toasts ; sans JS ils restent visibles. #}
             {% if messages %}
             <ul class="flash-list" id="flash-messages" role="status">
-                {% for message in messages %}<li data-niveau="{{ message.tags }}">{{ message }}</li>{% endfor %}
+                {% for message in messages %}<li class="flash flash-{{ message.tags }}" data-niveau="{{ message.tags }}">{{ message }}</li>{% endfor %}
             </ul>
             {% endif %}
 
             {% block content %}{% endblock %}
         </main>
     </div>
-</div>
+{% if user.is_authenticated %}</div>{% endif %}
+{% endwith %}
 
 {# Fenêtre de confirmation réutilisable (window.confirmer) et conteneur de toasts (window.notifier) #}
 <dialog class="modale" id="modale-confirmation" aria-labelledby="modale-titre" aria-describedby="modale-texte">
@@ -142,6 +199,33 @@
 </dialog>
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 {% endblock %}
+
+{% if user.is_authenticated %}
+{# [integration] Liens de suppression de l'équipe (<a href=... data-confirm=...>) : même fenêtre de confirmation que le reste du site, puis POST vers le lien #}
+<form method="post" id="form-confirmation-lien" hidden>{% csrf_token %}</form>
+<script>
+    document.addEventListener("click", function (evenement) {
+        const lien = evenement.target.closest("a[data-confirm]:not([data-supprimer])");
+        if (!lien || !window.confirmer) return;
+        evenement.preventDefault();
+        window.confirmer({ titre: lien.dataset.confirmTitre || "Confirmer la suppression", texte: lien.dataset.confirm, bouton: "Oui, supprimer" }).then(function (oui) {
+            if (!oui) return;
+            const f = document.getElementById("form-confirmation-lien");
+            f.action = lien.href; f.submit();
+        });
+    });
+</script>
+{% endif %}
+
+{% if user.is_authenticated %}
+<script>
+    // Si le navigateur ré-affiche la page depuis sa mémoire (flèche « retour »), on la recharge :
+    // après une déconnexion, le serveur renvoie alors vers la page de connexion.
+    window.addEventListener("pageshow", function (evenement) {
+        if (evenement.persisted) window.location.reload();
+    });
+</script>
+{% endif %}
 
 {% palette_commandes as palette %}{{ palette|json_script:"palette-donnees" }}
 <script src="{% static 'js/app.js' %}" defer></script>

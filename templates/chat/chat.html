@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load static ui %}
 {% block title %}Chat · {{ projet.nom }}{% endblock %}
 
 {# Page Chat : Ctrl+K et « / » ne capturent pas la saisie #}
@@ -15,8 +15,9 @@
             {% for m in liste_messages %}
                 <div class="msg msg-{{ m.role }}">
                     <div class="msg-meta">
-                        {% if m.role == "user" %}vous{% else %}analyste{% if m.modele %} · {{ m.modele }}{% endif %}{% endif %}
+                        {% if m.role == "user" %}vous{% if m.dicte %} · <span class="msg-dicte" title="Message dicté au micro">{% icone "mic" 12 %} dicté</span>{% endif %}{% else %}analyste{% if m.modele %} · {{ m.modele }}{% endif %}{% endif %}
                         · {{ m.created_at|time:"H:i" }}
+                        {% if m.meta %}<span class="msg-etat {% if m.meta.pret %}est-pret{% else %}est-incomplet{% endif %}">{% if m.meta.pret %}prêt à générer{% else %}précisions nécessaires{% endif %}</span>{% endif %}
                     </div>
                     {# linebreaksbr n'est pas utile ici : white-space: pre-wrap garde les retours à la ligne #}
                     <div class="msg-body">{{ m.contenu }}</div>
@@ -32,11 +33,26 @@
 
         <form method="post" class="chat-form" id="chat-form">
             {% csrf_token %}
+            <input type="hidden" name="dicte" id="chat-dicte" value="0">
+            <button type="button" class="btn btn-icone dictee-bouton" id="dictee-bouton" hidden
+                    data-url="{% url 'transcrire' projet.pk %}" aria-pressed="false"
+                    title="Dicter votre message (Ctrl + Maj + Espace)" aria-label="Dicter votre message au micro">
+                <span class="dictee-icone-micro">{% icone "mic" 18 %}</span><span class="dictee-icone-stop" hidden>{% icone "square" 14 %}</span>
+            </button>
             <textarea name="contenu" id="chat-input" rows="1" required
-                      placeholder="Ex : Une application pour gérer les emprunts d'une bibliothèque universitaire…"></textarea>
+                      placeholder="Écrivez ou dictez votre projet…"></textarea>
             <button type="submit" class="btn btn-primary" id="chat-send">{% icone "etincelle" 15 %} Envoyer</button>
         </form>
-        <div class="chat-hint">Entrée pour envoyer · Maj + Entrée pour aller à la ligne</div>
+        {# Barre affichée pendant la dictée : niveau du micro, durée, Annuler / Terminer #}
+        <div class="dictee-etat" id="dictee-etat" hidden aria-live="polite">
+            <span class="dictee-point" aria-hidden="true"></span>
+            <span class="dictee-niveau" id="dictee-niveau" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="dictee-texte" id="dictee-texte">Écoute… parlez naturellement</span>
+            <span class="dictee-duree" id="dictee-duree">0:00</span>
+            <button type="button" class="btn btn-sm btn-ghost" id="dictee-annuler">Annuler</button>
+            <button type="button" class="btn btn-sm btn-primary" id="dictee-terminer">{% icone "check" 14 %} Terminer</button>
+        </div>
+        <div class="chat-hint" id="chat-hint">Entrée pour envoyer · Maj + Entrée pour aller à la ligne · {% icone "mic" 12 %} pour dicter</div>
     </section>
 
     <aside style="display: flex; flex-direction: column; gap: 14px;" aria-label="Génération et conseils">
@@ -50,9 +66,14 @@
                     <li>le diagramme de cas d'utilisation</li>
                     <li>le diagramme de classes</li>
                 </ul>
+                {% if etat_description.pret %}
+                <p class="etat-description est-pret">{% icone "check" 14 %} Description suffisante : vous pouvez générer.</p>
+                {% elif etat_description %}
+                <p class="etat-description">Encore quelques précisions et la description sera complète.</p>
+                {% endif %}
                 <form method="post" action="{% url 'generer' projet.pk %}" id="generer-form">
                     {% csrf_token %}
-                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"
+                    <button type="submit" class="btn btn-primary{% if etat_description.pret %} btn-pret{% endif %}" style="width: 100%; justify-content: center;"
                             {% if not liste_messages %}disabled title="Écrivez d'abord un message"{% endif %}>
                         {% if nb_besoins or nb_diagrammes %}Régénérer{% else %}Générer{% endif %}
                     </button>
@@ -77,12 +98,13 @@
         <div class="card aside-card">
             <div class="card-body">
                 <h3>Pour une bonne analyse, précisez</h3>
-                <ul class="checklist">
-                    <li>l'objectif du projet</li>
-                    <li>les types d'utilisateurs (acteurs)</li>
-                    <li>les actions de chaque acteur</li>
-                    <li>les données manipulées</li>
-                    <li>les contraintes (sécurité, délais, appareils…)</li>
+                {# Cochée en direct à partir de la dernière évaluation de l'assistant #}
+                <ul class="checklist{% if etat_description %} checklist-suivie{% endif %}">
+                    <li{% if etat_description.couverture.objectif %} class="est-ok"{% endif %}>l'objectif du projet</li>
+                    <li{% if etat_description.couverture.acteurs %} class="est-ok"{% endif %}>les types d'utilisateurs (acteurs)</li>
+                    <li{% if etat_description.couverture.fonctionnalites %} class="est-ok"{% endif %}>les actions de chaque acteur</li>
+                    <li{% if etat_description.couverture.donnees %} class="est-ok"{% endif %}>les données manipulées</li>
+                    <li{% if etat_description.couverture.contraintes %} class="est-ok"{% endif %}>les contraintes (sécurité, délais, appareils…) <span class="muted">· facultatif</span></li>
                 </ul>
             </div>
         </div>
@@ -100,6 +122,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{% static 'js/dictee.js' %}" defer></script>
 <script>
     // Petit JavaScript pour le confort d'utilisation du chat
     const zone = document.getElementById("messages");
@@ -114,7 +137,7 @@
     champ.addEventListener("keydown", function (e) {
         if (e.key === "Enter" && !e.shiftKey) {
             e.preventDefault();
-            if (champ.value.trim()) formulaire.requestSubmit();
+            if (champ.value.trim() && !champ.readOnly) formulaire.requestSubmit();   // pas pendant une dictée
         }
     });
 
@@ -140,7 +163,7 @@
         if (intro) intro.remove();
         const bulle = document.createElement("div");
         bulle.className = "msg msg-user";
-        bulle.innerHTML = '<div class="msg-meta">vous</div><div class="msg-body"></div>';
+        bulle.innerHTML = '<div class="msg-meta">vous' + (document.getElementById("chat-dicte").value === "1" ? " · dicté" : "") + '</div><div class="msg-body"></div>';
         bulle.querySelector(".msg-body").textContent = champ.value;   // textContent : pas d'injection HTML
         const attenteIA = document.createElement("div");
         attenteIA.className = "msg msg-assistant";

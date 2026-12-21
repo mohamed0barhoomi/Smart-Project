@@ -3,15 +3,20 @@ from django.contrib import messages
 from django.db.models import Count, Q
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import JsonResponse
+from django.shortcuts import redirect, render
 from django.urls import reverse, reverse_lazy
 from django.views import View
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView, UpdateView
+
+from AbonnementsApp.essai import etat_essai
+from Estimation_App.models import Estimation
 
 from Besoin_App.filtres import BesoinFiltreDatesForm, filtrer_besoins
 from Besoin_App.models import Besoin
 from Diagramme_App.models import Diagramme
 
 from . import apercu
+from .etapes import etape_suivante, etapes_projet
 from .filtres import FragmentMixin, PaginationTolerante, SuppressionAjaxMixin, TiroirFormMixin, construire_chips, est_fragment, paginer
 from .filtres_projet import ProjetFiltreForm, filtrer_projets
 from .forms import ProjetForm
@@ -68,6 +73,8 @@ class ProjetDetailView(MesProjetsMixin, DetailView):
         context = super().get_context_data(**kwargs)
         projet = self.object
         context.update(apercu.calculer(projet))
+        # None si l'IA n'a pas encore produit d'estimation pour ce projet (Estimation_App)
+        context["estimation"] = Estimation.objects.filter(projet=projet, etat="terminee").first()   # la plus récente
         context["onglet"] = "apercu"
         return context
 
@@ -90,6 +97,18 @@ class ProjetCreateView(TiroirFormMixin, LoginRequiredMixin, ProjetFormMixin, Cre
     libelle_envoi = "Créer et ouvrir le chat"
 
     model = Projet
+
+    def dispatch(self, request, *args, **kwargs):
+        # Essai gratuit : au-delà de 5 projets sans abonnement payé, on propose l'offre Pro
+        if request.user.is_authenticated:
+            essai = etat_essai(request.user)
+            if essai["atteinte"]:
+                if est_fragment(request):
+                    return render(request, "abonnement/_limite_essai.html", {"essai": essai})
+                messages.warning(request, f"Vous avez utilisé vos {essai['limite']} projets gratuits. "
+                                          "Passez à l'offre Pro pour créer des projets illimités.")
+                return redirect("abonnement:offres")
+        return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         # Le propriétaire n'est pas dans le formulaire : on le remplit ici.
@@ -138,9 +157,15 @@ class DashboardView(LoginRequiredMixin, TemplateView):
             "bf": repartition.get("F", 0),
             "bnf": repartition.get("NF", 0),
         }
-        context["projets_recents"] = projets.annotate(
+        recents = list(projets.annotate(
             nb_besoins=Count("besoins", distinct=True), nb_diagrammes=Count("diagrammes", distinct=True),
-        ).order_by("-updated_at")[:5]
+        ).order_by("-updated_at")[:6])
+        # Étapes de chaque projet (barres de progression) ; le plus récent alimente le bloc « Reprendre »
+        for p in recents:
+            p.etapes = etapes_projet(p)
+            p.suivante = etape_suivante(p.etapes)
+        context["projets_recents"] = recents
+        context["reprendre"] = recents[0] if recents else None
         # Répartition des BNF par catégorie (barres du tableau de bord)
         libelles = dict(Besoin.CATEGORIE_CHOICES)
         cats = (besoins.filter(type_besoin="NF").exclude(categorie="").values_list("categorie")

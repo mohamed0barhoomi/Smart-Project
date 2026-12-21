@@ -1,0 +1,20 @@
+{% load ui %}
+{# Onglets d'étapes du projet : Aperçu puis 1 Description → 2 Besoins → 3 Diagrammes → 4 Estimation → 5 Scrum #}
+{% etapes_projet projet as etapes %}
+<nav class="projet-etapes" aria-label="Étapes du projet {{ projet.nom }}">
+    <a href="{% url 'projet_detail' projet.pk %}" class="projet-etapes-nom" title="Aperçu du projet">
+        {% icone "folder" 16 %}<span>{{ projet.nom|truncatechars:38 }}</span>
+    </a>
+    <ol class="projet-etapes-liste">
+        <li><a href="{% url 'projet_detail' projet.pk %}" class="etape etape-apercu" {% if onglet == 'apercu' %}aria-current="page"{% endif %}>{% icone "apercu" 16 %}<span>Aperçu</span></a></li>
+        {% for e in etapes %}
+        <li>
+            <a href="{{ e.url }}" class="etape{% if e.fait %} est-faite{% endif %}" {% if e.code == onglet %}aria-current="page"{% endif %}>
+                <span class="etape-num" aria-hidden="true">{% if e.fait %}{% icone "check" 13 %}{% else %}{{ e.numero }}{% endif %}</span>
+                <span>{{ e.libelle }}</span>{% if e.nombre %}<span class="count">{{ e.nombre }}</span>{% endif %}
+                {% if e.fait %}<span class="sr-only">(étape faite)</span>{% endif %}
+            </a>
+        </li>
+        {% endfor %}
+    </ol>
+</nav>

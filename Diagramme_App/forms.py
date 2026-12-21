@@ -17,6 +17,7 @@ class DiagrammeForm(forms.ModelForm):
         widgets = {
             # id="editeur" : utilisé par le petit script d'aperçu en direct dans le template
             "code_plantuml": forms.Textarea(attrs={"rows": 18, "id": "editeur", "spellcheck": "false"}),
+            "titre": forms.TextInput(attrs={"placeholder": "Diagramme sans titre"}),
         }
 
     def __init__(self, *args, **kwargs):
