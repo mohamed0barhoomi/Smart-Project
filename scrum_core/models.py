@@ -1,7 +1,77 @@
+import re
+
 from django.db import models
 from django.conf import settings
 from django.utils import timezone
 from django.core.exceptions import ValidationError
+
+
+
+# ---------------------------------------------------------------------------
+# Règles des user stories (format « En tant que … je veux … afin de … »)
+# ---------------------------------------------------------------------------
+FIBONACCI = [1, 2, 3, 5, 8, 13, 21]          # 0 = pas encore estimée
+POINTS_VALIDES = [0] + FIBONACCI
+POINTS_A_DECOUPER = 13                        # au-delà : story trop grosse pour un sprint (INVEST « Small »)
+
+# Priorité métier : score 1-100, affiché par niveau (même vocabulaire que les besoins du projet)
+PRIORITES = [(100, "Critique"), (75, "Haute"), (50, "Moyenne"), (25, "Basse")]
+
+
+def libelle_priorite(score):
+    for seuil, libelle in PRIORITES:
+        if (score or 0) >= seuil:
+            return libelle
+    return "Basse"
+
+
+_PREFIXES = {
+    "persona": r"^\s*(en\s+tant\s+qu[e'’]\s*|as\s+an?\s+)",
+    "action": r"^\s*(je\s+veux\s+(pouvoir\s+)?|j[e']\s*souhaite\s+|i\s+want\s+to\s+)",
+    "benefit": r"^\s*(afin\s+(de|d['’])\s*|pour\s+(que\s+)?|so\s+that\s+)",
+}
+
+
+def nettoyer_recit(champ, texte):
+    """Retire « En tant que », « je veux », « afin de » saisis par l'utilisateur (ils sont ajoutés à l'affichage)."""
+    texte = re.sub(r"\s+", " ", (texte or "")).strip()
+    texte = re.sub(_PREFIXES[champ], "", texte, flags=re.IGNORECASE).strip()
+    texte = texte.rstrip(" .;,")
+    return texte
+
+
+def _elision(mot_court, suite):
+    """« que » + « étudiant » -> « qu'étudiant » ; « de » + « accéder » -> « d'accéder »."""
+    if suite[:1].lower() in "aeiouyéèêàâîïôûh" and suite[:1]:
+        return mot_court[:-1] + "'" + suite
+    return f"{mot_court} {suite}"
+
+
+def compter_criteres(texte):
+    """Nombre de critères : chaque scénario « Étant donné … » + chaque règle « - … » (hors lignes Quand/Alors/Et)."""
+    lignes = [l.strip() for l in (texte or "").splitlines() if l.strip()]
+    if not lignes:
+        return 0
+    suite = re.compile(r"^(quand|alors|et|mais|when|then|and|but)\b", re.I)
+    scenarios = puces = 0
+    for l in lignes:
+        corps = re.sub(r"^(-|\*|•|\d+[.)])\s*", "", l)
+        if re.match(r"^(étant donné|etant donne|given|scénario|scenario)\b", corps, re.I):
+            scenarios += 1
+        elif re.match(r"^(-|\*|•|\d+[.)])\s+", l) and not suite.match(corps):
+            puces += 1
+    return (scenarios + puces) or 1
+
+
+def code_suivant(codes, prefixe):
+    """Prochain numéro libre après le plus grand code existant (« BU-7 » -> 8), même après des suppressions."""
+    plus_grand = 0
+    motif = re.compile(rf"^{re.escape(prefixe)}(\d+)$")
+    for code in codes:
+        m = motif.match(code or "")
+        if m:
+            plus_grand = max(plus_grand, int(m.group(1)))
+    return f"{prefixe}{plus_grand + 1}"
 
 
 class ScrumRole(models.TextChoices):
@@ -62,7 +132,7 @@ class Project(models.Model):
     description = models.TextField(blank=True)
     client_name = models.CharField(max_length=150, blank=True, default="Client SMART_PROJECT")
     status = models.CharField(max_length=20, choices=ProjectStatus.choices, default=ProjectStatus.ACTIVE)
-    start_date = models.DateField(default=timezone.now)
+    start_date = models.DateField(default=timezone.localdate)   # une date (et non un datetime) : sinon l’API plante à la création
     end_date = models.DateField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -131,28 +201,18 @@ class Sprint(models.Model):
 
     @property
     def total_points(self):
+        """Engagement du sprint : somme des points de ses stories (0 si le sprint est vide)."""
         story_pts = sum(s.story_points for s in self.stories.all())
-        return story_pts or self.velocity_planned or 35
+        if self.status == SprintStatus.COMPLETED and not story_pts:
+            return self.velocity_planned
+        return story_pts
 
     @property
     def completed_points(self):
-        tot = self.total_points
-        stories = list(self.stories.all())
-        story_earned = 0
-        for s in stories:
-            if s.status == StoryStatus.DONE:
-                story_earned += s.story_points
-            else:
-                t_all = s.tasks.count()
-                if t_all > 0:
-                    t_done = s.tasks.filter(status=TaskStatus.DONE).count()
-                    story_earned += round(s.story_points * (t_done / t_all))
-
-        last_snap = self.daily_snapshots.order_by('day_number').last()
-        if last_snap and last_snap.day_number > 0:
-            snap_burned = max(0, min(tot, tot - last_snap.remaining_points))
-            return max(story_earned, snap_burned)
-        return min(tot, story_earned)
+        """Points livrés : uniquement les stories terminées (une story à moitié faite ne compte pas en Scrum)."""
+        if self.status == SprintStatus.COMPLETED:
+            return self.velocity_achieved
+        return sum(s.story_points for s in self.stories.all() if s.status == StoryStatus.DONE)
 
     @property
     def progress_percentage(self):
@@ -189,9 +249,11 @@ class Sprint(models.Model):
         self.save()
 
     def close(self):
-        """Clôturer le sprint et calculer la vélocité réalisée."""
+        """Clôturer le sprint : vélocité = points des stories terminées ; le reste retourne au backlog."""
+        self.velocity_achieved = sum(s.story_points for s in self.stories.all() if s.status == StoryStatus.DONE)
+        if not self.velocity_planned:
+            self.velocity_planned = sum(s.story_points for s in self.stories.all())
         self.status = SprintStatus.COMPLETED
-        self.velocity_achieved = self.completed_points
         self.save()
         # Option Scrum moderne : reporter les stories non finies vers le backlog
         unfinished = self.stories.exclude(status=StoryStatus.DONE)
@@ -201,17 +263,48 @@ class Sprint(models.Model):
             story.save()
 
 
+class Epic(models.Model):
+    """Regroupe des user stories autour d'un même objectif métier (ex. « Réservations »)."""
+    COULEURS = ["#2f6bd8", "#12805c", "#b7791f", "#7a5af8", "#c4372f", "#0e7490", "#be185d", "#475467"]
+
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name='epics')
+    code = models.CharField(max_length=20, blank=True)
+    title = models.CharField(max_length=150)
+    description = models.TextField(blank=True)
+    color = models.CharField(max_length=9, blank=True)
+    order = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['order', 'created_at']
+        verbose_name = "Epic"
+        verbose_name_plural = "Epics"
+
+    def __str__(self):
+        return f"{self.code}: {self.title}"
+
+    def save(self, *args, **kwargs):
+        if not self.code:
+            self.code = code_suivant(Epic.objects.filter(project=self.project).values_list('code', flat=True),
+                                     f"{self.project.key}-E")
+        if not self.color:
+            self.color = self.COULEURS[Epic.objects.filter(project=self.project).count() % len(self.COULEURS)]
+        super().save(*args, **kwargs)
+
+
 class UserStory(models.Model):
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name='stories')
     sprint = models.ForeignKey(Sprint, on_delete=models.SET_NULL, null=True, blank=True, related_name='stories')
+    epic = models.ForeignKey(Epic, on_delete=models.SET_NULL, null=True, blank=True, related_name='stories')
     code = models.CharField(max_length=20, blank=True, unique=True)
     title = models.CharField(max_length=200)
-    persona = models.CharField(max_length=80, default="En tant qu'utilisateur")
+    persona = models.CharField(max_length=80, default="utilisateur", help_text="Rôle, sans « En tant que » (ex. étudiant)")
     action = models.TextField(help_text="Je veux...")
     benefit = models.TextField(help_text="Afin de...")
-    acceptance_criteria = models.TextField(blank=True, help_text="Critères d'acceptation / Scénarios de test")
-    priority = models.PositiveIntegerField(default=50, help_text="Score de priorité (ex: 10 à 150)")
-    story_points = models.PositiveIntegerField(default=3, help_text="Points d'effort Fibonacci (1, 2, 3, 5, 8, 13, 21)")
+    acceptance_criteria = models.TextField(blank=True, help_text="Critères d'acceptation (Étant donné / Quand / Alors)")
+    notes = models.TextField(blank=True, help_text="Notes techniques, maquettes, dépendances")
+    priority = models.PositiveIntegerField(default=50, help_text="Score de priorité métier de 1 à 100")
+    story_points = models.PositiveIntegerField(default=0, help_text="Points Fibonacci (0 = pas encore estimée)")
     status = models.CharField(max_length=20, choices=StoryStatus.choices, default=StoryStatus.BACKLOG)
     order = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -227,10 +320,48 @@ class UserStory(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.code:
-            # Génération automatique du code ticket format Jira (ex: SP-1, SP-2)
-            last_id = UserStory.objects.filter(project=self.project).count() + 1
-            self.code = f"{self.project.key}-{last_id}"
+            # Code ticket façon Jira (BU-1, BU-2…) : toujours après le plus grand numéro, même après une suppression
+            self.code = code_suivant(UserStory.objects.filter(project=self.project).values_list('code', flat=True),
+                                     f"{self.project.key}-")
+            while UserStory.objects.filter(code=self.code).exists():   # clé de projet réutilisée après suppression
+                self.code = code_suivant([self.code], f"{self.project.key}-")
         super().save(*args, **kwargs)
+
+    # --- Présentation et qualité -----------------------------------------------------------
+    @property
+    def narrative(self):
+        """La phrase complète : « En tant qu'étudiant, je veux …, afin de …. »"""
+        role = self.persona or "utilisateur"
+        phrase = f"En tant {_elision('que', role)}, je veux {self.action}"
+        if self.benefit:
+            phrase += f" {_elision('afin de', self.benefit)}"
+        return phrase + "."
+
+    @property
+    def priority_label(self):
+        return libelle_priorite(self.priority)
+
+    @property
+    def criteria_count(self):
+        return compter_criteres(self.acceptance_criteria)
+
+    @property
+    def ready_missing(self):
+        """Ce qui manque pour respecter la Definition of Ready (story prête à entrer en sprint)."""
+        manque = []
+        if not (self.persona and self.action and self.benefit):
+            manque.append("compléter le récit (rôle, besoin, bénéfice)")
+        if not self.criteria_count:
+            manque.append("ajouter des critères d'acceptation")
+        if not self.story_points:
+            manque.append("estimer la story (Planning Poker)")
+        elif self.story_points > POINTS_A_DECOUPER:
+            manque.append("découper la story (plus de 13 points)")
+        return manque
+
+    @property
+    def is_ready(self):
+        return not self.ready_missing
 
     @property
     def total_tasks(self):
@@ -265,8 +396,8 @@ class Task(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.code:
-            t_count = Task.objects.filter(story=self.story).count() + 1
-            self.code = f"{self.story.code}-T{t_count}"
+            self.code = code_suivant(Task.objects.filter(story=self.story).values_list('code', flat=True),
+                                     f"{self.story.code}-T")
         super().save(*args, **kwargs)
 
 
@@ -326,6 +457,8 @@ class PlanningPokerVote(models.Model):
     Vote individuel d'un membre de l'équipe (humain ou Bot IA) sur une User Story.
     """
     session = models.ForeignKey(PlanningPokerSession, on_delete=models.CASCADE, related_name='votes')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True,
+                             related_name='poker_votes')
     voter_name = models.CharField(max_length=100)
     role = models.CharField(max_length=60)
     initials = models.CharField(max_length=5, default="DEV")

@@ -78,6 +78,9 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
+        # Plusieurs requêtes simultanées (tableau Scrum, chat…) : on attend le verrou au lieu d'échouer
+        # (« database is locked ») et les transactions réservent l'écriture dès le début.
+        "OPTIONS": {"timeout": 20, "transaction_mode": "IMMEDIATE"},
     }
 }
 
@@ -172,12 +175,18 @@ GROQ_REASONING_EFFORT = os.getenv("GROQ_REASONING_EFFORT", "low")
 # ---------------------------------------------------------------------------
 # Module Gestion de Projets Scrum (Django REST Framework & CORS)
 # ---------------------------------------------------------------------------
-CORS_ALLOW_ALL_ORIGINS = True
+# L'interface Scrum est servie par Django lui-même (même origine) : aucune origine externe n'est autorisée par défaut.
+# Pour un front séparé, listez ses adresses dans .env : CORS_ALLOWED_ORIGINS=http://localhost:5173
+CORS_ALLOWED_ORIGINS = [o.strip() for o in os.getenv("CORS_ALLOWED_ORIGINS", "").split(",") if o.strip()]
 CORS_ALLOW_CREDENTIALS = True
 
 REST_FRAMEWORK = {
+    # API réservée aux utilisateurs connectés ; chacun ne voit que les projets Scrum dont il est membre
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+    ],
     "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.AllowAny",
+        "rest_framework.permissions.IsAuthenticated",
     ],
     "DEFAULT_PAGINATION_CLASS": None,
 }

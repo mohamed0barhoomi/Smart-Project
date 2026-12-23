@@ -613,44 +613,54 @@
       </div>
     </section>
 
-    <section id="view-stories" class="hidden space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#e3e6eb]">
-        <div class="flex items-center gap-3">
-          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#b7791f] to-[#f5b545] text-white grid place-items-center shadow-xs"><i data-lucide="layers" class="w-4 h-4"></i></span>
-          <h2 class="text-base font-bold text-[#0f172a]">Product Backlog</h2>
+    <section id="view-stories" class="hidden space-y-4">
+      <div class="us-barre">
+        <div>
+          <h2>Product Backlog</h2>
+          <div class="us-resume" id="us-resume">—</div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <input type="text" id="stories-search-input" oninput="filterStoriesTable()" placeholder="Filtrer..." class="bg-[#f5f6f8] border border-[#d0d5dd] rounded-xl px-3 py-1.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#2f6bd8] w-48">
-          <button onclick="openCreateStoryModal()" data-rbac="PO" class="px-4 py-2 rounded-xl bg-[#2f6bd8] text-white text-xs font-semibold hover:bg-[#2459bd] transition-all flex items-center gap-1.5 shadow-xs">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Nouvelle User Story</span>
+        <div class="us-actions">
+          <button type="button" class="us-btn us-btn-ia" onclick="openImportModal()" data-rbac="PO" title="Rédiger les user stories à partir des besoins d'un de vos projets">
+            <i data-lucide="sparkles"></i><span>Générer depuis les besoins</span>
           </button>
-          <button onclick="switchTab('tasks')" class="px-3.5 py-2 rounded-xl bg-[#111a2c] text-white text-xs font-semibold hover:bg-[#1a2539] transition-all flex items-center gap-1.5">
-            <span>Tâches & Kanban</span>
-            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#ff7b72]"></i>
+          <button type="button" class="us-btn" onclick="openEpicModal()" data-rbac="PO">
+            <i data-lucide="folder-kanban"></i><span>Nouvelle epic</span>
+          </button>
+          <button type="button" class="us-btn us-btn-primaire" onclick="openCreateStoryModal()" data-rbac="PO">
+            <i data-lucide="plus"></i><span>Nouvelle user story</span>
           </button>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-[#e3e6eb] overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-[#f5f6f8] border-b border-[#e3e6eb] text-[#475467] font-semibold uppercase text-[11px] tracking-wider">
-                <th class="p-3.5">Ticket</th>
-                <th class="p-3.5">Récit Utilisateur & Critères</th>
-                <th class="p-3.5">Sprint</th>
-                <th class="p-3.5 text-center">Complexité</th>
-                <th class="p-3.5 text-center">Priorité</th>
-                <th class="p-3.5">Statut</th>
-                <th class="p-3.5">Sous-tâches</th>
-                <th class="p-3.5 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="stories-table-body" class="divide-y divide-[#e3e6eb]"></tbody>
-          </table>
-        </div>
+      <div id="us-epics" class="us-epics" aria-label="Epics du projet"></div>
+
+      <div class="us-filtres" role="search">
+        <label class="us-recherche">
+          <i data-lucide="search"></i>
+          <input type="search" id="stories-search-input" oninput="filterStoriesTable()" placeholder="Rechercher (titre, code, rôle, critère…)" aria-label="Rechercher une user story">
+        </label>
+        <select id="us-filtre-etat" onchange="filterStoriesTable()" aria-label="Filtrer par état">
+          <option value="">Tous les états</option>
+          <option value="backlog">À planifier (backlog)</option>
+          <option value="sprint">Dans un sprint</option>
+          <option value="DONE">Terminées</option>
+        </select>
+        <select id="us-filtre-pret" onchange="filterStoriesTable()" aria-label="Filtrer par Definition of Ready">
+          <option value="">Prêtes ou non</option>
+          <option value="oui">Prêtes pour un sprint</option>
+          <option value="non">À compléter</option>
+        </select>
+        <select id="us-filtre-prio" onchange="filterStoriesTable()" aria-label="Filtrer par priorité">
+          <option value="">Toutes priorités</option>
+          <option value="Critique">Critique</option>
+          <option value="Haute">Haute</option>
+          <option value="Moyenne">Moyenne</option>
+          <option value="Basse">Basse</option>
+        </select>
+        <button type="button" class="us-raz hidden" id="us-raz" onclick="resetStoryFilters()">Effacer les filtres</button>
       </div>
+
+      <div class="us-liste" id="stories-list" aria-live="polite"></div>
 
       <div id="section-poker" class="space-y-4 pt-2">
         <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#e3e6eb]">
@@ -695,7 +705,7 @@
             <div class="pt-3 border-t border-[#e3e6eb] space-y-2">
               <button onclick="simulateTeamPokerVotes()" class="w-full py-2.5 px-4 rounded-xl bg-[#eef4fd] hover:bg-[#dce8fb] text-[#2459bd] text-xs font-semibold flex items-center justify-center gap-2 transition-all">
                 <i data-lucide="users" class="w-4 h-4"></i>
-                <span>Simuler les votes</span>
+                <span title="Pour une démo ou une équipe absente : remplit les votes manquants">Simuler les votes manquants</span>
               </button>
               <button onclick="revealPokerCards()" class="w-full py-2.5 px-4 rounded-xl bg-[#7a5af8] hover:bg-[#2459bd] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all">
                 <i data-lucide="eye" class="w-4 h-4"></i>
@@ -1037,82 +1047,196 @@
     </div>
   </div>
 
-  <div id="modal-story" class="fixed inset-0 z-50 bg-[#0b1220]/50 backdrop-blur-xs flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-[#e3e6eb] max-h-[92vh] overflow-y-auto custom-scroll">
-      <div class="flex justify-between items-center pb-3 border-b border-[#e3e6eb]">
-        <h3 class="font-bold text-base text-[#0f172a]" id="modal-story-title">Nouvelle User Story</h3>
-        <button onclick="closeModal('modal-story')" class="text-[#64748b] hover:text-[#0f172a]">✕</button>
+  <div id="modal-story" class="us-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-story-title" onmousedown="if (event.target === this) closeStoryModal()">
+    <form class="us-boite" id="story-form" onsubmit="handleStorySubmit(event)" novalidate>
+      <div class="us-boite-tete">
+        <div>
+          <h3 id="modal-story-title">Nouvelle user story</h3>
+          <div class="us-sous-titre" id="modal-story-sous-titre">Décrivez le besoin du point de vue de l'utilisateur.</div>
+        </div>
+        <button type="button" class="us-icone" onclick="closeStoryModal()" aria-label="Fermer"><i data-lucide="x"></i></button>
       </div>
-      <form onsubmit="handleStorySubmit(event)" class="mt-4 space-y-3.5 text-xs">
+      <div class="us-boite-corps">
         <input type="hidden" id="story-id">
-        <div class="grid grid-cols-2 gap-3">
+        <div class="us-erreur-globale" id="story-erreur" role="alert"></div>
+        <div class="us-grille">
           <div>
-            <label class="block font-semibold text-[#334155] mb-1">Projet *</label>
-            <select id="story-project" onchange="populateSprintSelect('story-sprint', null, this.value)" required class="w-full border border-[#d0d5dd] rounded-xl p-2.5 font-medium"></select>
+            <div class="us-deux">
+              <div class="us-champ" data-champ="project">
+                <label for="story-project">Projet</label>
+                <select id="story-project" required onchange="onStoryProjectChange()"></select>
+                <div class="us-msg-erreur"></div>
+              </div>
+              <div class="us-champ" data-champ="epic">
+                <label for="story-epic">Epic</label>
+                <select id="story-epic" onchange="if (this.value === '__new') { this.value=''; openEpicModal(null, true); }"></select>
+                <div class="us-msg-erreur"></div>
+              </div>
+            </div>
+
+            <div class="us-champ" data-champ="title">
+              <label for="story-title">Titre <span class="us-aide" style="display:inline">— court, verbe à l'infinitif</span></label>
+              <input type="text" id="story-title" maxlength="200" placeholder="Ex. Réserver un exemplaire" oninput="updateStoryPreview()" autocomplete="off">
+              <div class="us-msg-erreur"></div>
+            </div>
+
+            <div class="us-recit-bloc">
+              <div class="us-champ" data-champ="persona">
+                <div class="us-prefixe"><span>En tant que</span>
+                  <div><input type="text" id="story-persona" list="story-personas" maxlength="80" placeholder="rôle précis : étudiant, bibliothécaire…" oninput="updateStoryPreview()" autocomplete="off" aria-label="En tant que (rôle)">
+                  <datalist id="story-personas"></datalist><div class="us-msg-erreur"></div></div>
+                </div>
+              </div>
+              <div class="us-champ" data-champ="action">
+                <div class="us-prefixe"><span>je veux</span>
+                  <div><textarea id="story-action" rows="2" placeholder="ce que l'utilisateur veut pouvoir faire" oninput="updateStoryPreview()" aria-label="Je veux (besoin)"></textarea><div class="us-msg-erreur"></div></div>
+                </div>
+              </div>
+              <div class="us-champ" data-champ="benefit">
+                <div class="us-prefixe"><span>afin de</span>
+                  <div><textarea id="story-benefit" rows="2" placeholder="la valeur obtenue (pourquoi c'est utile)" oninput="updateStoryPreview()" aria-label="Afin de (bénéfice)"></textarea><div class="us-msg-erreur"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="us-champ" data-champ="acceptance_criteria">
+              <label for="story-criteria">Critères d'acceptation</label>
+              <textarea id="story-criteria" rows="5" oninput="updateStoryPreview()" placeholder="Étant donné un exemplaire disponible&#10;Quand je le réserve&#10;Alors il est bloqué 48 h à mon nom"></textarea>
+              <div class="us-criteres-outils">
+                <button type="button" class="us-btn" onclick="insertCriteria('gherkin')"><i data-lucide="list-checks"></i>Scénario Étant donné / Quand / Alors</button>
+                <button type="button" class="us-btn" onclick="insertCriteria('regle')"><i data-lucide="plus"></i>Règle simple</button>
+                <button type="button" class="us-btn" onclick="insertCriteria('erreur')"><i data-lucide="triangle-alert"></i>Cas d'erreur</button>
+              </div>
+              <div class="us-aide">Un scénario par bloc, ou une règle par ligne commençant par « - ». Chaque critère doit pouvoir être testé.</div>
+              <div class="us-msg-erreur"></div>
+            </div>
+
+            <div>
+              <div class="us-champ" data-champ="story_points">
+                <span class="us-etiquette" id="lbl-points">Estimation (points)</span>
+                <div class="us-segment" id="story-points-seg" role="group" aria-labelledby="lbl-points"></div>
+                <div class="us-aide" id="story-points-aide">Effort relatif, suite de Fibonacci. « ? » = pas encore estimée.</div>
+                <div class="us-msg-erreur"></div>
+              </div>
+              <div class="us-champ" data-champ="priority">
+                <span class="us-etiquette" id="lbl-prio">Priorité métier</span>
+                <div class="us-segment texte" id="story-priority-seg" role="group" aria-labelledby="lbl-prio"></div>
+                <div class="us-msg-erreur"></div>
+              </div>
+            </div>
+
+            <div class="us-deux">
+              <div class="us-champ" data-champ="sprint">
+                <label for="story-sprint">Sprint</label>
+                <select id="story-sprint" onchange="onStorySprintChange()"><option value="">Product Backlog (non planifiée)</option></select>
+                <div class="us-msg-erreur"></div>
+              </div>
+              <div class="us-champ" data-champ="status">
+                <label for="story-status">Statut</label>
+                <select id="story-status">
+                  <option value="BACKLOG">Backlog</option>
+                  <option value="TODO">À faire</option>
+                  <option value="IN_PROGRESS">En cours</option>
+                  <option value="TESTING">En test / revue</option>
+                  <option value="DONE">Terminé</option>
+                </select>
+                <div class="us-aide" id="story-status-aide"></div>
+                <div class="us-msg-erreur"></div>
+              </div>
+            </div>
+
+            <details class="us-champ" id="story-notes-bloc">
+              <summary class="us-etiquette" style="cursor:pointer">Notes techniques (facultatif)</summary>
+              <textarea id="story-notes" rows="3" placeholder="Maquettes, dépendances, contraintes techniques…" style="margin-top:8px"></textarea>
+            </details>
           </div>
-          <div>
-            <label class="block font-semibold text-[#334155] mb-1">Sprint d'affectation</label>
-            <select id="story-sprint" class="w-full border border-[#d0d5dd] rounded-xl p-2.5 font-medium">
-              <option value="">-- Product Backlog --</option>
-            </select>
-          </div>
+
+          <aside class="us-apercu" aria-label="Aperçu de la user story">
+            <div class="us-carte">
+              <h4>Aperçu</h4>
+              <div class="us-phrase" id="story-preview"></div>
+            </div>
+            <div class="us-carte">
+              <h4>Definition of Ready</h4>
+              <ul class="us-checklist" id="story-dor"></ul>
+            </div>
+            <div class="us-carte us-conseil">
+              <b>Une bonne story est INVEST</b> : Indépendante, Négociable, de Valeur, Estimable, Small (petite), Testable.
+              Au-delà de 13 points, découpez-la en plusieurs stories.
+            </div>
+          </aside>
         </div>
-        <div>
-          <label class="block font-semibold text-[#334155] mb-1">Titre de la User Story *</label>
-          <input type="text" id="story-title" required placeholder="Intitulé de la fonctionnalité" class="w-full border border-[#d0d5dd] rounded-xl p-2.5 font-medium">
+      </div>
+      <div class="us-boite-pied">
+        <div class="us-actions" id="story-actions-gauche">
+          <button type="button" class="us-btn us-btn-danger us-btn-discret" id="story-btn-delete" onclick="deleteStoryFromModal()"><i data-lucide="trash-2"></i>Supprimer</button>
+          <button type="button" class="us-btn us-btn-discret" id="story-btn-duplicate" onclick="duplicateStory()"><i data-lucide="copy"></i>Dupliquer</button>
         </div>
-        <div class="p-3.5 bg-[#f5f6f8] rounded-xl border border-[#e3e6eb] space-y-2">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-[#5b6a85]">Récit Utilisateur</span>
-          <div>
-            <label class="block text-[#475467] mb-0.5 font-medium">En tant que (Rôle) :</label>
-            <input type="text" id="story-persona" value="Utilisateur" class="w-full border border-[#d0d5dd] rounded-lg p-2 bg-white">
-          </div>
-          <div>
-            <label class="block text-[#475467] mb-0.5 font-medium">Je veux (Besoin) * :</label>
-            <textarea id="story-action" required rows="2" placeholder="Décrire la fonctionnalité attendue..." class="w-full border border-[#d0d5dd] rounded-lg p-2 bg-white"></textarea>
-          </div>
-          <div>
-            <label class="block text-[#475467] mb-0.5 font-medium">Afin de (Valeur métier) * :</label>
-            <input type="text" id="story-benefit" required placeholder="Bénéfice apporté" class="w-full border border-[#d0d5dd] rounded-lg p-2 bg-white">
-          </div>
+        <span class="us-raccourci"><kbd>Ctrl</kbd>+<kbd>Entrée</kbd> pour enregistrer · <kbd>Échap</kbd> pour fermer</span>
+        <div class="us-actions">
+          <button type="button" class="us-btn" onclick="closeStoryModal()">Annuler</button>
+          <button type="submit" class="us-btn" id="story-btn-save-new" data-suite="nouvelle">Enregistrer et en créer une autre</button>
+          <button type="submit" class="us-btn us-btn-primaire" id="story-btn-save">Enregistrer</button>
         </div>
-        <div>
-          <label class="block font-semibold text-[#334155] mb-1">Critères d'Acceptation</label>
-          <textarea id="story-criteria" rows="2" placeholder="Conditions de validation de la story..." class="w-full border border-[#d0d5dd] rounded-xl p-2.5"></textarea>
+      </div>
+    </form>
+  </div>
+
+  <div id="modal-epic" class="us-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-epic-title" onmousedown="if (event.target === this) closeEpicModal()">
+    <form class="us-boite etroite" onsubmit="handleEpicSubmit(event)" novalidate>
+      <div class="us-boite-tete">
+        <div><h3 id="modal-epic-title">Nouvelle epic</h3>
+          <div class="us-sous-titre">Une epic regroupe les stories d'un même grand objectif (ex. « Réservations »).</div></div>
+        <button type="button" class="us-icone" onclick="closeEpicModal()" aria-label="Fermer"><i data-lucide="x"></i></button>
+      </div>
+      <div class="us-boite-corps">
+        <input type="hidden" id="epic-id">
+        <div class="us-erreur-globale" id="epic-erreur" role="alert"></div>
+        <div class="us-champ" data-champ="project">
+          <label for="epic-project">Projet</label>
+          <select id="epic-project"></select>
+          <div class="us-msg-erreur"></div>
         </div>
-        <div class="grid grid-cols-3 gap-3">
-          <div>
-            <label class="block font-semibold text-[#334155] mb-1">Points Fibonacci *</label>
-            <select id="story-points" required class="w-full border border-[#d0d5dd] rounded-xl p-2.5 font-bold font-mono">
-              <option value="1">1 pt</option>
-              <option value="2">2 pts</option>
-              <option value="3">3 pts</option>
-              <option value="5" selected>5 pts</option>
-              <option value="8">8 pts</option>
-              <option value="13">13 pts</option>
-              <option value="21">21 pts</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold text-[#334155] mb-1">Priorité Métier</label>
-            <input type="number" id="story-priority" value="80" min="1" max="200" class="w-full border border-[#d0d5dd] rounded-xl p-2.5 font-mono">
-          </div>
-          <div>
-            <label class="block font-semibold text-[#334155] mb-1">Statut</label>
-            <select id="story-status" class="w-full border border-[#d0d5dd] rounded-xl p-2.5 font-medium">
-              <option value="BACKLOG">Backlog</option>
-              <option value="TODO">À faire</option>
-              <option value="IN_PROGRESS">En cours</option>
-              <option value="TESTING">En test</option>
-              <option value="DONE">Terminé</option>
-            </select>
-          </div>
+        <div class="us-champ" data-champ="title">
+          <label for="epic-title">Titre</label>
+          <input type="text" id="epic-title" maxlength="150" placeholder="Ex. Gestion des réservations" autocomplete="off">
+          <div class="us-msg-erreur"></div>
         </div>
-        <div class="flex justify-end gap-2 pt-3 border-t border-[#e3e6eb] sticky -bottom-6 bg-white dark:bg-[#121826] py-3 -mx-6 px-6 z-10 rounded-b-2xl shadow-xs">
-          <button type="button" onclick="closeModal('modal-story')" class="px-4 py-2 rounded-xl text-[#5b6a85] hover:bg-[#f5f6f8] font-medium">Annuler</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-[#2f6bd8] text-white font-semibold hover:bg-[#2459bd] shadow-sm">Enregistrer</button>
+        <div class="us-champ">
+          <label for="epic-description">Objectif</label>
+          <textarea id="epic-description" rows="3" placeholder="Ce que cette epic apporte aux utilisateurs"></textarea>
         </div>
-      </form>
+        <div class="us-champ">
+          <span class="us-etiquette">Couleur</span>
+          <div class="us-couleurs" id="epic-couleurs"></div>
+        </div>
+      </div>
+      <div class="us-boite-pied">
+        <button type="button" class="us-btn us-btn-danger us-btn-discret" id="epic-btn-delete" onclick="deleteEpic()"><i data-lucide="trash-2"></i>Supprimer</button>
+        <div class="us-actions">
+          <button type="button" class="us-btn" onclick="closeEpicModal()">Annuler</button>
+          <button type="submit" class="us-btn us-btn-primaire">Enregistrer</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div id="modal-import" class="us-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-import-title" onmousedown="if (event.target === this && !IMPORT.enCours) closeModal('modal-import')">
+    <div class="us-boite">
+      <div class="us-boite-tete">
+        <div><h3 id="modal-import-title">Générer les user stories depuis les besoins</h3>
+          <div class="us-sous-titre" id="import-sous-titre">L'IA rédige des stories au bon format, avec critères d'acceptation et estimation. Vous choisissez celles à garder.</div></div>
+        <button type="button" class="us-icone" onclick="closeModal('modal-import')" aria-label="Fermer"><i data-lucide="x"></i></button>
+      </div>
+      <div class="us-boite-corps" id="import-corps"></div>
+      <div class="us-boite-pied">
+        <span class="us-raccourci" id="import-pied-info"></span>
+        <div class="us-actions">
+          <button type="button" class="us-btn" id="import-btn-retour" onclick="renderImportStep1()">Retour</button>
+          <button type="button" class="us-btn" onclick="closeModal('modal-import')">Annuler</button>
+          <button type="button" class="us-btn us-btn-primaire" id="import-btn-action" onclick="importNext()">Générer l'aperçu</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1126,7 +1250,7 @@
         <input type="hidden" id="task-id">
         <div>
           <label class="block font-semibold text-[#334155] mb-1">User Story parente *</label>
-          <select id="task-story" required class="w-full border border-[#d0d5dd] rounded-xl p-2.5 font-medium"></select>
+          <select id="task-story" required onchange="populateUserSelect('task-assigned', document.getElementById('task-assigned').value)" class="w-full border border-[#d0d5dd] rounded-xl p-2.5 font-medium"></select>
         </div>
         <div>
           <label class="block font-semibold text-[#334155] mb-1">Intitulé de la Tâche *</label>
@@ -1341,6 +1465,25 @@
 {% block scripts %}
 <script>
 document.querySelector("main.main")?.classList.add("scrum-main-wide");
+// Échappe le texte saisi par les utilisateurs avant de l'insérer en HTML (évite l'injection de code)
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// Réponse d'erreur de l'API -> phrase lisible (« Titre : obligatoire. Dates : … »)
+const NOMS_CHAMPS = { title: 'Titre', name: 'Nom', key: 'Clé', story: 'User story', assigned_to: 'Responsable', estimated_hours: 'Estimation',
+  logged_hours: 'Heures passées', sprint: 'Sprint', project: 'Projet', start_date: 'Début', end_date: 'Fin', sprint_number: 'Numéro',
+  capacity_hours_per_sprint: 'Capacité', user: 'Collaborateur', role: 'Rôle' };
+function messageErreur(err) {
+  if (!err || typeof err !== 'object') return 'Une erreur est survenue.';
+  if (err.error) return err.error;
+  if (err.detail) return err.detail;
+  return Object.entries(err).map(([k, v]) => {
+    const t = Array.isArray(v) ? v.join(' ') : (typeof v === 'object' ? messageErreur(v) : String(v));
+    return k === 'non_field_errors' ? t : `${NOMS_CHAMPS[k] || k} : ${t}`;
+  }).join(' ');
+}
+
 (function () {
     function getCookie(name) {
         const match = document.cookie.match(new RegExp("(^|;\\s*)" + name + "=([^;]*)"));
@@ -1370,6 +1513,10 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
       tasks: [],
       members: [],
       users: [],
+      epics: [],
+      epicFilter: null,
+      backlogDraggable: false,
+      me: {{ request.user.id|default:"null" }},
       selectedProjectFilter: 'ALL',
       currentRole: 'ADMIN',
       activeTab: 'overview',
@@ -1385,7 +1532,8 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
       const el = document.createElement('div');
       const bg = type === 'error' ? 'bg-[#a92d26] border-[#c4372f]' : 'bg-[#0f172a] border-[#26334b]';
       el.className = `px-4 py-2.5 rounded-xl border ${bg} text-white text-xs font-medium shadow-xl flex items-center gap-2 transition-all duration-300`;
-      el.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-[#ff7b72]' : 'bg-[#34c38f]'}"></span><span>${message}</span>`;
+      el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+      el.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-[#ff7b72]' : 'bg-[#34c38f]'}"></span><span>${esc(message)}</span>`;
       container.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
     }
@@ -1393,7 +1541,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
     function onPaletteChange(palette, silent = false) {
       const valid = ['cobalt', 'violet', 'emerald', 'crimson'];
       const chosen = valid.includes(palette) ? palette : 'cobalt';
-      document.documentElement.setAttribute('data-palette', chosen);
+      document.documentElement.setAttribute('data-scrum-palette', chosen);
       localStorage.setItem('sp_palette', chosen);
       if (!silent) {
         const names = { cobalt: 'Mix Dynamique (Cobalt & Violet)', violet: 'Violet (#7a5af8)', emerald: 'Émeraude (#12805c)', crimson: 'Crimson (#c4372f)' };
@@ -1640,18 +1788,23 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
 
     async function loadAllData() {
       try {
-        const [projRes, spRes, stRes, tkRes, memRes, uRes] = await Promise.all([
+        const reponses = await Promise.all([
           fetch('/api/projects/'),
           fetch('/api/sprints/'),
           fetch('/api/stories/'),
           fetch('/api/tasks/'),
           fetch('/api/members/'),
-          fetch('/api/users/')
+          fetch('/api/users/'),
+          fetch('/api/epics/')
         ]);
-
-        const [projData, spData, stData, tkData, memData, uData] = await Promise.all([
-          projRes.json(), spRes.json(), stRes.json(), tkRes.json(), memRes.json(), uRes.json()
-        ]);
+        const refus = reponses.find(r => !r.ok);
+        if (refus) {
+          if (refus.status === 401 || refus.status === 403) { showToast('Votre session a expiré : reconnectez-vous.', 'error'); setTimeout(() => location.reload(), 1800); }
+          else showToast(`Le serveur a répondu ${refus.status} : certaines données n'ont pas pu être chargées.`, 'error');
+          return;
+        }
+        const [projData, spData, stData, tkData, memData, uData, epData] = await Promise.all(reponses.map(r => r.json()));
+        STATE.epics = Array.isArray(epData) ? epData : (epData.results || []);
 
         STATE.projects = Array.isArray(projData) ? projData : (projData.results || []);
         STATE.sprints = Array.isArray(spData) ? spData : (spData.results || []);
@@ -1673,6 +1826,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         updateHeaderHealthIndex();
       } catch (err) {
         console.error("Erreur lors de la synchronisation :", err);
+        showToast('Connexion au serveur impossible : vérifiez que SmartProjects est lancé.', 'error');
       }
     }
 
@@ -1864,15 +2018,15 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         }[p.status] || 'bg-[#f5f6f8] text-[#334155] border-[#e3e6eb]';
 
         tr.innerHTML = `
-          <td class="p-3.5 font-mono font-bold text-[#2f6bd8]">${p.key}</td>
+          <td class="p-3.5 font-mono font-bold text-[#2f6bd8]">${esc(p.key)}</td>
           <td class="p-3.5">
-            <div class="font-bold text-[#0f172a]">${p.name}</div>
-            <div class="text-[11px] text-[#5b6a85] line-clamp-1">${p.description || '—'}</div>
+            <div class="font-bold text-[#0f172a]">${esc(p.name)}</div>
+            <div class="text-[11px] text-[#5b6a85] line-clamp-1">${esc(p.description || '—')}</div>
           </td>
-          <td class="p-3.5 text-[#475467] font-medium">${p.client_name || '—'}</td>
+          <td class="p-3.5 text-[#475467] font-medium">${esc(p.client_name || '—')}</td>
           <td class="p-3.5 font-mono text-[11px] text-[#5b6a85]">${p.start_date || '—'} → ${p.end_date || '—'}</td>
           <td class="p-3.5">
-            <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${statusBadge}">${p.status_display || p.status}</span>
+            <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${statusBadge}">${esc(p.status_display || p.status)}</span>
           </td>
           <td class="p-3.5">
             <div class="flex items-center gap-2">
@@ -1956,7 +2110,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         await loadAllData();
       } else {
         const err = await res.json().catch(() => ({}));
-        showToast(err.error || ("Erreur : " + JSON.stringify(err)), 'error');
+        showToast(messageErreur(err), 'error');
       }
     }
 
@@ -2015,15 +2169,15 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
 
         tr.innerHTML = `
           <td class="p-3.5 font-mono font-bold text-[#0f172a]">#${s.sprint_number}</td>
-          <td class="p-3.5 font-bold text-[#0f172a]">${s.name}</td>
-          <td class="p-3.5 font-mono text-[11px] text-[#2f6bd8] font-semibold">${s.project_key || '—'}</td>
-          <td class="p-3.5 text-[#475467] max-w-xs truncate">${s.goal || '—'}</td>
+          <td class="p-3.5 font-bold text-[#0f172a]">${esc(s.name)}</td>
+          <td class="p-3.5 font-mono text-[11px] text-[#2f6bd8] font-semibold">${esc(s.project_key || '—')}</td>
+          <td class="p-3.5 text-[#475467] max-w-xs truncate">${esc(s.goal || '—')}</td>
           <td class="p-3.5 font-mono text-[11px] text-[#5b6a85]">${s.start_date} → ${s.end_date}</td>
           <td class="p-3.5 font-mono">
             <span class="font-bold text-[#12805c]">${s.completed_points || 0}</span> / <span class="text-[#334155]">${s.total_points || 0} pts</span>
           </td>
           <td class="p-3.5">
-            <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${statusBadge}">${s.status_display || s.status}</span>
+            <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${statusBadge}">${esc(s.status_display || s.status)}</span>
           </td>
           <td class="p-3.5 text-right">
             <div class="flex items-center justify-end gap-1.5">
@@ -2122,7 +2276,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         await loadAllData();
       } else {
         const err = await res.json().catch(() => ({}));
-        showToast(err.error || ("Erreur : " + JSON.stringify(err)), 'error');
+        showToast(messageErreur(err), 'error');
       }
     }
 
@@ -2158,87 +2312,232 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
       });
     }
 
-    function renderStoriesTable() {
-      const tbody = document.getElementById('stories-table-body');
-      tbody.innerHTML = '';
+    // =====================================================================================
+    // PRODUCT BACKLOG — user stories, epics, Definition of Ready, import depuis les besoins
+    // =====================================================================================
+    const FIB_POINTS = [0, 1, 2, 3, 5, 8, 13, 21];
+    const NIVEAUX_PRIORITE = [
+      { score: 100, label: 'Critique', cls: 'critique', couleur: '#c4372f' },
+      { score: 75, label: 'Haute', cls: 'haute', couleur: '#e07b24' },
+      { score: 50, label: 'Moyenne', cls: 'moyenne', couleur: '#2f6bd8' },
+      { score: 25, label: 'Basse', cls: 'basse', couleur: '#98a2b3' }
+    ];
+    const STORY_FORM = { points: 0, priority: 50, epicColor: null };
+    const STATUTS_STORY = { BACKLOG: 'Backlog', TODO: 'À faire', IN_PROGRESS: 'En cours', TESTING: 'En test / revue', DONE: 'Terminé' };
 
+    function niveauPriorite(score) {
+      return NIVEAUX_PRIORITE.find(n => (score || 0) >= n.score) || NIVEAUX_PRIORITE[3];
+    }
+
+    // « que » + « étudiant » -> « qu'étudiant »
+    function elision(mot, suite) {
+      return /^[aeiouyéèêàâîïôûh]/i.test(suite || '') ? mot.slice(0, -1) + "'" + suite : `${mot} ${suite}`;
+    }
+
+    function storiesDuProjetCourant() {
       let list = STATE.stories;
-      if (STATE.selectedProjectFilter !== 'ALL') {
-        list = list.filter(s => String(s.project) === String(STATE.selectedProjectFilter));
-      }
+      if (STATE.selectedProjectFilter !== 'ALL') list = list.filter(s => String(s.project) === String(STATE.selectedProjectFilter));
+      return list;
+    }
 
-      const search = (document.getElementById('stories-search-input')?.value || '').toLowerCase();
-      if (search) {
-        list = list.filter(s => (s.title + ' ' + s.code + ' ' + s.action + ' ' + s.persona).toLowerCase().includes(search));
-      }
+    function epicsDuProjetCourant() {
+      let list = STATE.epics || [];
+      if (STATE.selectedProjectFilter !== 'ALL') list = list.filter(e => String(e.project) === String(STATE.selectedProjectFilter));
+      return list;
+    }
 
-      if (list.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="8" class="py-12 px-4 text-center">
-              <div class="max-w-sm mx-auto flex flex-col items-center justify-center space-y-2.5">
-                <div class="w-11 h-11 rounded-2xl bg-[#fdf6e7] text-[#b7791f] border border-[#f5b545]/40 flex items-center justify-center">
-                  <i data-lucide="layers" class="w-5 h-5"></i>
-                </div>
-                <div class="font-bold text-sm text-[#0f172a]">Product Backlog vierge</div>
-                <p class="text-xs text-[#5b6a85] leading-relaxed">Ajoutez des User Stories conformes aux critères INVEST et estimez-les via le Planning Poker.</p>
-                <button onclick="openCreateStoryModal()" class="mt-1 px-3.5 py-1.5 rounded-xl bg-[#b7791f] hover:bg-[#996317] text-white text-xs font-semibold transition-all shadow-xs cursor-pointer">
-                  Nouvelle User Story
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
+    function resetStoryFilters() {
+      document.getElementById('stories-search-input').value = '';
+      ['us-filtre-etat', 'us-filtre-pret', 'us-filtre-prio'].forEach(id => document.getElementById(id).value = '');
+      STATE.epicFilter = null;
+      filterStoriesTable();
+    }
+
+    function filtresActifs() {
+      return Boolean(document.getElementById('stories-search-input')?.value || document.getElementById('us-filtre-etat')?.value
+        || document.getElementById('us-filtre-pret')?.value || document.getElementById('us-filtre-prio')?.value || STATE.epicFilter);
+    }
+
+    function renderEpicsStrip() {
+      const zone = document.getElementById('us-epics');
+      if (!zone) return;
+      const epics = epicsDuProjetCourant();
+      if (!epics.length) { zone.innerHTML = ''; zone.classList.add('hidden'); return; }
+      zone.classList.remove('hidden');
+      zone.innerHTML = epics.map(e => {
+        const pct = e.total_points ? Math.round(e.done_points / e.total_points * 100) : 0;
+        return `<div class="us-epic ${String(STATE.epicFilter) === String(e.id) ? 'actif' : ''}" style="--epic:${esc(e.color || '#1f5c4a')}"
+                     role="button" tabindex="0" aria-pressed="${String(STATE.epicFilter) === String(e.id)}"
+                     onclick="toggleEpicFilter(${e.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleEpicFilter(${e.id})}">
+          <div class="us-epic-code">${esc(e.code)}</div>
+          <div class="us-epic-titre" title="${esc(e.title)}">${esc(e.title)}</div>
+          <div class="us-epic-barre"><i style="width:${pct}%"></i></div>
+          <div class="us-epic-chiffres">${e.stories_count} stor${e.stories_count > 1 ? 'ies' : 'y'} · ${e.done_points}/${e.total_points} pts</div>
+          <button type="button" class="us-epic-modifier" onclick="event.stopPropagation(); openEpicModal(${e.id})" aria-label="Modifier l'epic ${esc(e.title)}" data-rbac="PO"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+        </div>`;
+      }).join('') + `<button type="button" class="us-epic us-epic-ajout" onclick="openEpicModal()" data-rbac="PO">+ Epic</button>`;
+    }
+
+    function toggleEpicFilter(id) {
+      STATE.epicFilter = String(STATE.epicFilter) === String(id) ? null : id;
+      filterStoriesTable();
+    }
+
+    function storiesFiltrees() {
+      let list = storiesDuProjetCourant();
+      const q = (document.getElementById('stories-search-input')?.value || '').trim().toLowerCase();
+      const etat = document.getElementById('us-filtre-etat')?.value;
+      const pret = document.getElementById('us-filtre-pret')?.value;
+      const prio = document.getElementById('us-filtre-prio')?.value;
+      if (STATE.epicFilter) list = list.filter(s => String(s.epic) === String(STATE.epicFilter));
+      if (q) list = list.filter(s => [s.code, s.title, s.persona, s.action, s.benefit, s.acceptance_criteria, s.epic_title]
+        .join(' ').toLowerCase().includes(q));
+      if (etat === 'backlog') list = list.filter(s => !s.sprint && s.status !== 'DONE');
+      if (etat === 'sprint') list = list.filter(s => s.sprint && s.status !== 'DONE');
+      if (etat === 'DONE') list = list.filter(s => s.status === 'DONE');
+      if (pret === 'oui') list = list.filter(s => s.is_ready);
+      if (pret === 'non') list = list.filter(s => !s.is_ready);
+      if (prio) list = list.filter(s => s.priority_label === prio);
+      return [...list].sort((a, b) => (a.order - b.order) || (b.priority - a.priority) || (a.id - b.id));
+    }
+
+    function renderStoriesTable() {
+      const zone = document.getElementById('stories-list');
+      if (!zone) return;
+      renderEpicsStrip();
+      const tous = storiesDuProjetCourant();
+      const list = storiesFiltrees();
+      const pts = tous.reduce((a, s) => a + (s.story_points || 0), 0);
+      const pretes = tous.filter(s => s.is_ready && !s.sprint && s.status !== 'DONE').length;
+      const aPlanifier = tous.filter(s => !s.sprint && s.status !== 'DONE');
+      document.getElementById('us-resume').innerHTML = tous.length
+        ? `<b>${tous.length}</b> stories · <b>${pts}</b> points · <b>${aPlanifier.length}</b> à planifier dont <b>${pretes}</b> prêtes pour un sprint`
+        : 'Aucune story pour le moment';
+      document.getElementById('us-raz')?.classList.toggle('hidden', !filtresActifs());
+
+      if (!STATE.projects.length) {
+        zone.innerHTML = `<div class="us-vide"><strong>Commencez par créer un projet Scrum</strong>Le backlog, les sprints et l'équipe sont rattachés à un projet.
+          <div class="us-actions"><button type="button" class="us-btn us-btn-primaire" onclick="switchTab('projects'); openCreateProjectModal();">Créer un projet</button></div></div>`;
+        return;
+      }
+      if (!tous.length) {
+        zone.innerHTML = `<div class="us-vide"><strong>Le Product Backlog est vide</strong>
+          Rédigez vos premières user stories, ou laissez l'IA les écrire à partir des besoins d'un de vos projets SmartProjects.
+          <div class="us-actions">
+            <button type="button" class="us-btn us-btn-ia" onclick="openImportModal()"><i data-lucide="sparkles"></i>Générer depuis les besoins</button>
+            <button type="button" class="us-btn us-btn-primaire" onclick="openCreateStoryModal()"><i data-lucide="plus"></i>Nouvelle user story</button>
+          </div></div>`;
+        return;
+      }
+      if (!list.length) {
+        zone.innerHTML = `<div class="us-vide"><strong>Aucune story ne correspond aux filtres</strong>
+          <div class="us-actions"><button type="button" class="us-btn" onclick="resetStoryFilters()">Effacer les filtres</button></div></div>`;
         return;
       }
 
-      list.forEach(s => {
-        const tr = document.createElement('tr');
-        tr.className = 'table-row-hover transition-colors';
+      // Le classement par glisser-déposer n'a de sens que sur la liste complète d'un seul projet
+      const projetsAffiches = new Set(list.map(s => s.project));
+      STATE.backlogDraggable = !filtresActifs() && projetsAffiches.size === 1 && canPerform('PO');
 
-        const statusBadge = {
-          'DONE': 'bg-[#e9f6f0] text-[#12805c] border-[#34c38f]/40',
-          'IN_PROGRESS': 'bg-[#eef4fd] text-[#2f6bd8] border-[#dce8fb]',
-          'TODO': 'bg-[#f5f6f8] text-[#334155] border-[#e3e6eb]',
-          'BACKLOG': 'bg-[#fdf6e7] text-[#b7791f] border-[#f5b545]/40',
-          'TESTING': 'bg-[#f1eefd] text-[#7a5af8] border-[#b9a6ff]/40'
-        }[s.status] || 'bg-[#f5f6f8] text-[#334155]';
+      const ligne = s => {
+        const niv = niveauPriorite(s.priority);
+        const persona = s.persona || 'utilisateur';
+        const recit = `En tant ${esc(elision('que', persona))}, je veux <b>${esc(s.action)}</b> ${esc(elision('afin de', s.benefit || '…'))}.`;
+        const epic = s.epic_title ? `<span class="us-puce epic" style="--epic:${esc(s.epic_color || '#1f5c4a')}" title="${esc(s.epic_title)}"><i data-lucide="folder-kanban"></i>${esc(s.epic_title)}</span>` : '';
+        const crit = `<span class="us-puce" title="Critères d'acceptation"><i data-lucide="list-checks"></i>${s.criteria_count || 0} critère${s.criteria_count > 1 ? 's' : ''}</span>`;
+        const pret = s.status === 'DONE' ? '' : (s.is_ready
+          ? `<span class="us-puce pret" title="Prête pour un sprint"><i data-lucide="check"></i>Prête</span>`
+          : `<span class="us-puce a-completer" title="${esc('À faire : ' + (s.ready_missing || []).join(', '))}"><i data-lucide="circle-alert"></i>À compléter</span>`);
+        const taches = s.total_tasks ? `<span class="us-puce" title="Tâches terminées"><i data-lucide="square-check"></i>${s.completed_tasks}/${s.total_tasks}</span>` : '';
+        const points = s.story_points
+          ? `<div class="us-points ${s.story_points > 13 ? 'gros' : ''}" title="${s.story_points > 13 ? 'Trop gros pour un sprint : découpez la story' : 'Story points'}">${s.story_points}</div>`
+          : `<div class="us-points vide" title="Pas encore estimée">?</div>`;
+        const statut = `<span class="us-statut ${s.status}">${STATUTS_STORY[s.status] || esc(s.status_display)}</span>`;
+        const sprint = `<div class="us-sprint" title="${esc(s.sprint_name || '')}">${s.sprint_name ? esc(s.sprint_name) : 'Non planifiée'}</div>`;
+        return `<div class="us-ligne ${s.status === 'DONE' ? 'terminee' : ''}" tabindex="0" data-id="${s.id}" data-project="${s.project}"
+                    ${STATE.backlogDraggable ? 'draggable="true"' : ''} role="button" aria-label="${esc(s.code + ' ' + s.title)}"
+                    onclick="openEditStoryModal(${s.id})" onkeydown="storyRowKey(event, ${s.id})">
+          <span class="us-poignee ${STATE.backlogDraggable ? '' : 'inactive'}" title="Glisser pour reclasser" aria-hidden="true"><i data-lucide="grip-vertical"></i></span>
+          <span class="us-code">${esc(s.code)}</span>
+          <div class="us-col-corps" style="min-width:0">
+            <div class="us-titre">${esc(s.title)}</div>
+            <div class="us-recit">${recit}</div>
+            <div class="us-meta">${crit}${pret}${taches}</div>
+          </div>
+          <div class="us-col-epic" style="min-width:0">${epic || '<span class="us-sprint">—</span>'}</div>
+          <div class="us-col-points">${points}</div>
+          <div class="us-col-prio"><span class="us-prio ${niv.cls}"><i></i>${niv.label}</span></div>
+          <div class="us-col-statut">${statut}${sprint}</div>
+          <div class="us-col-infos-mobile"><span class="us-code">${esc(s.code)}</span>${points.replace('us-points', 'us-points" style="min-width:34px;padding:2px 6px')}<span class="us-prio ${niv.cls}"><i></i>${niv.label}</span>${statut}${epic}</div>
+          <div class="us-actions-ligne" onclick="event.stopPropagation()">
+            <button type="button" class="us-icone" onclick="openStoryInPoker(${s.id})" title="Estimer au Planning Poker" aria-label="Estimer ${esc(s.code)}"><i data-lucide="spade"></i></button>
+            <button type="button" class="us-icone" onclick="openEditStoryModal(${s.id})" title="Modifier" aria-label="Modifier ${esc(s.code)}" data-rbac="PO"><i data-lucide="pencil"></i></button>
+            <button type="button" class="us-icone danger" onclick="deleteStory(${s.id})" title="Supprimer" aria-label="Supprimer ${esc(s.code)}" data-rbac="PO"><i data-lucide="trash-2"></i></button>
+          </div>
+        </div>`;
+      };
 
-        tr.innerHTML = `
-          <td class="p-3.5 ticket-id font-mono text-[12px] font-semibold text-[#b7791f] tracking-[-0.01em]">${s.code}</td>
-          <td class="p-3.5 max-w-md">
-            <div class="ticket-title font-semibold text-[13.5px] text-[#0f172a] leading-[1.45] tracking-[-0.015em]">${s.title}</div>
-            <div class="text-[11px] text-[#5b6a85] mt-0.5 line-clamp-1">
-              En tant que <b>${s.persona || 'Utilisateur'}</b>, je veux <b>${s.action}</b> afin de <i>${s.benefit}</i>
-            </div>
-          </td>
-          <td class="p-3.5">
-            ${s.sprint_name ? `<span class="badge-tag px-2 py-0.5 rounded bg-[#eef3fc] font-mono text-[11px] text-[#2459bd] font-semibold border border-[#dce8fb]">${s.sprint_name}</span>` : '<span class="text-[#64748b] italic text-[11px]">Product Backlog</span>'}
-          </td>
-          <td class="p-3.5 text-center">
-            <span class="badge-tag px-2.5 py-1 rounded-lg bg-[#0f172a] text-white font-mono font-semibold text-[11px]">${s.story_points} pts</span>
-          </td>
-          <td class="p-3.5 font-mono text-[#475467] text-center font-semibold">${s.priority}</td>
-          <td class="p-3.5">
-            <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${statusBadge}">${s.status_display || s.status}</span>
-          </td>
-          <td class="p-3.5 font-mono text-[11px] text-[#5b6a85]">${s.completed_tasks || 0} / ${s.total_tasks || 0}</td>
-          <td class="p-3.5 text-right">
-            <div class="flex items-center justify-end gap-1.5">
-              <button onclick="openStoryInPoker(${s.id})" class="px-2 py-1 rounded-lg bg-[#f1eefd] hover:bg-[#b9a6ff]/30 text-[#7a5af8] text-[10px] font-semibold flex items-center gap-1" title="Estimer au Planning Poker">
-                <i data-lucide="spade" class="w-3 h-3"></i><span>Estimer</span>
-              </button>
-              <button onclick="openEditStoryModal(${s.id})" data-rbac="PO" class="p-1.5 rounded-lg text-[#475467] hover:bg-[#f5f6f8]" title="Modifier">
-                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
-              </button>
-              <button onclick="deleteStory(${s.id})" data-rbac="PO" class="p-1.5 rounded-lg text-[#c4372f] hover:bg-[#fcefee]" title="Supprimer">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-          </td>
-        `;
-        tbody.appendChild(tr);
+      const entete = `<div class="us-entete" aria-hidden="true"><span></span><span>Code</span><span>User story</span><span>Epic</span><span style="text-align:center">Points</span><span>Priorité</span><span>Statut</span><span style="text-align:right">Actions</span></div>`;
+      // Liste groupée : d'abord ce qui est en sprint, puis le backlog à planifier (dans l'ordre), puis le terminé
+      const groupes = [
+        ['Dans un sprint', list.filter(s => s.sprint && s.status !== 'DONE')],
+        ['À planifier — ordre de priorité du backlog', list.filter(s => !s.sprint && s.status !== 'DONE')],
+        ['Terminées', list.filter(s => s.status === 'DONE')]
+      ].filter(g => g[1].length);
+      zone.innerHTML = entete + groupes.map(([titre, items]) =>
+        `<div class="us-groupe"><span>${titre}</span><span>${items.length} · ${items.reduce((a, s) => a + (s.story_points || 0), 0)} pts</span></div>` + items.map(ligne).join('')
+      ).join('');
+      if (STATE.backlogDraggable) brancherGlisserBacklog(zone);
+    }
+
+    function storyRowKey(e, id) {
+      if (e.target !== e.currentTarget) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEditStoryModal(id); }
+      if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && STATE.backlogDraggable) {
+        e.preventDefault();
+        const rows = [...document.querySelectorAll('#stories-list .us-ligne')];
+        const i = rows.indexOf(e.currentTarget);
+        const j = e.key === 'ArrowUp' ? i - 1 : i + 1;
+        if (j < 0 || j >= rows.length) return;
+        const ids = rows.map(r => Number(r.dataset.id));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+        enregistrerOrdre(Number(e.currentTarget.dataset.project), ids, id);
+      }
+    }
+
+    function brancherGlisserBacklog(zone) {
+      let source = null;
+      zone.querySelectorAll('.us-ligne[draggable]').forEach(row => {
+        row.addEventListener('dragstart', e => { source = row; row.classList.add('glisse'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', row.dataset.id); });
+        row.addEventListener('dragend', () => { row.classList.remove('glisse'); zone.querySelectorAll('.cible-avant,.cible-apres').forEach(r => r.classList.remove('cible-avant', 'cible-apres')); });
+        row.addEventListener('dragover', e => {
+          if (!source || source === row) return;
+          e.preventDefault();
+          const avant = e.offsetY < row.offsetHeight / 2;
+          row.classList.toggle('cible-avant', avant); row.classList.toggle('cible-apres', !avant);
+        });
+        row.addEventListener('dragleave', () => row.classList.remove('cible-avant', 'cible-apres'));
+        row.addEventListener('drop', e => {
+          e.preventDefault();
+          if (!source || source === row) return;
+          const avant = row.classList.contains('cible-avant');
+          row.classList.remove('cible-avant', 'cible-apres');
+          const ids = [...zone.querySelectorAll('.us-ligne')].map(r => Number(r.dataset.id)).filter(i => i !== Number(source.dataset.id));
+          const pos = ids.indexOf(Number(row.dataset.id)) + (avant ? 0 : 1);
+          ids.splice(pos, 0, Number(source.dataset.id));
+          enregistrerOrdre(Number(row.dataset.project), ids, Number(source.dataset.id));
+        });
       });
+    }
+
+    async function enregistrerOrdre(projectId, ids, focusId) {
+      // Mise à jour immédiate à l'écran, puis enregistrement
+      ids.forEach((id, i) => { const s = STATE.stories.find(x => x.id === id); if (s) s.order = i + 1; });
+      renderStoriesTable(); if (window.lucide) lucide.createIcons(); applyRBACPermissions();
+      if (focusId) document.querySelector(`#stories-list .us-ligne[data-id="${focusId}"]`)?.focus();
+      const res = await fetch('/api/stories/reorder/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project: projectId, ids }) });
+      if (!res.ok) { showToast("Le nouvel ordre n'a pas pu être enregistré.", 'error'); await loadAllData(); }
+      else showToast('Backlog reclassé.');
     }
 
     function openStoryInPoker(storyId) {
@@ -2248,89 +2547,480 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
       document.getElementById('section-poker')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function filterStoriesTable() { renderStoriesTable(); if (window.lucide) lucide.createIcons(); }
+    function filterStoriesTable() { renderStoriesTable(); if (window.lucide) lucide.createIcons(); applyRBACPermissions(); }
 
-    function openCreateStoryModal() {
+    // ---------- Fenêtre « user story » ----------
+    function renderPointsSegment() {
+      document.getElementById('story-points-seg').innerHTML = FIB_POINTS.map(v =>
+        `<button type="button" aria-pressed="${STORY_FORM.points === v}" onclick="STORY_FORM.points=${v}; renderPointsSegment(); updateStoryPreview();" title="${v ? v + ' point' + (v > 1 ? 's' : '') : 'Pas encore estimée'}">${v || '?'}</button>`).join('');
+      const aide = document.getElementById('story-points-aide');
+      aide.textContent = STORY_FORM.points > 13
+        ? 'Trop gros pour tenir dans un sprint : découpez cette story en plusieurs plus petites.'
+        : 'Effort relatif, suite de Fibonacci. « ? » = pas encore estimée (Planning Poker).';
+      aide.style.color = STORY_FORM.points > 13 ? 'var(--danger)' : '';
+    }
+
+    function renderPrioritySegment() {
+      const actif = niveauPriorite(STORY_FORM.priority).score;
+      document.getElementById('story-priority-seg').innerHTML = NIVEAUX_PRIORITE.map(n =>
+        `<button type="button" aria-pressed="${actif === n.score}" onclick="STORY_FORM.priority=${n.score}; renderPrioritySegment();"><span class="us-carre" style="background:${n.couleur}"></span>${n.label}</button>`).join('');
+    }
+
+    function populateEpicSelect(projectId, selected) {
+      const sel = document.getElementById('story-epic');
+      const epics = (STATE.epics || []).filter(e => String(e.project) === String(projectId));
+      sel.innerHTML = `<option value="">Sans epic</option>` + epics.map(e =>
+        `<option value="${e.id}" ${String(e.id) === String(selected) ? 'selected' : ''}>${esc(e.code)} — ${esc(e.title)}</option>`).join('')
+        + (canPerform('PO') ? `<option value="__new">+ Nouvelle epic…</option>` : '');
+    }
+
+    function populatePersonas(projectId) {
+      const roles = new Set((STATE.stories || []).filter(s => String(s.project) === String(projectId)).map(s => s.persona).filter(Boolean));
+      ['utilisateur', 'administrateur', 'visiteur'].forEach(r => roles.add(r));
+      document.getElementById('story-personas').innerHTML = [...roles].map(r => `<option value="${esc(r)}"></option>`).join('');
+    }
+
+    function onStoryProjectChange() {
+      const pid = document.getElementById('story-project').value;
+      populateSprintSelect('story-sprint', null, pid);
+      document.getElementById('story-sprint').options[0].textContent = 'Product Backlog (non planifiée)';
+      // Un sprint clôturé ne peut plus recevoir de story
+      [...document.getElementById('story-sprint').options].forEach(o => {
+        const sp = STATE.sprints.find(s => String(s.id) === o.value);
+        if (sp && sp.status === 'COMPLETED') o.disabled = true;
+      });
+      populateEpicSelect(pid);
+      populatePersonas(pid);
+      onStorySprintChange();
+    }
+
+    function onStorySprintChange() {
+      const sp = document.getElementById('story-sprint').value;
+      const st = document.getElementById('story-status');
+      const aide = document.getElementById('story-status-aide');
+      if (!sp) {
+        if (st.value !== 'DONE') st.value = 'BACKLOG';
+        st.disabled = true;
+        aide.textContent = 'Planifiez la story dans un sprint pour suivre son avancement.';
+      } else {
+        st.disabled = false;
+        if (st.value === 'BACKLOG') st.value = 'TODO';
+        [...st.options].forEach(o => o.disabled = o.value === 'BACKLOG');
+        aide.textContent = '';
+      }
+      if (!sp) [...st.options].forEach(o => o.disabled = false);
+    }
+
+    function compterCriteres(texte) {
+      const lignes = (texte || '').split('\n').map(l => l.trim()).filter(Boolean);
+      if (!lignes.length) return 0;
+      let n = 0;
+      lignes.forEach(l => {
+        const corps = l.replace(/^(-|\*|•|\d+[.)])\s*/, '');
+        if (/^(étant donné|etant donne|given|scénario|scenario)(?=[\s,:]|$)/i.test(corps)) n++;   // pas de \b : « é » n'est pas une lettre pour \b
+        else if (/^(-|\*|•|\d+[.)])\s+/.test(l) && !/^(quand|alors|et|mais|when|then|and|but)\b/i.test(corps)) n++;
+      });
+      return n || 1;
+    }
+
+    function updateStoryPreview() {
+      const v = id => document.getElementById(id).value.trim()
+        .replace(/^(en\s+tant\s+qu[e'’]\s*)/i, '').replace(/^(je\s+veux\s+(pouvoir\s+)?)/i, '').replace(/^(afin\s+(de|d['’])\s*)/i, '');
+      const persona = v('story-persona'), action = v('story-action'), benefit = v('story-benefit');
+      const trou = t => `<em>${t}</em>`;
+      document.getElementById('story-preview').innerHTML =
+        `En tant ${persona ? esc(elision('que', persona)) : 'que ' + trou('rôle')}, je veux ${action ? esc(action) : trou('besoin')} ${benefit ? esc(elision('afin de', benefit)) : 'afin de ' + trou('bénéfice')}.`;
+      const nb = compterCriteres(document.getElementById('story-criteria').value);
+      const items = [
+        [Boolean(document.getElementById('story-title').value.trim()), 'Titre court et explicite'],
+        [Boolean(persona && action && benefit), 'Récit complet : rôle, besoin, bénéfice'],
+        [Boolean(persona) && !/^(utilisateur|user)$/i.test(persona), 'Rôle précis (pas seulement « utilisateur »)', !persona ? false : 'alerte'],
+        [nb > 0, nb ? `${nb} critère${nb > 1 ? 's' : ''} d'acceptation testable${nb > 1 ? 's' : ''}` : "Critères d'acceptation"],
+        [STORY_FORM.points > 0, STORY_FORM.points ? `Estimée à ${STORY_FORM.points} point${STORY_FORM.points > 1 ? 's' : ''}` : 'Estimée (Planning Poker)'],
+        [STORY_FORM.points <= 13, 'Assez petite pour un sprint (≤ 13 points)']
+      ];
+      document.getElementById('story-dor').innerHTML = items.map(([ok, texte, niveau]) =>
+        `<li class="${ok ? 'ok' : (niveau === 'alerte' ? 'alerte' : '')}">${esc(texte)}</li>`).join('');
+    }
+
+    function insertCriteria(type) {
+      const ta = document.getElementById('story-criteria');
+      const modeles = {
+        gherkin: 'Étant donné …\nQuand …\nAlors …',
+        regle: '- …',
+        erreur: 'Étant donné … (situation invalide)\nQuand …\nAlors un message explique le problème et rien n\'est enregistré'
+      };
+      const bloc = modeles[type];
+      const avant = ta.value.replace(/\s+$/, '');
+      ta.value = avant ? `${avant}\n${type === 'regle' ? '' : '\n'}${bloc}` : bloc;
+      ta.focus();
+      const pos = ta.value.indexOf('…', avant.length);
+      if (pos >= 0) ta.setSelectionRange(pos, pos + 1);
+      updateStoryPreview();
+    }
+
+    // Une erreur disparaît dès que l'utilisateur corrige le champ
+    document.addEventListener('input', e => {
+      const bloc = e.target.closest && e.target.closest('.us-champ.erreur');
+      if (bloc) bloc.classList.remove('erreur');
+    });
+
+    function clearStoryErrors() {
+      document.querySelectorAll('#story-form .us-champ.erreur').forEach(c => c.classList.remove('erreur'));
+      const g = document.getElementById('story-erreur'); g.textContent = ''; g.classList.remove('visible');
+    }
+
+    function showFormErrors(formSel, globalId, err) {
+      let premier = null; const reste = [];
+      Object.entries(err || {}).forEach(([champ, msgs]) => {
+        const texte = Array.isArray(msgs) ? msgs.join(' ') : String(msgs);
+        const bloc = document.querySelector(`${formSel} [data-champ="${champ}"]`);
+        if (bloc) {
+          bloc.classList.add('erreur');
+          bloc.querySelector('.us-msg-erreur').textContent = texte;
+          premier = premier || bloc;
+        } else reste.push(texte);
+      });
+      if (reste.length) { const g = document.getElementById(globalId); g.textContent = reste.join(' '); g.classList.add('visible'); }
+      (premier?.querySelector('input,textarea,select') || document.getElementById(globalId))?.focus?.();
+    }
+
+    function resetStoryForm(projectId) {
+      clearStoryErrors();
+      document.getElementById('story-id').value = '';
+      populateProjectSelect('story-project', projectId);
+      onStoryProjectChange();
+      ['story-title', 'story-persona', 'story-action', 'story-benefit', 'story-criteria', 'story-notes'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('story-notes-bloc').open = false;
+      STORY_FORM.points = 0; STORY_FORM.priority = 50;
+      renderPointsSegment(); renderPrioritySegment(); updateStoryPreview();
+    }
+
+    function openCreateStoryModal(options = {}) {
       if (STATE.projects.length === 0) {
-        showToast("Créez d'abord un projet avant d'ajouter une User Story.", 'error');
+        showToast("Créez d'abord un projet avant d'ajouter une user story.", 'error');
         switchTab('projects');
         openCreateProjectModal();
         return;
       }
-      document.getElementById('modal-story-title').textContent = "Nouvelle User Story";
-      document.getElementById('story-id').value = "";
-      populateProjectSelect('story-project');
-      populateSprintSelect('story-sprint');
-      document.getElementById('story-title').value = "";
-      document.getElementById('story-persona').value = "Utilisateur";
-      document.getElementById('story-action').value = "";
-      document.getElementById('story-benefit').value = "";
-      document.getElementById('story-criteria').value = "";
-      document.getElementById('story-points').value = "5";
-      document.getElementById('story-priority').value = "80";
-      document.getElementById('story-status').value = "BACKLOG";
-      openModal('modal-story');
+      const pid = options.project || (STATE.selectedProjectFilter !== 'ALL' ? STATE.selectedProjectFilter : STATE.projects[0].id);
+      resetStoryForm(pid);
+      if (STATE.epicFilter) populateEpicSelect(pid, STATE.epicFilter);
+      document.getElementById('modal-story-title').textContent = 'Nouvelle user story';
+      document.getElementById('modal-story-sous-titre').textContent = "Décrivez le besoin du point de vue de l'utilisateur.";
+      document.getElementById('story-project').disabled = false;
+      document.getElementById('story-actions-gauche').classList.add('hidden');
+      document.getElementById('story-btn-save-new').classList.remove('hidden');
+      openStoryModal();
+      document.getElementById('story-title').focus();
     }
 
     function openEditStoryModal(id) {
       const s = STATE.stories.find(x => x.id === id);
       if (!s) return;
-      document.getElementById('modal-story-title').textContent = `Modifier ${s.code}`;
+      clearStoryErrors();
       document.getElementById('story-id').value = s.id;
       populateProjectSelect('story-project', s.project);
-      populateSprintSelect('story-sprint', s.sprint);
+      document.getElementById('story-project').disabled = true;     // une story ne change pas de projet
+      populateSprintSelect('story-sprint', s.sprint, s.project);
+      document.getElementById('story-sprint').options[0].textContent = 'Product Backlog (non planifiée)';
+      [...document.getElementById('story-sprint').options].forEach(o => {
+        const sp = STATE.sprints.find(x => String(x.id) === o.value);
+        if (sp && sp.status === 'COMPLETED' && String(sp.id) !== String(s.sprint)) o.disabled = true;
+      });
+      populateEpicSelect(s.project, s.epic);
+      populatePersonas(s.project);
       document.getElementById('story-title').value = s.title;
-      document.getElementById('story-persona').value = s.persona || "Utilisateur";
-      document.getElementById('story-action').value = s.action || "";
-      document.getElementById('story-benefit').value = s.benefit || "";
-      document.getElementById('story-criteria').value = s.acceptance_criteria || "";
-      document.getElementById('story-points').value = s.story_points || 5;
-      document.getElementById('story-priority').value = s.priority || 80;
-      document.getElementById('story-status').value = s.status || "BACKLOG";
+      document.getElementById('story-persona').value = s.persona || '';
+      document.getElementById('story-action').value = s.action || '';
+      document.getElementById('story-benefit').value = s.benefit || '';
+      document.getElementById('story-criteria').value = s.acceptance_criteria || '';
+      document.getElementById('story-notes').value = s.notes || '';
+      document.getElementById('story-notes-bloc').open = Boolean(s.notes);
+      document.getElementById('story-status').value = s.status || 'BACKLOG';
+      onStorySprintChange();
+      STORY_FORM.points = s.story_points || 0; STORY_FORM.priority = s.priority || 50;
+      renderPointsSegment(); renderPrioritySegment(); updateStoryPreview();
+      document.getElementById('modal-story-title').textContent = `${s.code} · ${s.title}`;
+      document.getElementById('modal-story-sous-titre').textContent = s.total_tasks
+        ? `${s.completed_tasks}/${s.total_tasks} tâches terminées${s.sprint_name ? ' · ' + s.sprint_name : ''}`
+        : (s.sprint_name || 'Dans le Product Backlog');
+      document.getElementById('story-actions-gauche').classList.toggle('hidden', !canPerform('PO'));
+      document.getElementById('story-btn-save-new').classList.add('hidden');
+      openStoryModal();
+    }
+
+    function openStoryModal() {
       openModal('modal-story');
+      if (window.lucide) lucide.createIcons();
+      document.addEventListener('keydown', storyModalKeys);
+    }
+
+    function closeStoryModal() {
+      closeModal('modal-story');
+      document.removeEventListener('keydown', storyModalKeys);
+    }
+
+    function storyModalKeys(e) {
+      if (document.getElementById('modal-story').classList.contains('hidden')) return;
+      if (!document.getElementById('modal-epic').classList.contains('hidden')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeStoryModal(); }
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); document.getElementById('story-btn-save').click(); }
     }
 
     async function handleStorySubmit(e) {
       e.preventDefault();
+      clearStoryErrors();
       const id = document.getElementById('story-id').value;
+      const etEncore = e.submitter && e.submitter.dataset.suite === 'nouvelle';
+      const epic = document.getElementById('story-epic').value;
       const payload = {
-        project: document.getElementById('story-project').value,
-        sprint: document.getElementById('story-sprint').value || null,
+        project: Number(document.getElementById('story-project').value),
+        sprint: document.getElementById('story-sprint').value ? Number(document.getElementById('story-sprint').value) : null,
+        epic: epic && epic !== '__new' ? Number(epic) : null,
         title: document.getElementById('story-title').value.trim(),
         persona: document.getElementById('story-persona').value.trim(),
         action: document.getElementById('story-action').value.trim(),
         benefit: document.getElementById('story-benefit').value.trim(),
         acceptance_criteria: document.getElementById('story-criteria').value.trim(),
-        story_points: parseInt(document.getElementById('story-points').value),
-        priority: parseInt(document.getElementById('story-priority').value),
+        notes: document.getElementById('story-notes').value.trim(),
+        story_points: STORY_FORM.points,
+        priority: STORY_FORM.priority,
         status: document.getElementById('story-status').value
       };
-      const res = await fetch(id ? `/api/stories/${id}/` : '/api/stories/', {
-        method: id ? 'PUT' : 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (res.ok) {
-        closeModal('modal-story');
-        showToast("User Story enregistrée.");
+      // Vérifications immédiates (le serveur vérifie aussi tout)
+      const manque = {};
+      if (!payload.title) manque.title = 'Donnez un titre court à la story.';
+      if (!payload.persona) manque.persona = "Indiquez le rôle de l'utilisateur (ex. étudiant).";
+      if (!payload.action) manque.action = "Décrivez ce que l'utilisateur veut faire.";
+      if (!payload.benefit) manque.benefit = 'Expliquez la valeur apportée.';
+      if (Object.keys(manque).length) { showFormErrors('#story-form', 'story-erreur', manque); return; }
+
+      const boutons = document.querySelectorAll('#story-form button[type=submit]');
+      boutons.forEach(b => b.disabled = true);
+      try {
+        const res = await fetch(id ? `/api/stories/${id}/` : '/api/stories/', {
+          method: id ? 'PATCH' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { showFormErrors('#story-form', 'story-erreur', data.detail ? { detail: data.detail } : data); return; }
+        showToast(id ? `${data.code} mise à jour.` : `${data.code} ajoutée au backlog.`);
         await loadAllData();
-      } else {
-        const err = await res.json();
-        showToast("Erreur : " + JSON.stringify(err), 'error');
+        if (etEncore) {
+          resetStoryForm(payload.project);
+          if (payload.epic) populateEpicSelect(payload.project, payload.epic);
+          document.getElementById('story-persona').value = data.persona || payload.persona;   // souvent le même rôle
+          updateStoryPreview();
+          document.getElementById('story-title').focus();
+        } else closeStoryModal();
+      } catch (err) {
+        showFormErrors('#story-form', 'story-erreur', { detail: "Connexion au serveur impossible. Vos saisies sont conservées : réessayez." });
+      } finally {
+        boutons.forEach(b => b.disabled = false);
       }
     }
 
     function deleteStory(id) {
+      const s = STATE.stories.find(x => x.id === id);
       openConfirmModal({
-        title: "Supprimer la User Story",
-        message: "Êtes-vous sûr de vouloir supprimer cette User Story et toutes ses sous-tâches associées ?",
-        confirmText: "Supprimer",
+        title: 'Supprimer la user story',
+        message: `${s ? s.code + ' « ' + s.title + ' »' : 'Cette story'} et ${s && s.total_tasks ? s.total_tasks + ' tâche(s)' : 'ses tâches'} seront supprimées définitivement.`,
+        confirmText: 'Supprimer',
         danger: true,
         onConfirm: async () => {
           const res = await fetch(`/api/stories/${id}/`, { method: 'DELETE' });
-          if (res.ok) { showToast("User Story supprimée."); await loadAllData(); }
+          if (res.ok) { closeStoryModal(); showToast('User story supprimée.'); await loadAllData(); }
+          else showToast("Suppression impossible.", 'error');
         }
       });
+    }
+
+    function deleteStoryFromModal() { deleteStory(Number(document.getElementById('story-id').value)); }
+
+    async function duplicateStory() {
+      const id = document.getElementById('story-id').value;
+      const res = await fetch(`/api/stories/${id}/duplicate/`, { method: 'POST' });
+      if (!res.ok) { showToast('Duplication impossible.', 'error'); return; }
+      const copie = await res.json();
+      await loadAllData();
+      showToast(`${copie.code} créée à partir de la story.`);
+      openEditStoryModal(copie.id);
+    }
+
+    // ---------- Epics ----------
+    const EPIC_COULEURS = ['#2f6bd8', '#12805c', '#b7791f', '#7a5af8', '#c4372f', '#0e7490', '#be185d', '#475467'];
+    let EPIC_DEPUIS_STORY = false;
+
+    function renderEpicColors(choisie) {
+      STORY_FORM.epicColor = choisie;
+      document.getElementById('epic-couleurs').innerHTML = EPIC_COULEURS.map(c =>
+        `<button type="button" style="background:${c}" aria-pressed="${c === choisie}" aria-label="Couleur ${c}" onclick="renderEpicColors('${c}')"></button>`).join('');
+    }
+
+    function openEpicModal(id = null, depuisStory = false) {
+      if (!STATE.projects.length) { showToast("Créez d'abord un projet.", 'error'); return; }
+      EPIC_DEPUIS_STORY = depuisStory;
+      const e = id ? (STATE.epics || []).find(x => x.id === id) : null;
+      document.querySelectorAll('#modal-epic .us-champ.erreur').forEach(c => c.classList.remove('erreur'));
+      document.getElementById('epic-erreur').classList.remove('visible');
+      const pid = e ? e.project : (depuisStory ? document.getElementById('story-project').value
+        : (STATE.selectedProjectFilter !== 'ALL' ? STATE.selectedProjectFilter : STATE.projects[0].id));
+      populateProjectSelect('epic-project', pid);
+      document.getElementById('epic-project').disabled = Boolean(e) || depuisStory;
+      document.getElementById('epic-id').value = e ? e.id : '';
+      document.getElementById('epic-title').value = e ? e.title : '';
+      document.getElementById('epic-description').value = e ? e.description : '';
+      renderEpicColors(e ? e.color : EPIC_COULEURS[(STATE.epics || []).filter(x => String(x.project) === String(pid)).length % EPIC_COULEURS.length]);
+      document.getElementById('modal-epic-title').textContent = e ? `Modifier ${e.code}` : 'Nouvelle epic';
+      document.getElementById('epic-btn-delete').classList.toggle('hidden', !e);
+      openModal('modal-epic');
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('epic-title').focus();
+    }
+
+    function closeEpicModal() { closeModal('modal-epic'); }
+
+    async function handleEpicSubmit(ev) {
+      ev.preventDefault();
+      const id = document.getElementById('epic-id').value;
+      const payload = {
+        project: Number(document.getElementById('epic-project').value),
+        title: document.getElementById('epic-title').value.trim(),
+        description: document.getElementById('epic-description').value.trim(),
+        color: STORY_FORM.epicColor
+      };
+      document.querySelectorAll('#modal-epic .us-champ.erreur').forEach(c => c.classList.remove('erreur'));
+      if (!payload.title) { showFormErrors('#modal-epic', 'epic-erreur', { title: "Donnez un titre à l'epic." }); return; }
+      const res = await fetch(id ? `/api/epics/${id}/` : '/api/epics/', { method: id ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { showFormErrors('#modal-epic', 'epic-erreur', data); return; }
+      closeEpicModal();
+      showToast(id ? 'Epic mise à jour.' : `Epic ${data.code} créée.`);
+      await loadAllData();
+      if (EPIC_DEPUIS_STORY) populateEpicSelect(payload.project, data.id);
+    }
+
+    function deleteEpic() {
+      const id = Number(document.getElementById('epic-id').value);
+      const e = (STATE.epics || []).find(x => x.id === id);
+      openConfirmModal({
+        title: "Supprimer l'epic",
+        message: `L'epic « ${e ? e.title : ''} » sera supprimée. Ses ${e ? e.stories_count : ''} stories sont conservées, sans epic.`,
+        confirmText: 'Supprimer', danger: true,
+        onConfirm: async () => {
+          const res = await fetch(`/api/epics/${id}/`, { method: 'DELETE' });
+          if (res.ok) { closeEpicModal(); if (String(STATE.epicFilter) === String(id)) STATE.epicFilter = null; showToast('Epic supprimée.'); await loadAllData(); }
+        }
+      });
+    }
+
+    // ---------- Import depuis les besoins d'un projet SmartProjects ----------
+    const IMPORT = { etape: 1, sources: [], source: null, projet: null, apercu: null, enCours: false };
+
+    async function openImportModal() {
+      if (!STATE.projects.length) { showToast("Créez d'abord un projet Scrum.", 'error'); switchTab('projects'); openCreateProjectModal(); return; }
+      IMPORT.projet = STATE.selectedProjectFilter !== 'ALL' ? Number(STATE.selectedProjectFilter) : STATE.projects[0].id;
+      IMPORT.apercu = null; IMPORT.source = null;
+      openModal('modal-import');
+      document.getElementById('import-corps').innerHTML = `<div class="us-chargement"><div class="us-roue"></div>Recherche de vos projets…</div>`;
+      const res = await fetch('/api/stories/import_sources/');
+      IMPORT.sources = res.ok ? await res.json() : [];
+      renderImportStep1();
+    }
+
+    function renderImportStep1() {
+      IMPORT.etape = 1;
+      const corps = document.getElementById('import-corps');
+      document.getElementById('import-btn-retour').classList.add('hidden');
+      const btn = document.getElementById('import-btn-action');
+      btn.textContent = "Générer l'aperçu"; btn.classList.remove('hidden');
+      if (!IMPORT.sources.length) {
+        corps.innerHTML = `<div class="us-vide"><strong>Aucun projet avec des besoins</strong>
+          Décrivez d'abord un projet dans SmartProjects et générez ses besoins depuis le chat : ils serviront de base aux user stories.
+          <div class="us-actions"><a class="us-btn us-btn-primaire" href="/projets/">Ouvrir mes projets</a></div></div>`;
+        btn.classList.add('hidden');
+        document.getElementById('import-pied-info').textContent = '';
+        return;
+      }
+      corps.innerHTML = `
+        <div class="us-champ"><span class="us-etiquette">1. Projet SmartProjects source (ses besoins)</span>
+          <div class="us-sources">${IMPORT.sources.map(p => `<button type="button" class="us-source" aria-pressed="${IMPORT.source === p.id}" onclick="IMPORT.source=${p.id}; renderImportStep1();">
+            <b>${esc(p.nom)}</b><span>${p.besoins_fonctionnels} besoin(s) fonctionnel(s) · ${p.besoins_non_fonctionnels} non fonctionnel(s)</span></button>`).join('')}</div></div>
+        <div class="us-champ"><label for="import-projet">2. Backlog Scrum de destination</label>
+          <select id="import-projet" onchange="IMPORT.projet=Number(this.value)">${STATE.projects.map(p => `<option value="${p.id}" ${p.id === IMPORT.projet ? 'selected' : ''}>${esc(p.key)} — ${esc(p.name)}</option>`).join('')}</select>
+          <div class="us-aide">Les stories arrivent dans le Product Backlog (non planifiées), regroupées par epic. Rien n'est enregistré avant votre validation.</div></div>`;
+      btn.disabled = !IMPORT.source;
+      document.getElementById('import-pied-info').textContent = IMPORT.source ? '' : 'Choisissez un projet source.';
+    }
+
+    async function importNext() {
+      if (IMPORT.etape === 1) return genererApercuImport();
+      return appliquerImport();
+    }
+
+    async function genererApercuImport() {
+      if (!IMPORT.source || IMPORT.enCours) return;
+      IMPORT.enCours = true;
+      const btn = document.getElementById('import-btn-action'); btn.disabled = true;
+      document.getElementById('import-corps').innerHTML = `<div class="us-chargement"><div class="us-roue"></div>
+        <div><b style="color:var(--ink)">L'IA rédige votre backlog…</b><br>Epics, récits, critères d'acceptation et estimations. Comptez 10 à 40 secondes.</div></div>`;
+      try {
+        const res = await fetch('/api/stories/import_preview/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project: IMPORT.projet, source: IMPORT.source }) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || data.detail || 'Génération impossible.');
+        IMPORT.apercu = data;
+        renderImportStep2();
+      } catch (err) {
+        renderImportStep1();
+        document.getElementById('import-corps').insertAdjacentHTML('afterbegin', `<div class="us-erreur-globale visible">${esc(err.message)}</div>`);
+      } finally {
+        IMPORT.enCours = false; btn.disabled = !IMPORT.source;
+      }
+    }
+
+    function renderImportStep2() {
+      IMPORT.etape = 2;
+      const a = IMPORT.apercu;
+      document.getElementById('import-btn-retour').classList.remove('hidden');
+      a.epics.forEach(e => e.stories.forEach(s => { if (s.garder === undefined) s.garder = !s.deja_present; }));
+      document.getElementById('import-corps').innerHTML = `<p class="us-conseil" style="margin:0 0 12px">Proposition rédigée à partir de « <b>${esc(a.source)}</b> ». Décochez ce que vous ne voulez pas garder ; tout reste modifiable ensuite.</p>`
+        + a.epics.map((e, ei) => `<section class="us-import-epic"><header><i data-lucide="folder-kanban" class="w-4 h-4"></i>${esc(e.title)}
+            <span class="us-sprint" style="margin:0 0 0 auto">${e.stories.length} stor${e.stories.length > 1 ? 'ies' : 'y'}</span></header>`
+          + e.stories.map((s, si) => `<label class="us-import-story">
+              <input type="checkbox" ${s.garder ? 'checked' : ''} onchange="IMPORT.apercu.epics[${ei}].stories[${si}].garder=this.checked; majPiedImport();">
+              <div style="min-width:0"><div class="us-titre">${esc(s.title)}${s.deja_present ? ' <span class="us-puce a-completer">déjà dans le backlog</span>' : ''}</div>
+                <div class="us-recit" style="-webkit-line-clamp:unset">En tant ${esc(elision('que', s.persona))}, je veux <b>${esc(s.action)}</b> ${esc(elision('afin de', s.benefit))}.</div>
+                ${s.acceptance_criteria ? `<ul>${s.acceptance_criteria.split('\n').map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</div>
+              <div class="us-import-infos"><div class="us-points ${s.story_points ? '' : 'vide'}" style="min-width:34px">${s.story_points || '?'}</div>
+                <span class="us-prio ${niveauPriorite(s.priority).cls}"><i></i>${niveauPriorite(s.priority).label}</span></div>
+            </label>`).join('') + `</section>`).join('');
+      if (window.lucide) lucide.createIcons();
+      majPiedImport();
+    }
+
+    function majPiedImport() {
+      const n = IMPORT.apercu.epics.reduce((a, e) => a + e.stories.filter(s => s.garder).length, 0);
+      const btn = document.getElementById('import-btn-action');
+      btn.textContent = n ? `Ajouter ${n} stor${n > 1 ? 'ies' : 'y'} au backlog` : 'Aucune story sélectionnée';
+      btn.disabled = !n;
+      document.getElementById('import-pied-info').textContent = `Généré par ${IMPORT.apercu.modele || "l'IA"} · à relire avant de planifier`;
+    }
+
+    async function appliquerImport() {
+      const epics = IMPORT.apercu.epics.map(e => ({ title: e.title, description: e.description, stories: e.stories.filter(s => s.garder) }))
+        .filter(e => e.stories.length);
+      const btn = document.getElementById('import-btn-action'); btn.disabled = true;
+      const res = await fetch('/api/stories/import_apply/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project: IMPORT.projet, epics }) });
+      const data = await res.json().catch(() => ({}));
+      btn.disabled = false;
+      if (!res.ok) { showToast(data.error || 'Import impossible.', 'error'); return; }
+      closeModal('modal-import');
+      await loadAllData();
+      const sel = document.getElementById('header-project-select');
+      if (sel) { sel.value = String(IMPORT.projet); onProjectFilterChange(String(IMPORT.projet)); }
+      showToast(`${data.count} user stories ajoutées au backlog.`);
     }
 
     function renderTasksTable() {
@@ -2374,16 +3064,16 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
           'TODO': 'bg-[#f5f6f8] text-[#334155] border-[#e3e6eb]'
         }[t.status] || 'bg-[#f5f6f8] text-[#334155]';
 
-        const assignedName = t.assigned_to_details ? (t.assigned_to_details.full_name || t.assigned_to_details.username) : 'Non assigné';
+        const assignedName = esc(t.assigned_to_details ? (t.assigned_to_details.full_name || t.assigned_to_details.username) : 'Non assigné');
         const initials = assignedName === 'Non assigné' ? '—' : assignedName.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
         tr.innerHTML = `
-          <td class="p-3.5 ticket-id font-mono text-[12px] font-semibold text-[#2f6bd8] tracking-[-0.01em]">${t.code}</td>
+          <td class="p-3.5 ticket-id font-mono text-[12px] font-semibold text-[#2f6bd8] tracking-[-0.01em]">${esc(t.code)}</td>
           <td class="p-3.5">
-            <div class="ticket-title font-semibold text-[13.5px] text-[#0f172a] leading-[1.45] tracking-[-0.015em]">${t.title}</div>
-            ${t.blocked_reason ? `<div class="text-[11px] text-[#c4372f] font-medium mt-0.5">Blocage : ${t.blocked_reason}</div>` : ''}
+            <div class="ticket-title font-semibold text-[13.5px] text-[#0f172a] leading-[1.45] tracking-[-0.015em]">${esc(t.title)}</div>
+            ${t.blocked_reason ? `<div class="text-[11px] text-[#c4372f] font-medium mt-0.5">Blocage : ${esc(t.blocked_reason)}</div>` : ''}
           </td>
-          <td class="p-3.5 badge-tag font-mono text-[11px] text-[#5b6a85] font-semibold">${t.story_code || '—'}</td>
+          <td class="p-3.5 badge-tag font-mono text-[11px] text-[#5b6a85] font-semibold">${esc(t.story_code || '—')}</td>
           <td class="p-3.5">
             <span class="inline-flex items-center gap-2 text-xs text-[#334155] font-medium">
               <span class="w-6 h-6 rounded-full bg-[#0f172a] text-white text-[10px] font-mono font-bold grid place-items-center">${initials}</span>
@@ -2484,21 +3174,24 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         await loadAllData();
       } else {
         const err = await res.json();
-        showToast("Erreur : " + JSON.stringify(err), 'error');
+        showToast(messageErreur(err), 'error');
       }
     }
 
     async function updateTaskStatusFast(id, newStatus) {
       let blockedReason = "";
       if (newStatus === 'BLOCKED') {
-        blockedReason = "En attente de résolution technique";
+        const raison = window.prompt("Qu'est-ce qui bloque cette tâche ? (dépendance, question, bug…)", '');
+        if (raison === null) { renderTasksTable(); if (window.lucide) lucide.createIcons(); return; }
+        blockedReason = raison.trim() || "Raison non précisée";
       }
-      await fetch(`/api/tasks/${id}/move/`, {
+      const res = await fetch(`/api/tasks/${id}/move/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus, blocked_reason: blockedReason })
       });
-      showToast(`Statut mis à jour.`);
+      if (!res.ok) { showToast(messageErreur(await res.json().catch(() => ({}))), 'error'); }
+      else showToast(`Statut mis à jour.`);
       await loadAllData();
     }
 
@@ -2549,7 +3242,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         tr.className = 'table-row-hover transition-colors';
 
         const u = m.user_details || {};
-        const fullName = u.full_name || u.username;
+        const fullName = esc(u.full_name || u.username);
         const initials = fullName.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
         const roleBadge = {
@@ -2573,9 +3266,9 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
           <td class="p-3.5 text-[#5b6a85] font-mono text-[11px]">${u.email || '—'}</td>
           <td class="p-3.5 font-mono text-[11px] text-[#2f6bd8] font-semibold">${STATE.projects.find(x => x.id === m.project)?.name || '—'}</td>
           <td class="p-3.5">
-            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-semibold ${roleBadge}">${m.role_display || m.role}</span>
+            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-semibold ${roleBadge}">${esc(m.role_display || m.role)}</span>
           </td>
-          <td class="p-3.5 text-[#475467] max-w-xs">${m.skills || '—'}</td>
+          <td class="p-3.5 text-[#475467] max-w-xs">${esc(m.skills || '—')}</td>
           <td class="p-3.5">
             <div class="flex items-center gap-2">
               <div class="w-20 bg-[#e3e6eb] rounded-full h-1.5 overflow-hidden">
@@ -2619,7 +3312,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
 
       cards.innerHTML = STATE.members.map(m => {
         const u = m.user_details || {};
-        const name = u.full_name || u.username || 'Collaborateur';
+        const name = esc(u.full_name || u.username || 'Collaborateur');
         const mTasks = STATE.tasks.filter(t => t.assigned_to === m.user && t.status !== 'DONE');
         const used = mTasks.reduce((a, t) => a + (t.estimated_hours || 0), 0);
         const cap = m.capacity_hours_per_sprint || 35;
@@ -2637,11 +3330,11 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
             <div class="flex items-center justify-between">
               <div>
                 <div class="font-bold text-xs text-[#0f172a]">${name}</div>
-                <div class="text-[11px] text-[#5b6a85]">${m.role_display || m.role}</div>
+                <div class="text-[11px] text-[#5b6a85]">${esc(m.role_display || m.role)}</div>
               </div>
               <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold ${statusClass}">${statusLabel}</span>
             </div>
-            <div class="text-[11px] text-[#475467] truncate">${m.skills || 'Compétences générales'}</div>
+            <div class="text-[11px] text-[#475467] truncate">${esc(m.skills || 'Compétences générales')}</div>
             <div class="space-y-1">
               <div class="flex justify-between font-mono text-[11px]">
                 <span class="text-[#5b6a85]">${mTasks.length} tâche(s) active(s)</span>
@@ -2813,7 +3506,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         await loadAllData();
       } else {
         const err = await res.json().catch(() => ({}));
-        showToast(err.error || ("Erreur : " + JSON.stringify(err)), 'error');
+        showToast(messageErreur(err), 'error');
       }
     }
 
@@ -2872,18 +3565,18 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
           card.draggable = true;
           card.ondragstart = (ev) => { STATE.draggedTaskId = t.id; ev.dataTransfer.setData('text/plain', t.id); };
 
-          const uName = t.assigned_to_details ? (t.assigned_to_details.full_name || t.assigned_to_details.username) : 'Non assigné';
+          const uName = esc(t.assigned_to_details ? (t.assigned_to_details.full_name || t.assigned_to_details.username) : 'Non assigné');
           const initials = uName === 'Non assigné' ? '?' : uName.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
           card.innerHTML = `
             <div class="flex items-center justify-between">
-              <span class="ticket-id font-mono text-[12px] font-semibold text-[#2f6bd8] tracking-[-0.01em]">${t.code}</span>
-              <span class="badge-tag px-2 py-0.5 rounded bg-[#f5f6f8] font-mono text-[11px] text-[#475467] font-semibold">${t.story_code || 'US'}</span>
+              <span class="ticket-id font-mono text-[12px] font-semibold text-[#2f6bd8] tracking-[-0.01em]">${esc(t.code)}</span>
+              <span class="badge-tag px-2 py-0.5 rounded bg-[#f5f6f8] font-mono text-[11px] text-[#475467] font-semibold">${esc(t.story_code || 'US')}</span>
             </div>
-            <div class="ticket-title font-semibold text-[13.5px] text-[#0f172a] leading-[1.45] tracking-[-0.015em]">${t.title}</div>
+            <div class="ticket-title font-semibold text-[13.5px] text-[#0f172a] leading-[1.45] tracking-[-0.015em]">${esc(t.title)}</div>
             ${t.blocked_reason ? `
               <div class="p-2 rounded-lg bg-[#fcefee] border border-[#ff7b72]/40 text-[11px] text-[#a92d26] font-medium">
-                Motif : ${t.blocked_reason}
+                Motif : ${esc(t.blocked_reason)}
               </div>
             ` : ''}
             <div class="pt-2 border-t border-[#e3e6eb] flex items-center justify-between text-[11px]">
@@ -2923,7 +3616,10 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
 
       let blockedReason = "";
       if (targetStatus === 'BLOCKED') {
-        blockedReason = "En attente de résolution technique";
+        // Un blocage sans raison n'aide personne au Daily Scrum : on demande ce qui bloque
+        const raison = window.prompt("Qu'est-ce qui bloque cette tâche ? (dépendance, question, bug…)", '');
+        if (raison === null) return;                       // annulé : la carte ne bouge pas
+        blockedReason = raison.trim() || "Raison non précisée";
       }
 
       const res = await fetch(`/api/tasks/${taskId}/move/`, {
@@ -2933,8 +3629,12 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
       });
 
       if (res.ok) {
-        showToast(`Carte déplacée.`);
+        const t = STATE.tasks.find(x => String(x.id) === String(taskId));
+        showToast(`${t ? t.code : 'Tâche'} → ${{ TODO: 'À faire', IN_PROGRESS: 'En cours', BLOCKED: 'Bloqué', DONE: 'Terminé' }[targetStatus]}.`);
         await loadAllData();
+      } else {
+        const err = await res.json().catch(() => ({}));
+        showToast(messageErreur(err), 'error');
       }
     }
 
@@ -3075,7 +3775,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         div.className = 'text-xs space-y-1';
         div.innerHTML = `
           <div class="flex justify-between font-mono text-[11px]">
-            <span class="font-semibold text-[#334155]">${s.name}</span>
+            <span class="font-semibold text-[#334155]">${esc(s.name)}</span>
             <span class="text-[#0f172a] font-bold">${achieved} / ${planned} pts (${pct}%)</span>
           </div>
           <div class="w-full bg-[#f5f6f8] rounded-full h-2 overflow-hidden">
@@ -3196,7 +3896,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         maxBadge.textContent = `Max autorisé : ${maxDailyHours}h / jour`;
       }
       if (banner) {
-        const projName = project ? project.name : 'Projet actif';
+        const projName = esc(project ? project.name : 'Projet actif');
         if (teamCount > 0) {
           banner.innerHTML = `
             <div class="flex items-center justify-between">
@@ -3302,23 +4002,31 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
       });
     }
 
+    let POKER_REQ = 0;
     async function loadPokerSession(storyId) {
       if (!storyId) return;
-      const res = await fetch(`/api/poker/current/?story_id=${storyId}`);
-      if (!res.ok) return;
-      const session = await res.json();
-      if (session.empty) return;
+      const num = ++POKER_REQ;                 // seule la dernière story demandée s'affiche (pas de réponse tardive qui écrase)
+      // Une seule requête à la fois par story (sinon deux sessions de vote peuvent naître en même temps)
+      STATE.pokerEnCours = STATE.pokerEnCours || {};
+      if (!STATE.pokerEnCours[storyId]) {
+        STATE.pokerEnCours[storyId] = fetch(`/api/poker/current/?story_id=${storyId}`)
+          .then(r => r.ok ? r.json() : null).catch(() => null)
+          .finally(() => { delete STATE.pokerEnCours[storyId]; });
+      }
+      const session = await STATE.pokerEnCours[storyId];
+      if (!session || session.empty || num !== POKER_REQ) return;
       STATE.currentPokerSession = session;
 
       const story = STATE.stories.find(s => s.id === session.story) || {};
       document.getElementById('poker-story-code').textContent = session.story_code || story.code || 'US';
       document.getElementById('poker-story-cur-pts').textContent = `${session.story_points || story.story_points || 0} pts`;
       document.getElementById('poker-story-title').textContent = session.story_title || story.title || '';
+      const criteres = (story.acceptance_criteria || '').split('\n').map(l => l.trim()).filter(Boolean);
       document.getElementById('poker-story-invest').innerHTML = `
-        <div><b>En tant que :</b> ${story.persona || 'Utilisateur'}</div>
-        <div><b>Je veux :</b> ${story.action || '—'}</div>
-        <div><b>Afin de :</b> ${story.benefit || '—'}</div>
-        <div class="pt-1.5 border-t border-[#e3e6eb] text-[11px] text-[#5b6a85]"><b>Critères :</b> ${story.acceptance_criteria || '—'}</div>
+        <div class="us-phrase" style="font-size:13px">${esc(story.narrative || '')}</div>
+        <div class="pt-2 mt-2 border-t border-[#e3e6eb] text-[11px] text-[#5b6a85]"><b>Critères d'acceptation</b>
+          ${criteres.length ? `<ul style="margin:4px 0 0;padding-left:16px">${criteres.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '<div>Aucun : ajoutez-en avant d\'estimer, sinon l\'équipe estime à l\'aveugle.</div>'}
+        </div>
       `;
 
       renderPokerSessionState(session);
@@ -3335,7 +4043,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         ? 'px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-[#e9f6f0] text-[#12805c] border border-[#34c38f]/40'
         : 'px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-[#fdf6e7] text-[#b7791f] border border-[#f5b545]/40';
 
-      const myVote = (session.votes || []).find(v => !v.is_bot);
+      const myVote = (session.votes || []).find(v => v.user === STATE.me);
       STATE.mySelectedCard = myVote?.vote_value || null;
       document.getElementById('poker-my-vote-status').textContent = STATE.mySelectedCard ? `Carte ${STATE.mySelectedCard} sélectionnée` : 'Choisissez une carte';
       renderFibonacciDeck();
@@ -3360,13 +4068,13 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="font-bold text-xs text-[#0f172a]">${v.voter_name}</div>
-              <div class="text-[11px] text-[#5b6a85]">${v.role}</div>
+              <div class="font-bold text-xs text-[#0f172a]">${esc(v.voter_name)}</div>
+              <div class="text-[11px] text-[#5b6a85]">${esc(v.role)}</div>
             </div>
             ${voteDisplay}
           </div>
           <div class="text-[11px] text-[#475467] italic min-h-[32px]">
-            ${isRevealed && v.rationale ? `"${v.rationale}"` : (hasVoted ? 'Carte enregistrée (face cachée).' : 'En attente de vote...')}
+            ${isRevealed ? (v.rationale ? esc(v.rationale) : (hasVoted ? '' : "N'a pas voté.")) : (hasVoted ? 'Carte posée, face cachée.' : 'En attente de son vote…')}
           </div>
         `;
         grid.appendChild(card);
@@ -3374,9 +4082,13 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
 
       document.getElementById('poker-suggested-val').textContent = isRevealed && session.suggested_estimate ? `${session.suggested_estimate}p` : '—';
       document.getElementById('poker-consensus-pct').textContent = isRevealed ? `${session.consensus_percentage || 0}%` : '—';
-      document.getElementById('poker-consensus-text').textContent = isRevealed
-        ? `Recommandation Fibonacci : ${session.suggested_estimate} points (Consensus à ${session.consensus_percentage}%).`
-        : `Choisissez une carte puis révélez le vote.`;
+      const nums = (session.votes || []).map(v => parseInt(v.vote_value)).filter(n => !isNaN(n));
+      const ecart = nums.length ? Math.max(...nums) / Math.min(...nums) : 1;
+      document.getElementById('poker-consensus-text').textContent = !isRevealed
+        ? 'Chacun choisit sa carte en secret, puis on révèle.'
+        : (session.consensus_percentage < 60 || ecart >= 3
+          ? `Avis partagés (${session.consensus_percentage}% d'accord) : les votes extrêmes expliquent leur choix, puis lancez un nouveau tour.`
+          : `Estimation proposée : ${session.suggested_estimate} points (${session.consensus_percentage}% d'accord).`);
     }
 
     async function submitMyPokerVote(val) {
@@ -3387,13 +4099,13 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
       const res = await fetch(`/api/poker/${STATE.currentPokerSession.id}/vote/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ voter_name: 'Vote Principal', vote_value: val })
+        body: JSON.stringify({ vote_value: val })
       });
+      const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        const data = await res.json();
         renderPokerSessionState(data);
-        showToast(`Vote (${val} pts) enregistré.`);
-      }
+        showToast(val === '?' ? 'Vote « ? » enregistré.' : `Vote ${val} enregistré (carte cachée jusqu'à la révélation).`);
+      } else showToast(data.error || 'Vote impossible.', 'error');
     }
 
     async function simulateTeamPokerVotes() {
@@ -3405,7 +4117,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
       if (res.ok) {
         const data = await res.json();
         renderPokerSessionState(data);
-        showToast("Votes de l'équipe enregistrés.");
+        showToast("Votes simulés pour les membres qui n'avaient pas voté.");
       }
     }
 
@@ -3435,7 +4147,8 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         await loadAllData();
         renderPokerSessionState(data.session);
       } else {
-        showToast("Révélez d'abord les cartes pour calculer l'estimation.", 'error');
+        const err = await res.json().catch(() => ({}));
+        showToast(err.error || "Révélez d'abord les cartes pour calculer l'estimation.", 'error');
       }
     }
 
@@ -3475,7 +4188,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         <div class="grid grid-cols-4 gap-3">
           <div class="p-3.5 rounded-xl bg-[#eef3fc] border border-[#dce8fb]">
             <div class="text-[10px] uppercase text-[#2459bd] font-semibold">Sprint Actif</div>
-            <div class="text-sm font-bold text-[#0f172a] mt-0.5">${activeSprint.name || '—'}</div>
+            <div class="text-sm font-bold text-[#0f172a] mt-0.5">${esc(activeSprint.name || '—')}</div>
           </div>
           <div class="p-3.5 rounded-xl bg-[#e9f6f0] border border-[#34c38f]/40">
             <div class="text-[10px] uppercase text-[#12805c] font-semibold">User Stories Livrées</div>
@@ -3506,11 +4219,11 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
             <tbody class="divide-y divide-[#e3e6eb]">
               ${STATE.stories.length ? STATE.stories.map(s => `
                 <tr>
-                  <td class="p-2 font-mono font-bold text-[#2f6bd8]">${s.code}</td>
-                  <td class="p-2 font-medium text-[#0f172a]">${s.title}</td>
-                  <td class="p-2 text-[#475467]">${s.sprint_name || 'Backlog'}</td>
+                  <td class="p-2 font-mono font-bold text-[#2f6bd8]">${esc(s.code)}</td>
+                  <td class="p-2 font-medium text-[#0f172a]">${esc(s.title)}</td>
+                  <td class="p-2 text-[#475467]">${esc(s.sprint_name || 'Backlog')}</td>
                   <td class="p-2 font-mono font-bold">${s.story_points} pts</td>
-                  <td class="p-2 font-semibold">${s.status_display || s.status}</td>
+                  <td class="p-2 font-semibold">${esc(s.status_display || s.status)}</td>
                 </tr>
               `).join('') : '<tr><td colspan="5" class="p-4 text-center text-[#64748b]">Aucune User Story enregistrée.</td></tr>'}
             </tbody>
@@ -3522,9 +4235,9 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             ${STATE.members.length ? STATE.members.map(m => `
               <div class="p-2.5 rounded-lg border border-[#e3e6eb]">
-                <div class="font-bold text-[#0f172a]">${m.user_details?.full_name || m.user_details?.username}</div>
-                <div class="text-[10px] text-[#7a5af8] font-semibold">${m.role_display} • ${m.capacity_hours_per_sprint}h/sprint</div>
-                <div class="text-[10px] text-[#5b6a85] truncate">${m.skills || '—'}</div>
+                <div class="font-bold text-[#0f172a]">${esc(m.user_details?.full_name || m.user_details?.username)}</div>
+                <div class="text-[10px] text-[#7a5af8] font-semibold">${esc(m.role_display)} • ${m.capacity_hours_per_sprint}h/sprint</div>
+                <div class="text-[10px] text-[#5b6a85] truncate">${esc(m.skills || '—')}</div>
               </div>
             `).join('') : '<div class="col-span-3 text-[#64748b]">Aucun collaborateur affecté.</div>'}
           </div>
@@ -3579,7 +4292,16 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
       const sel = document.getElementById(elemId);
       if (!sel) return;
       sel.innerHTML = elemId === 'task-assigned' ? '<option value="">-- Non assigné --</option>' : '<option value="">-- Sélectionner --</option>';
-      STATE.users.forEach(u => {
+      let users = STATE.users;
+      if (elemId === 'task-assigned') {
+        // Une tâche ne peut être confiée qu'à un membre de l'équipe du projet de la story
+        const story = STATE.stories.find(s => String(s.id) === String(document.getElementById('task-story')?.value));
+        if (story) {
+          const ids = new Set(STATE.members.filter(m => String(m.project) === String(story.project)).map(m => String(m.user)));
+          users = users.filter(u => ids.has(String(u.id)));
+        }
+      }
+      users.forEach(u => {
         const opt = document.createElement('option');
         opt.value = u.id;
         opt.textContent = `${u.full_name || u.username} (${u.username})`;
@@ -3647,7 +4369,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         } else {
           assigneeChartEl.innerHTML = membersList.map(m => {
             const u = m.user_details || {};
-            const name = u.full_name || u.username || 'Collaborateur';
+            const name = esc(u.full_name || u.username || 'Collaborateur');
             const initials = name.split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
             const mTasks = STATE.tasks.filter(t => t.assigned_to === m.user);
             const nTodo = mTasks.filter(t => t.status === 'TODO').length;
@@ -3679,11 +4401,11 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
           blockedEl.innerHTML = blocked.slice(0, 3).map(t => `
             <div onclick="openEditTaskModal(${t.id})" class="p-3 rounded-xl bg-[#fcefee] border border-[#ff7b72]/40 cursor-pointer hover:border-[#c4372f] transition-all">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] font-bold text-[#c4372f]">${t.code}</span>
-                <span class="text-[10px] font-mono text-[#a92d26]">${t.story_code || ''}</span>
+                <span class="font-mono text-[11px] font-bold text-[#c4372f]">${esc(t.code)}</span>
+                <span class="text-[10px] font-mono text-[#a92d26]">${esc(t.story_code || '')}</span>
               </div>
-              <div class="text-xs font-bold text-[#0f172a] mt-0.5 truncate">${t.title}</div>
-              <div class="text-[11px] text-[#a92d26] mt-0.5 truncate">${t.blocked_reason || 'Dépendance technique'}</div>
+              <div class="text-xs font-bold text-[#0f172a] mt-0.5 truncate">${esc(t.title)}</div>
+              <div class="text-[11px] text-[#a92d26] mt-0.5 truncate">${esc(t.blocked_reason || 'Dépendance technique')}</div>
             </div>
           `).join('');
         }
@@ -3696,7 +4418,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
         } else {
           teamEl.innerHTML = STATE.members.slice(0, 4).map(m => {
             const u = m.user_details || {};
-            const name = u.full_name || u.username;
+            const name = esc(u.full_name || u.username);
             const used = STATE.tasks.filter(t => t.assigned_to === m.user && t.status !== 'DONE').reduce((a, t) => a + (t.estimated_hours || 0), 0);
             const cap = m.capacity_hours_per_sprint || 35;
             const pct = Math.min(100, Math.round((used / cap) * 100));
@@ -3715,9 +4437,9 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
 
       const blEl = document.getElementById('ov-backlog');
       if (blEl) {
-        const topStories = [...STATE.stories].sort((a, b) => (b.priority || 0) - (a.priority || 0)).slice(0, 4);
+        const topStories = storiesDuProjetCourant().filter(s => s.status !== 'DONE').sort((a, b) => (a.order - b.order) || (b.priority - a.priority)).slice(0, 4);
         if (topStories.length === 0) {
-          blEl.innerHTML = '<div class="py-6 text-center text-xs text-[#64748b]">Aucune User Story dans le Product Backlog.</div>';
+          blEl.innerHTML = '<div class="py-6 text-center text-xs text-[#64748b]">Aucune story à réaliser dans le Product Backlog.</div>';
         } else {
           blEl.innerHTML = topStories.map(s => {
             const sTasks = STATE.tasks.filter(t => t.story === s.id);
@@ -3727,8 +4449,8 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
             return `
             <div onclick="openEditStoryModal(${s.id})" class="py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#f8fafc] px-2 rounded-lg transition-colors">
               <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                <span class="font-mono text-[11px] font-bold text-[#b7791f] shrink-0">${s.code}</span>
-                <span class="text-xs font-semibold text-[#0f172a] truncate">${s.title}</span>
+                <span class="font-mono text-[11px] font-bold text-[#b7791f] shrink-0">${esc(s.code)}</span>
+                <span class="text-xs font-semibold text-[#0f172a] truncate">${esc(s.title)}</span>
               </div>
               <div class="hidden sm:flex items-center gap-2 w-36 shrink-0">
                 <div class="flex-1 h-2 rounded-full bg-[#e3e6eb] overflow-hidden">
@@ -3737,8 +4459,8 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
                 <span class="font-mono text-[10px] text-[#5b6a85] w-8 text-right">${sPct}%</span>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <span class="text-[10px] font-mono text-[#5b6a85]">P${s.priority}</span>
-                <span class="px-2 py-0.5 rounded-md bg-[#0f172a] text-white font-mono text-[10px] font-bold">${s.story_points}p</span>
+                <span class="us-prio ${niveauPriorite(s.priority).cls}" style="font-size:11px"><i></i>${niveauPriorite(s.priority).label}</span>
+                <span class="px-2 py-0.5 rounded-md bg-[#0f172a] text-white font-mono text-[10px] font-bold">${s.story_points || '?'}p</span>
               </div>
             </div>`;
           }).join('');
@@ -3904,7 +4626,7 @@ document.querySelector("main.main")?.classList.add("scrum-main-wide");
                 class="cmdk-item w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 text-left text-xs transition-colors">
           <div class="flex items-center gap-2.5 min-w-0">
             <i data-lucide="${it.icon}" class="w-3.5 h-3.5 text-[#2f6bd8] shrink-0"></i>
-            <span class="font-medium text-[#0f172a] truncate">${it.label}</span>
+            <span class="font-medium text-[#0f172a] truncate">${esc(it.label)}</span>
           </div>
           <span class="text-[10px] font-mono text-[#64748b] shrink-0">${it.group}</span>
         </button>

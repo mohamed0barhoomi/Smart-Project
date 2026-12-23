@@ -36,6 +36,7 @@
     var etat = "repos";           // repos | ecoute | transcription
     var flux = null, enregistreur = null, morceaux = [], debut = 0, minuteur = null;
     var reco = null, recoActive = false, texteFinal = "", textePartiel = "";
+    var pisteMicro = "";          // nom du micro réellement utilisé (diagnostic)
     var avant = "";               // texte déjà présent dans le champ avant la dictée
     var audioCtx = null, analyseur = null, animation = null, annule = false;
 
@@ -132,21 +133,41 @@
         return "";
     }
 
+    // Entrées qui n'enregistrent pas la voix (copie du son des haut-parleurs) : on ne les utilise jamais
+    var PAS_UN_MICRO = /mixage st[ée]r[ée]o|stereo mix|what u hear|wave out|loopback/i;
+    var OPTIONS_AUDIO = { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 };
+
+    function copier(objet, ajout) { var r = {}, k; for (k in objet) r[k] = objet[k]; for (k in ajout) r[k] = ajout[k]; return r; }
+
+    // Ouvre le micro choisi par le navigateur ; si c'est « Mixage stéréo » (silence quand rien ne joue),
+    // on bascule sur le premier vrai micro de l'ordinateur.
+    async function ouvrirMicro() {
+        var f = await navigator.mediaDevices.getUserMedia({ audio: OPTIONS_AUDIO });
+        var piste = f.getAudioTracks()[0];
+        if (!piste || !PAS_UN_MICRO.test(piste.label || "")) return f;
+        var entrees = (await navigator.mediaDevices.enumerateDevices()).filter(function (d) {
+            return d.kind === "audioinput" && d.deviceId && d.deviceId !== "default" && d.deviceId !== "communications"
+                && !PAS_UN_MICRO.test(d.label || "");
+        });
+        if (!entrees.length) return f;
+        f.getTracks().forEach(function (p) { p.stop(); });
+        return navigator.mediaDevices.getUserMedia({ audio: copier(OPTIONS_AUDIO, { deviceId: { exact: entrees[0].deviceId } }) });
+    }
+
     async function demarrer() {
         if (etat !== "repos") return;
         avant = champ.value;
         texteFinal = ""; textePartiel = ""; morceaux = []; annule = false;
         if (micro) {
             try {
-                flux = await navigator.mediaDevices.getUserMedia({
-                    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
-                });
+                flux = await ouvrirMicro();
             } catch (err) {
                 notifier(window.isSecureContext === false
                     ? "Le micro n'est disponible qu'en HTTPS ou sur http://127.0.0.1."
                     : "Accès au micro refusé : autorisez-le dans la barre d'adresse du navigateur.", "error");
                 return;
             }
+            pisteMicro = (flux.getAudioTracks()[0] || {}).label || "";
             var format = choisirFormat();
             enregistreur = new MediaRecorder(flux, format ? { mimeType: format, audioBitsPerSecond: 32000 } : undefined);
             enregistreur.ondataavailable = function (e) { if (e.data && e.data.size) morceaux.push(e.data); };
@@ -207,6 +228,7 @@
         var extension = /ogg/.test(blob.type) ? "ogg" : /mp4/.test(blob.type) ? "m4a" : "webm";
         var donnees = new FormData();
         donnees.append("audio", blob, "dictee." + extension);
+        if (pisteMicro) donnees.append("micro", pisteMicro);
         try {
             var rep = await fetch(bouton.dataset.url, {
                 method: "POST", body: donnees, credentials: "same-origin",

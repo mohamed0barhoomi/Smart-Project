@@ -256,7 +256,7 @@
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ouvrirPalette(); return; }
             if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !saisie(e.target)) { e.preventDefault(); ouvrirPalette(); }
         });
-        document.addEventListener('click', function (e) { if (e.target.closest('[data-palette]')) { e.preventDefault(); ouvrirPalette(); } });
+        document.addEventListener('click', function (e) { if (e.target.closest('button[data-palette], a[data-palette]')) { e.preventDefault(); ouvrirPalette(); } });
     }
 
     function init() { initMenus(); initTiroir(); initSuppressionAnnulable(); initLignes(); initPalette(); }

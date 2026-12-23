@@ -8,13 +8,17 @@ from django.http import HttpResponse
 from datetime import timedelta, date
 import csv
 
+from django.db import transaction
+from rest_framework.exceptions import PermissionDenied
+
 from .models import (
-    Project, Sprint, UserStory, Task, ProjectMember,
+    Epic, Project, Sprint, UserStory, Task, ProjectMember, FIBONACCI,
     SprintDailySnapshot, PlanningPokerSession, PlanningPokerVote,
     PokerSessionStatus, ScrumRole, ProjectStatus, SprintStatus, StoryStatus, TaskStatus
 )
+from .permissions import a_le_role, projets_visibles, role_dans
 from .serializers import (
-    ProjectSerializer, SprintSerializer, UserStorySerializer,
+    EpicSerializer, ProjectSerializer, SprintSerializer, UserStorySerializer,
     TaskSerializer, ProjectMemberSerializer, UserMinimalSerializer,
     SprintDailySnapshotSerializer, PlanningPokerSessionSerializer,
     PlanningPokerVoteSerializer
@@ -29,28 +33,33 @@ class ProjectViewSet(viewsets.ModelViewSet):
     serializer_class = ProjectSerializer
 
     def get_queryset(self):
-        if Sprint.objects.filter(name__icontains='Socle Technique').exists() or UserStory.objects.filter(code__startswith='SP-3').exists() or Project.objects.filter(client_name__icontains='Direction Générale').exists():
-            PlanningPokerVote.objects.all().delete()
-            PlanningPokerSession.objects.all().delete()
-            SprintDailySnapshot.objects.all().delete()
-            Task.objects.all().delete()
-            UserStory.objects.all().delete()
-            Sprint.objects.all().delete()
-            ProjectMember.objects.all().delete()
-            Project.objects.all().delete()
-        return super().get_queryset()
+        return super().get_queryset().filter(pk__in=projets_visibles(self.request.user))
+
+    def perform_create(self, serializer):
+        projet = serializer.save()
+        # Le créateur du projet en devient le Product Owner (et peut donc le voir et le gérer)
+        ProjectMember.objects.get_or_create(user=self.request.user, project=projet,
+                                            defaults={'role': ScrumRole.PRODUCT_OWNER})
+
+    def _exiger_po(self, projet):
+        if not a_le_role(self.request.user, projet, ScrumRole.PRODUCT_OWNER):
+            raise PermissionDenied("Seul le Product Owner du projet peut le modifier ou le supprimer.")
+
+    def perform_update(self, serializer):
+        self._exiger_po(serializer.instance)
+        serializer.save()
+
+    def perform_destroy(self, instance):
+        self._exiger_po(instance)
+        instance.delete()
 
     @action(detail=False, methods=['post'])
     def reset_data(self, request):
-        PlanningPokerVote.objects.all().delete()
-        PlanningPokerSession.objects.all().delete()
-        SprintDailySnapshot.objects.all().delete()
-        Task.objects.all().delete()
-        UserStory.objects.all().delete()
-        Sprint.objects.all().delete()
-        ProjectMember.objects.all().delete()
-        Project.objects.all().delete()
-        return Response({'status': 'cleared'})
+        """Vide l'espace : supprime uniquement les projets dont l'utilisateur est Product Owner."""
+        projets = Project.objects.filter(members__user=request.user, members__role=ScrumRole.PRODUCT_OWNER)
+        nombre = projets.count()
+        projets.delete()
+        return Response({'status': 'cleared', 'deleted_projects': nombre})
 
     @action(detail=True, methods=['get'])
     def backlog(self, request, pk=None):
@@ -166,7 +175,7 @@ class SprintViewSet(viewsets.ModelViewSet):
     serializer_class = SprintSerializer
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        qs = super().get_queryset().filter(project__in=projets_visibles(self.request.user))
         project_id = self.request.query_params.get('project')
         if project_id:
             qs = qs.filter(project_id=project_id)
@@ -458,14 +467,14 @@ class SprintViewSet(viewsets.ModelViewSet):
 
 class UserStoryViewSet(viewsets.ModelViewSet):
     """
-    CRUD complet pour les User Stories (US-33, US-56, US-57).
-    Gestion de l'affectation au sprint et priorité.
+    User stories du Product Backlog : CRUD, affectation au sprint, classement, duplication,
+    et génération à partir des besoins d'un projet SmartProjects (aperçu puis import).
     """
-    queryset = UserStory.objects.all().select_related('project', 'sprint').prefetch_related('tasks')
+    queryset = UserStory.objects.all().select_related('project', 'sprint', 'epic').prefetch_related('tasks__assigned_to')
     serializer_class = UserStorySerializer
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        qs = super().get_queryset().filter(project__in=projets_visibles(self.request.user))
         project_id = self.request.query_params.get('project')
         sprint_id = self.request.query_params.get('sprint')
         if project_id:
@@ -479,30 +488,112 @@ class UserStoryViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=['post'])
     def assign_sprint(self, request, pk=None):
-        """Affecter une story à un sprint ou la renvoyer au backlog (US-56)."""
+        """Planifier une story dans un sprint, ou la renvoyer au backlog."""
         story = self.get_object()
         sprint_id = request.data.get('sprint_id')
         if sprint_id:
             sprint = get_object_or_404(Sprint, id=sprint_id, project=story.project)
+            if sprint.status == SprintStatus.COMPLETED:
+                return Response({'error': "Ce sprint est clôturé."}, status=status.HTTP_400_BAD_REQUEST)
             story.sprint = sprint
             if story.status == StoryStatus.BACKLOG:
                 story.status = StoryStatus.TODO
         else:
             story.sprint = None
-            story.status = StoryStatus.BACKLOG
+            if story.status != StoryStatus.DONE:
+                story.status = StoryStatus.BACKLOG
         story.save()
         return Response(UserStorySerializer(story).data)
 
     @action(detail=True, methods=['post'])
     def update_status(self, request, pk=None):
-        """Mettre à jour le statut de la story."""
+        """Mettre à jour le statut de la story (une story sans sprint reste au backlog)."""
         story = self.get_object()
         new_status = request.data.get('status')
-        if new_status in StoryStatus.values:
-            story.status = new_status
-            story.save()
-            return Response(UserStorySerializer(story).data)
-        return Response({'error': f"Statut invalide. Choix : {StoryStatus.values}"}, status=status.HTTP_400_BAD_REQUEST)
+        if new_status not in StoryStatus.values:
+            return Response({'error': f"Statut invalide. Choix : {StoryStatus.values}"}, status=status.HTTP_400_BAD_REQUEST)
+        if story.sprint is None and new_status not in (StoryStatus.BACKLOG, StoryStatus.DONE):
+            return Response({'error': "Planifiez d'abord la story dans un sprint."}, status=status.HTTP_400_BAD_REQUEST)
+        story.status = new_status
+        story.save()
+        return Response(UserStorySerializer(story).data)
+
+    @action(detail=False, methods=['post'])
+    def reorder(self, request):
+        """Nouvel ordre du backlog (glisser-déposer) : {"project": id, "ids": [ids dans l'ordre]}."""
+        projet = get_object_or_404(projets_visibles(request.user), pk=request.data.get('project'))
+        ids = request.data.get('ids') or []
+        try:
+            ids = [int(i) for i in ids]
+        except (TypeError, ValueError):
+            return Response({'error': "Liste d'identifiants invalide."}, status=status.HTTP_400_BAD_REQUEST)
+        stories = {st.id: st for st in UserStory.objects.filter(project=projet, id__in=ids)}
+        if len(stories) != len(set(ids)):
+            return Response({'error': "Certaines stories n'appartiennent pas à ce projet."}, status=status.HTTP_400_BAD_REQUEST)
+        with transaction.atomic():
+            for rang, sid in enumerate(ids, start=1):
+                if stories[sid].order != rang:
+                    UserStory.objects.filter(pk=sid).update(order=rang)
+        return Response({'status': 'ok'})
+
+    @action(detail=True, methods=['post'])
+    def duplicate(self, request, pk=None):
+        source = self.get_object()
+        copie = UserStory.objects.create(
+            project=source.project, epic=source.epic, title=f"{source.title} (copie)"[:200],
+            persona=source.persona, action=source.action, benefit=source.benefit,
+            acceptance_criteria=source.acceptance_criteria, notes=source.notes,
+            priority=source.priority, story_points=source.story_points, status=StoryStatus.BACKLOG,
+            order=source.order,
+        )
+        return Response(UserStorySerializer(copie).data, status=status.HTTP_201_CREATED)
+
+    # --- Génération depuis les besoins d'un projet SmartProjects -----------------------------
+    @action(detail=False, methods=['get'])
+    def import_sources(self, request):
+        """Projets SmartProjects de l'utilisateur qui ont des besoins fonctionnels."""
+        from .generation import sources_disponibles
+        return Response(sources_disponibles(request.user))
+
+    @action(detail=False, methods=['post'])
+    def import_preview(self, request):
+        """Propose des epics et des user stories (récit, critères, points) sans rien enregistrer."""
+        from Chat_App.groq_client import ErreurLLM
+        from .generation import ErreurGeneration, proposer_stories
+        projet = get_object_or_404(projets_visibles(request.user), pk=request.data.get('project'))
+        try:
+            apercu = proposer_stories(request.user, request.data.get('source'), projet)
+        except ErreurLLM as e:
+            return Response({'error': f"L'IA n'a pas pu générer les stories : {e}"}, status=status.HTTP_502_BAD_GATEWAY)
+        except ErreurGeneration as e:
+            return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(apercu)
+
+    @action(detail=False, methods=['post'])
+    def import_apply(self, request):
+        """Enregistre les epics/stories retenues dans l'aperçu (toutes vont dans le Product Backlog)."""
+        from .generation import enregistrer_import
+        projet = get_object_or_404(projets_visibles(request.user), pk=request.data.get('project'))
+        epics = request.data.get('epics')
+        if not isinstance(epics, list) or not epics:
+            return Response({'error': "Aucune story à importer."}, status=status.HTTP_400_BAD_REQUEST)
+        resultat = enregistrer_import(projet, epics)
+        if not resultat['stories']:
+            return Response({'error': "Aucune story valide à importer."}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(resultat, status=status.HTTP_201_CREATED)
+
+
+class EpicViewSet(viewsets.ModelViewSet):
+    """Epics du projet : regroupent les user stories par grand objectif métier."""
+    queryset = Epic.objects.all().select_related('project').prefetch_related('stories')
+    serializer_class = EpicSerializer
+
+    def get_queryset(self):
+        qs = super().get_queryset().filter(project__in=projets_visibles(self.request.user))
+        project_id = self.request.query_params.get('project')
+        if project_id:
+            qs = qs.filter(project_id=project_id)
+        return qs
 
 
 class TaskViewSet(viewsets.ModelViewSet):
@@ -514,7 +605,7 @@ class TaskViewSet(viewsets.ModelViewSet):
     serializer_class = TaskSerializer
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        qs = super().get_queryset().filter(story__project__in=projets_visibles(self.request.user))
         story_id = self.request.query_params.get('story')
         status_filter = self.request.query_params.get('status')
         assigned_to = self.request.query_params.get('assigned_to')
@@ -541,16 +632,7 @@ class TaskViewSet(viewsets.ModelViewSet):
                 task.blocked_reason = ''
             task.save()
 
-            # Synchronisation automatique du statut de la User Story parente
-            story = task.story
-            all_tasks = story.tasks.all()
-            if all_tasks.exists():
-                if all(t.status == TaskStatus.DONE for t in all_tasks):
-                    story.status = StoryStatus.DONE
-                    story.save()
-                elif any(t.status in [TaskStatus.IN_PROGRESS, TaskStatus.DONE] for t in all_tasks) and story.status in [StoryStatus.BACKLOG, StoryStatus.TODO]:
-                    story.status = StoryStatus.IN_PROGRESS
-                    story.save()
+            synchroniser_story(task.story)
 
             return Response(TaskSerializer(task).data)
         return Response({'error': f"Statut invalide. Choix : {TaskStatus.values}"}, status=status.HTTP_400_BAD_REQUEST)
@@ -559,12 +641,43 @@ class TaskViewSet(viewsets.ModelViewSet):
     def log_hours(self, request, pk=None):
         """Enregistrer des heures passées sur la tâche."""
         task = self.get_object()
-        hours = float(request.data.get('hours', 0))
-        if hours > 0:
-            task.logged_hours = round(task.logged_hours + hours, 1)
-            task.save()
-            return Response(TaskSerializer(task).data)
-        return Response({'error': "Le nombre d'heures doit être supérieur à zéro."}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            hours = float(str(request.data.get('hours', '')).replace(',', '.'))
+        except (TypeError, ValueError):
+            hours = 0
+        if not 0 < hours <= 24:
+            return Response({'error': "Saisissez un nombre d'heures entre 0,1 et 24."}, status=status.HTTP_400_BAD_REQUEST)
+        task.logged_hours = round(task.logged_hours + hours, 1)
+        task.save()
+        return Response(TaskSerializer(task).data)
+
+    def perform_update(self, serializer):
+        task = serializer.save()
+        synchroniser_story(task.story)
+
+    def perform_destroy(self, instance):
+        story = instance.story
+        instance.delete()
+        synchroniser_story(story)
+
+
+def synchroniser_story(story):
+    """Le statut d'une story planifiée suit ses tâches : toutes finies -> Terminé ; une reprise -> En cours."""
+    if story.sprint_id is None:
+        return
+    statuts = list(story.tasks.values_list('status', flat=True))
+    if not statuts:
+        return
+    nouveau = story.status
+    if all(s == TaskStatus.DONE for s in statuts):
+        nouveau = StoryStatus.DONE
+    elif story.status == StoryStatus.DONE:
+        nouveau = StoryStatus.IN_PROGRESS
+    elif any(s in (TaskStatus.IN_PROGRESS, TaskStatus.DONE, TaskStatus.BLOCKED) for s in statuts) and story.status == StoryStatus.TODO:
+        nouveau = StoryStatus.IN_PROGRESS
+    if nouveau != story.status:
+        story.status = nouveau
+        story.save(update_fields=['status', 'updated_at'])
 
 
 class ProjectMemberViewSet(viewsets.ModelViewSet):
@@ -572,14 +685,32 @@ class ProjectMemberViewSet(viewsets.ModelViewSet):
     serializer_class = ProjectMemberSerializer
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        qs = super().get_queryset().filter(project__in=projets_visibles(self.request.user))
         project_id = self.request.query_params.get('project')
         if project_id:
             qs = qs.filter(project_id=project_id)
         return qs
 
+    def _exiger_gestion(self, projet):
+        if not a_le_role(self.request.user, projet, ScrumRole.PRODUCT_OWNER, ScrumRole.SCRUM_MASTER):
+            raise PermissionDenied("Seuls le Product Owner et le Scrum Master gèrent l'équipe.")
+
+    def perform_update(self, serializer):
+        self._exiger_gestion(serializer.instance.project)
+        if serializer.validated_data.get('project', serializer.instance.project) != serializer.instance.project:
+            raise PermissionDenied("Un membre ne peut pas changer de projet.")
+        serializer.save()
+
+    def perform_destroy(self, instance):
+        self._exiger_gestion(instance.project)
+        if instance.role == ScrumRole.PRODUCT_OWNER and instance.project.members.filter(role=ScrumRole.PRODUCT_OWNER).count() == 1:
+            raise PermissionDenied("Le projet doit garder au moins un Product Owner.")
+        instance.delete()
+
     def create(self, request, *args, **kwargs):
         data = request.data.copy() if hasattr(request.data, 'copy') else dict(request.data)
+        projet = get_object_or_404(projets_visibles(request.user), pk=data.get('project'))
+        self._exiger_gestion(projet)
         existing_user_id = data.get('user')
         new_name = (data.get('new_user_name') or '').strip()
         new_email = (data.get('new_user_email') or '').strip()
@@ -651,194 +782,157 @@ class UserListViewSet(viewsets.ReadOnlyModelViewSet):
 
 class PlanningPokerViewSet(viewsets.ModelViewSet):
     """
-    Gestion des sessions collaboratives de Planning Poker (US-47, US-48, US-49).
-    Permet à l'équipe Scrum d'estimer les User Stories avec la suite de Fibonacci.
+    Planning Poker : chaque membre de l'équipe du projet vote en suite de Fibonacci, puis on révèle les cartes,
+    on calcule le consensus et on applique l'estimation à la story.
     """
     queryset = PlanningPokerSession.objects.all().prefetch_related('votes', 'story')
     serializer_class = PlanningPokerSessionSerializer
+    http_method_names = ['get', 'post', 'head', 'options']
 
-    FIBONACCI = [1, 2, 3, 5, 8, 13, 21]
+    FIBONACCI = FIBONACCI
+    VALEURS = [str(v) for v in FIBONACCI] + ['?']
 
-    TEAM_PARTICIPANTS = [
-        {'name': 'Ahmed Benghanem', 'role': 'Scrum Master & Tech Lead', 'initials': 'AB', 'is_bot': False},
-        {'name': 'Sarah Mansouri', 'role': 'Product Owner', 'initials': 'SM', 'is_bot': True},
-        {'name': 'Karim Belkacem', 'role': 'Solutions Architect', 'initials': 'KB', 'is_bot': True},
-        {'name': 'Youssef Trabelsi', 'role': 'Lead Full-Stack', 'initials': 'YT', 'is_bot': True},
-        {'name': 'Nadia Khelifi', 'role': 'Ingénieure QA Lead', 'initials': 'NK', 'is_bot': True},
-        {'name': 'Mehdi Gharbi', 'role': 'DevOps & SRE', 'initials': 'MG', 'is_bot': True},
-    ]
+    def get_queryset(self):
+        return super().get_queryset().filter(story__project__in=projets_visibles(self.request.user))
+
+    @staticmethod
+    def _frais(session):
+        """Sérialise la session relue en base (les votes préchargés par get_object() seraient périmés)."""
+        return PlanningPokerSessionSerializer(PlanningPokerSession.objects.prefetch_related('votes').get(pk=session.pk)).data
+
+    @staticmethod
+    def _nom(user):
+        nom = f"{user.first_name} {user.last_name}".strip()
+        return nom or user.username
+
+    def _synchroniser_participants(self, session):
+        """Les votants sont les membres du projet ; les anciens votants fictifs sont retirés.
+        N'écrit en base que si quelque chose change (cette lecture est appelée souvent)."""
+        membres = list(session.story.project.members.select_related('user'))
+        votes = {v.user_id: v for v in session.votes.all()}
+        ids_membres = {m.user_id for m in membres}
+        obsoletes = [v.id for uid, v in votes.items() if uid is None or uid not in ids_membres]
+        obsoletes += list(session.votes.filter(user__isnull=True).values_list('id', flat=True))
+        if obsoletes:
+            PlanningPokerVote.objects.filter(id__in=obsoletes).delete()
+        for m in membres:
+            nom = self._nom(m.user)
+            initiales = ("".join(p[0] for p in nom.split()[:2]).upper() or nom[:2].upper())[:5]
+            role = m.get_role_display()
+            v = votes.get(m.user_id)
+            if v is None:
+                PlanningPokerVote.objects.create(session=session, user=m.user, voter_name=nom, role=role,
+                                                 initials=initiales, is_bot=False, vote_value='')
+            elif (v.voter_name, v.role, v.initials) != (nom, role, initiales):
+                v.voter_name, v.role, v.initials = nom, role, initiales
+                v.save(update_fields=['voter_name', 'role', 'initials'])
 
     @action(detail=False, methods=['get'])
     def current(self, request):
-        """Récupère ou crée la session active de Planning Poker pour une story."""
+        """Session de vote en cours pour une story (créée au besoin)."""
+        stories = UserStory.objects.filter(project__in=projets_visibles(request.user))
         story_id = request.query_params.get('story_id')
         if story_id:
-            story = get_object_or_404(UserStory, id=story_id)
+            story = get_object_or_404(stories, id=story_id)
         else:
-            story = UserStory.objects.filter(sprint__status=SprintStatus.ACTIVE).first() or UserStory.objects.first()
-
+            story = stories.filter(sprint__status=SprintStatus.ACTIVE).first() or stories.first()
         if not story:
             return Response({'empty': True, 'message': "Aucune User Story disponible."}, status=status.HTTP_200_OK)
 
-        session = PlanningPokerSession.objects.filter(
-            story=story,
-            status__in=[PokerSessionStatus.VOTING, PokerSessionStatus.REVEALED]
-        ).first()
-        if not session:
-            session = PlanningPokerSession.objects.create(story=story, status=PokerSessionStatus.VOTING)
-
-        # Synchroniser les participants avec l'équipe professionnelle
-        existing_names = [p['name'] for p in self.TEAM_PARTICIPANTS]
-        session.votes.exclude(voter_name__in=existing_names).delete()
-
-        for p in self.TEAM_PARTICIPANTS:
-            PlanningPokerVote.objects.get_or_create(
-                session=session,
-                voter_name=p['name'],
-                defaults={
-                    'role': p['role'],
-                    'initials': p['initials'],
-                    'is_bot': p['is_bot'],
-                    'vote_value': '',
-                    'rationale': ''
-                }
-            )
-
-        return Response(PlanningPokerSessionSerializer(session).data)
+        with transaction.atomic():
+            actives = PlanningPokerSession.objects.filter(
+                story=story, status__in=[PokerSessionStatus.VOTING, PokerSessionStatus.REVEALED]).order_by('id')
+            session = actives.first() or PlanningPokerSession.objects.create(story=story, status=PokerSessionStatus.VOTING)
+            # Une seule session ouverte par story : un doublon (requêtes simultanées) est fusionné dans la plus ancienne
+            for doublon in actives.exclude(pk=session.pk):
+                for v in doublon.votes.exclude(vote_value=''):
+                    session.votes.filter(user=v.user, vote_value='').update(vote_value=v.vote_value, rationale=v.rationale)
+                doublon.delete()
+            self._synchroniser_participants(session)
+        return Response(self._frais(session))
 
     @action(detail=True, methods=['post'])
     def vote(self, request, pk=None):
-        """Enregistre le vote Fibonacci d'un membre (par défaut Ahmed Benghanem)."""
+        """Vote de l'utilisateur connecté (1, 2, 3, 5, 8, 13, 21 ou « ? »)."""
         session = self.get_object()
-        voter_name = request.data.get('voter_name', 'Ahmed Benghanem')
-        vote_value = str(request.data.get('vote_value', ''))
-        rationale = request.data.get('rationale', 'Estimation basée sur l\'architecture technique et le périmètre fonctionnel.')
-
-        vote_obj, _ = PlanningPokerVote.objects.get_or_create(
-            session=session,
-            voter_name=voter_name,
-            defaults={'role': 'Scrum Master & Tech Lead', 'initials': 'AB', 'is_bot': False}
-        )
-        vote_obj.vote_value = vote_value
-        vote_obj.rationale = rationale
-        vote_obj.save()
-
-        return Response(PlanningPokerSessionSerializer(session).data)
+        if session.status != PokerSessionStatus.VOTING:
+            return Response({'error': "Les cartes sont déjà révélées : lancez un nouveau tour pour revoter."},
+                            status=status.HTTP_400_BAD_REQUEST)
+        valeur = str(request.data.get('vote_value', '')).strip()
+        if valeur not in self.VALEURS:
+            return Response({'error': "Choisissez une carte : 1, 2, 3, 5, 8, 13, 21 ou ?."}, status=status.HTTP_400_BAD_REQUEST)
+        nom = self._nom(request.user)
+        vote, _ = PlanningPokerVote.objects.get_or_create(
+            session=session, user=request.user,
+            defaults={'voter_name': nom, 'role': role_dans(request.user, session.story.project) or '',
+                      'initials': nom[:2].upper()})
+        vote.vote_value = valeur
+        vote.rationale = (request.data.get('rationale') or '').strip()[:500]
+        vote.save()
+        return Response(self._frais(session))
 
     @action(detail=True, methods=['post'])
     def simulate_bots(self, request, pk=None):
-        """Les membres de l'équipe émettent leur estimation Fibonacci avec justification métier."""
+        """Démo / équipe absente : propose un vote pour les membres qui n'ont pas encore voté."""
         session = self.get_object()
         story = session.story
-        base_points = story.story_points or 5
-
-        profiles = [
-            {
-                'name': 'Sarah Mansouri', 'role': 'Product Owner', 'initials': 'SM',
-                'delta': 0,
-                'rationale': f"Périmètre fonctionnel de {story.code} clair et critères INVEST validés avec le métier."
-            },
-            {
-                'name': 'Karim Belkacem', 'role': 'Solutions Architect', 'initials': 'KB',
-                'delta': 1 if any(w in story.title.lower() for w in ['architecture', 'uml', 'backend', 'sécurité', '3d']) else 0,
-                'rationale': "Impact modéré sur le schéma relationnel et les serializers Django REST Framework."
-            },
-            {
-                'name': 'Youssef Trabelsi', 'role': 'Lead Full-Stack', 'initials': 'YT',
-                'delta': 0,
-                'rationale': "Composants d'interface et endpoints API bien isolés, intégration directe."
-            },
-            {
-                'name': 'Nadia Khelifi', 'role': 'Ingénieure QA Lead', 'initials': 'NK',
-                'delta': 1 if len(story.acceptance_criteria or '') > 40 else 0,
-                'rationale': "Nécessite des scénarios de validation bout-en-bout et la vérification des cas limites."
-            },
-            {
-                'name': 'Mehdi Gharbi', 'role': 'DevOps & SRE', 'initials': 'MG',
-                'delta': -1 if base_points >= 8 else 0,
-                'rationale': "Aucune dépendance d'infrastructure externe bloquante, déploiement continu standard."
-            },
-        ]
-
-        fib_len = len(self.FIBONACCI)
-        try:
-            base_idx = self.FIBONACCI.index(base_points)
-        except ValueError:
-            base_idx = 3  # 5 pts
-
-        for b in profiles:
-            target_idx = max(0, min(fib_len - 1, base_idx + b['delta']))
-            vote_val = str(self.FIBONACCI[target_idx])
-
-            vote_obj, _ = PlanningPokerVote.objects.get_or_create(
-                session=session,
-                voter_name=b['name'],
-                defaults={'role': b['role'], 'initials': b['initials'], 'is_bot': True}
-            )
-            vote_obj.role = b['role']
-            vote_obj.initials = b['initials']
-            vote_obj.vote_value = vote_val
-            vote_obj.rationale = b['rationale']
-            vote_obj.save()
-
-        return Response(PlanningPokerSessionSerializer(session).data)
+        base = story.story_points if story.story_points in self.FIBONACCI else 5
+        idx = self.FIBONACCI.index(base)
+        ecarts = [0, 1, 0, -1, 0, 1]
+        for n, vote in enumerate(session.votes.filter(vote_value='').exclude(user=request.user)):
+            cible = self.FIBONACCI[max(0, min(len(self.FIBONACCI) - 1, idx + ecarts[n % len(ecarts)]))]
+            vote.vote_value = str(cible)
+            vote.is_bot = True
+            vote.rationale = "Vote simulé (à confirmer par le membre)."
+            vote.save()
+        return Response(self._frais(session))
 
     @action(detail=True, methods=['post'])
     def reveal(self, request, pk=None):
-        """Révéler les cartes, calculer la moyenne, la recommandation Fibonacci et le consensus."""
+        """Révéler les cartes : estimation suggérée (Fibonacci la plus proche de la moyenne) et consensus."""
         session = self.get_object()
-        votes = session.votes.exclude(vote_value='').exclude(vote_value='?')
-
-        if not votes.exists():
-            return Response({'error': "Veuillez enregistrer au moins un vote avant de révéler les cartes."}, status=status.HTTP_400_BAD_REQUEST)
-
-        numeric_votes = [int(v.vote_value) for v in votes if v.vote_value.isdigit()]
-        if numeric_votes:
-            avg = sum(numeric_votes) / len(numeric_votes)
-            suggested = min(self.FIBONACCI, key=lambda x: abs(x - avg))
-            mode_count = max(numeric_votes.count(x) for x in set(numeric_votes))
-            consensus_pct = round((mode_count / len(numeric_votes)) * 100, 1)
-
-            session.status = PokerSessionStatus.REVEALED
-            session.suggested_estimate = suggested
-            session.consensus_percentage = consensus_pct
-            session.save()
-
-        return Response(PlanningPokerSessionSerializer(session).data)
+        numeriques = [int(v) for v in session.votes.values_list('vote_value', flat=True) if v.isdigit()]
+        if not numeriques:
+            return Response({'error': "Il faut au moins un vote chiffré avant de révéler les cartes."},
+                            status=status.HTTP_400_BAD_REQUEST)
+        moyenne = sum(numeriques) / len(numeriques)
+        session.suggested_estimate = min(self.FIBONACCI, key=lambda x: (abs(x - moyenne), x))
+        session.consensus_percentage = round(max(numeriques.count(x) for x in set(numeriques)) / len(numeriques) * 100, 1)
+        session.status = PokerSessionStatus.REVEALED
+        session.save()
+        return Response(self._frais(session))
 
     @action(detail=True, methods=['post'])
     def apply(self, request, pk=None):
-        """Appliquer l'estimation Fibonacci validée directement à la User Story en base de données."""
+        """Appliquer l'estimation retenue à la story."""
         session = self.get_object()
-        estimate = request.data.get('estimate', session.suggested_estimate)
-
-        if not estimate:
-            return Response({'error': "Aucune valeur d'estimation à appliquer."}, status=status.HTTP_400_BAD_REQUEST)
-
+        try:
+            estimation = int(request.data.get('estimate') or session.suggested_estimate or 0)
+        except (TypeError, ValueError):
+            estimation = 0
+        if estimation not in self.FIBONACCI:
+            return Response({'error': "L'estimation doit être une valeur de Fibonacci (1, 2, 3, 5, 8, 13, 21)."},
+                            status=status.HTTP_400_BAD_REQUEST)
         story = session.story
-        story.story_points = int(estimate)
+        story.story_points = estimation
         story.save()
-
         session.status = PokerSessionStatus.APPLIED
-        session.suggested_estimate = int(estimate)
+        session.suggested_estimate = estimation
         session.save()
-
         return Response({
-            'message': f"User Story {story.code} estimée à {story.story_points} points Fibonacci.",
+            'message': f"{story.code} estimée à {estimation} points.",
             'story': UserStorySerializer(story).data,
-            'session': PlanningPokerSessionSerializer(session).data
+            'session': self._frais(session)
         })
 
     @action(detail=True, methods=['post'])
     def reset(self, request, pk=None):
-        """Réinitialiser la session pour un nouveau tour de vote."""
+        """Nouveau tour de vote."""
         session = self.get_object()
         session.status = PokerSessionStatus.VOTING
         session.round_number += 1
         session.suggested_estimate = None
         session.consensus_percentage = 0.0
         session.save()
-
-        session.votes.update(vote_value='', rationale='')
-        return Response(PlanningPokerSessionSerializer(session).data)
-
+        session.votes.update(vote_value='', rationale='', is_bot=False)
+        return Response(self._frais(session))
