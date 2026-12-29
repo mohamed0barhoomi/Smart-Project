@@ -1,0 +1,5572 @@
+[
+ {
+  "nom": "3S",
+  "cle": [
+   "3s",
+   "TN",
+   "3s.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:3s.com.tn",
+    "url": "https://www.3s.com.tn/la-solution-cloudnet-de-3s-globalnet-certifiee-iso-27001-iso-9001-et-n-cloud/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:49+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Cloud",
+       "preuve": "DECLAREE",
+       "extrait": "Rappelons que CloudNet est la solution Cloud IaaS (Infrastructure-as-a-Service) de GlobalNet et 3S.",
+       "url": "https://www.3s.com.tn/la-solution-cloudnet-de-3s-globalnet-certifiee-iso-27001-iso-9001-et-n-cloud/",
+       "lue_le": "2026-12-27T23:04:49+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Cybersécurité",
+       "preuve": "DEDUITE",
+       "extrait": "Nos experts en cybersécurité vous aide à bâtir une infrastructure IT solide et à vous développer en toute confiance, tout en protégeant vos données, vos systèmes.",
+       "url": "https://www.3s.com.tn/",
+       "lue_le": "2026-12-27T23:04:40+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "AIO Events",
+  "cle": [
+   "aio events",
+   "TN",
+   "aio.events"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:aio.events",
+    "url": "https://aio.events/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:48+00:00",
+    "champs": {
+     "presentation": "Concerts, festivals, soirées et hôtels en Tunisie : billets en ligne, séjours et vos organisateurs préférés sur AIO Events, le réseau social des sorties."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "AMAL XR",
+  "cle": [
+   "amal xr",
+   "TN",
+   "amalxr.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:amalxr.com",
+    "url": "https://www.amalxr.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:00+00:00",
+    "champs": {
+     "ville": "Ariana",
+     "adresse": "Hamza Ibn Abtelmottaleb Av Menzah 6, Ariana, Tunisia"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Access Industries",
+  "cle": [
+   "access industries",
+   "US",
+   "accessindustries.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:accessindustries.com",
+    "url": "https://www.accessindustries.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:35+00:00",
+    "champs": {
+     "presentation": "Access Industries is a privately held, global investment company"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Adecco",
+  "cle": [
+   "adecco",
+   "CH",
+   "adeccogroup.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:adeccogroup.com",
+    "url": "https://www.adeccogroup.com/what-we-do",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:53+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "With our dedicated digital engineering business, Akkodis, we are pioneering the application of leading-edge technology including GenAI, agentic AI and physical AI.",
+       "url": "https://www.adeccogroup.com/what-we-do",
+       "lue_le": "2026-12-27T23:12:53+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Adobe",
+  "cle": [
+   "adobe",
+   "US",
+   "adobe.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:adobe.com",
+    "url": "https://www.adobe.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:22+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Gestion documentaire",
+       "preuve": "DEDUITE",
+       "extrait": "Adobe: Creative, marketing and document management solutions",
+       "url": "https://www.adobe.com/",
+       "lue_le": "2026-12-27T23:08:22+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Advantry X",
+  "cle": [
+   "advantry x",
+   "TN",
+   "advantryx.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:advantryx.com",
+    "url": "https://advantryx.com/index.php/about-us/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:05+00:00",
+    "champs": {
+     "presentation": "Advantry X is an innovative start-up that focuses on R&D for companies and institutions. The main activities of the Advantry X are consultancy, R&D (hardware and software), and training."
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:advantryx.com",
+    "url": "https://advantryx.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:01+00:00",
+    "champs": {
+     "ville": "Sfax",
+     "adresse": "Tunis Road, km 10, Sfax technopark, 3021"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Advent International",
+  "cle": [
+   "advent international",
+   "US",
+   "adventinternational.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:adventinternational.com",
+    "url": "https://www.adventinternational.com/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:46+00:00",
+    "champs": {
+     "presentation": "Advent is a leading global private equity investor committed to working with management teams, entrepreneurs, and founders to help transform businesses."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Alibaba Group",
+  "cle": [
+   "alibaba group",
+   "CN",
+   "alibabagroup.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:alibabagroup.com",
+    "url": "https://www.alibabagroup.com/en-US/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:37+00:00",
+    "champs": {
+     "presentation": "Alibaba Group’s mission is to make it easy to do business anywhere. We enable businesses to transform the way they market, sell and operate and improve their efficiencies. We provide the technology infrastructure and marketing reach to help merchants, brands, retailers and other businesses to leverage the power of new technology to engage with their users and customers and operate in a more efficient way."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Anthropic",
+  "cle": [
+   "anthropic",
+   "US",
+   "anthropic.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:anthropic.com",
+    "url": "https://www.anthropic.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:34+00:00",
+    "champs": {
+     "presentation": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Apollo Global Management",
+  "cle": [
+   "apollo global management",
+   "US",
+   "apollo.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:apollo.com",
+    "url": "https://www.apollo.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:53+00:00",
+    "champs": {
+     "presentation": "Apollo stands as a key financing partner for some of the most innovative sectors driving our future."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Apple",
+  "cle": [
+   "apple",
+   "US",
+   "apple.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:apple.com",
+    "url": "https://www.apple.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:43+00:00",
+    "champs": {
+     "presentation": "Discover the innovative world of Apple and shop everything iPhone, iPad, Apple Watch, Mac, and Apple TV, plus explore accessories, entertainment, and expert device support."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Arab Tunisian Bank",
+  "cle": [
+   "arab tunisian bank",
+   "TN",
+   "atb.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:atb.tn",
+    "url": "https://www.atb.tn/professionnels/offres/professionnels",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:43+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Paiement en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Simplifiez vos encaissements et paiements grâce à nos cartes professionnelles, terminaux de paiement électronique (TPE) et services digitaux pour :",
+       "url": "https://www.atb.tn/professionnels/offres/professionnels",
+       "lue_le": "2026-12-27T23:08:43+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:atb.tn",
+    "url": "https://www.atb.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:34+00:00",
+    "champs": {
+     "presentation": "ATB – Arab Tunisian Bank : votre partenaire au quotidien pour concrétiser vos projets personnels et professionnels, grâce à des solutions bancaires innovantes."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Arcana Soft",
+  "cle": [
+   "arcana soft",
+   "TN",
+   "arcana-soft.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:arcana-soft.com",
+    "url": "https://arcana-soft.com/fr",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:06+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "La seule GMAO avec un moteur IA intégré.",
+       "url": "https://arcana-soft.com/fr",
+       "lue_le": "2026-12-27T23:05:06+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:arcana-soft.com",
+    "url": "https://arcana-soft.com/fr/about",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:13+00:00",
+    "champs": {
+     "ville": "Zaghouan",
+     "adresse": "Avenue Habib Bourguiba, Bir Mchergua, Zaghouan 1141, Tunisie"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Arkan",
+  "cle": [
+   "arkan",
+   "TN",
+   "arkan.tn"
+  ],
+  "sources": [
+   {
+    "source": "analyse_description",
+    "identifiant": "capacites:arkan.tn",
+    "url": "https://startup.gov.tn/en/database",
+    "licence": "",
+    "lue_le": "2026-12-27T22:13:36+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Arkan is a one stop shop marketplace where people undertaking home improvement projects have easy access to a large choice of DIY products, hardware, and garden products while benefiting from experts’ advice.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Attijari Bank",
+  "cle": [
+   "attijari bank",
+   "TN",
+   "attijaribank.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:attijaribank.com.tn",
+    "url": "https://www.attijaribank.com.tn/fr",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:20+00:00",
+    "champs": {
+     "presentation": "Attijari bank, banque en Tunisie : Qui que vous soyez, nous répondons à vos besoins financiers avec des solutions bancaires digitales fiables et sécurisées"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Automatic Data Processing",
+  "cle": [
+   "automatic data processing",
+   "US",
+   "adp.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:adp.com",
+    "url": "https://www.adp.com/what-we-offer/products/adp-smartcompliance",
+    "licence": "",
+    "lue_le": "2026-12-27T23:13:17+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Paiement en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Payment Solutions",
+       "url": "https://www.adp.com/what-we-offer/products/adp-smartcompliance",
+       "lue_le": "2026-12-27T23:13:17+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:adp.com",
+    "url": "https://www.adp.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:13:04+00:00",
+    "champs": {
+     "presentation": "ADP offers payroll, tax, HR and HCM solutions for businesses of every size, from 1 to 1,000+ employees. Explore products built to scale."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "BH Bank",
+  "cle": [
+   "bh bank",
+   "TN",
+   "bhbank.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:bhbank.tn",
+    "url": "https://bhbank.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:17+00:00",
+    "champs": {
+     "presentation": "En tant que banque en Tunisie, BH Bank vous propose des services bancaires modernes, sécurisés et pensés pour vous, particuliers comme professionnels"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "BUS SOFTWARE",
+  "cle": [
+   "bus software",
+   "TN",
+   "winicari.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:winicari.tn",
+    "url": "https://www.winicari.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:46+00:00",
+    "champs": {
+     "ville": "Sousse",
+     "adresse": "Rue Hedi Nouira Akouda, Sousse 4022"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Babbel",
+  "cle": [
+   "babbel",
+   "DE",
+   "babbel.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:babbel.com",
+    "url": "https://www.babbel.com/about-us",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:41+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Our AI-powered feature guides you through real-life conversation scenarios step-by-step, letting you practice at your own pace without the pressure.",
+       "url": "https://www.babbel.com/about-us",
+       "lue_le": "2026-12-27T23:04:41+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:babbel.com",
+    "url": "https://www.babbel.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:35+00:00",
+    "champs": {
+     "presentation": "Babbel is the effective way to learn a new language. Our system uses scientifically proven methods to improve your grammar, vocabulary, and pronunciation."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Banque de Tunisie",
+  "cle": [
+   "banque de tunisie",
+   "TN",
+   "bt.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:bt.com.tn",
+    "url": "https://www.bt.com.tn/presentation-bt",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:21+00:00",
+    "champs": {
+     "presentation": "Objet social : Banque Universelle au sens de la loi n° 2016-48 du 11 Juillet 2016 relative aux Banques et aux Etablissements Financiers"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Banque de Tunisie et des Émirats",
+  "cle": [
+   "banque de tunisie et des emirats",
+   "TN",
+   "bte.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:bte.com.tn",
+    "url": "https://www.bte.com.tn/fr/entreprises/compte-courant-entreprise",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:14+00:00",
+    "champs": {
+     "presentation": "La BTE vous propose plusieurs services pour faciliter vos relations de tous les jours avec votre agence. Elle met à votre disposition une convention de compte Entreprises qui vous permet d’avoir une relation de partenariat avec votre banque."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Banque de financement des petites et moyennes entreprises",
+  "cle": [
+   "banque de financement des petites et moyennes entreprises",
+   "TN",
+   "bfpme.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:bfpme.com.tn",
+    "url": "https://www.bfpme.com.tn/fr/qui-sommes-nous",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:27+00:00",
+    "champs": {
+     "presentation": "La Banque de Financement des Petites et Moyennes Entreprises, partenaire public de la création et du développement des PME en Tunisie depuis 2005."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Banque internationale arabe de Tunisie",
+  "cle": [
+   "banque internationale arabe de tunisie",
+   "TN",
+   "biat.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:biat.com.tn",
+    "url": "https://www.biat.com.tn/la-biat/presentation-generale",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:23+00:00",
+    "champs": {
+     "presentation": "La Banque Internationale Arabe de Tunisie est la première banque en Tunisie. C'est une banque universelle qui a développé toutes les activités de banque."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Barclays",
+  "cle": [
+   "barclays",
+   "GB",
+   "home.barclays"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:home.barclays",
+    "url": "https://home.barclays/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:51+00:00",
+    "champs": {
+     "presentation": "Barclays is a British universal bank. Our businesses include consumer banking, as well as a top-tier, global corporate and investment bank."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Be Smart Travel",
+  "cle": [
+   "be smart travel",
+   "TN",
+   "besmart.travel"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:besmart.travel",
+    "url": "https://besmart.travel/en/solutions/besmart-connect-channel-manager",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:11+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Marketplace and agency groups",
+       "url": "https://besmart.travel/en/solutions/besmart-connect-channel-manager",
+       "lue_le": "2026-12-27T23:12:11+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Bitaqa",
+  "cle": [
+   "bitaqa",
+   "TN",
+   "bitaqa.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:bitaqa.tn",
+    "url": "https://bitaqa.tn",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:51+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Le networking à l'ère de l'IA : partagez votre carte d'un tap NFC, l'IA note chaque lead et l'envoie dans votre CRM.",
+       "url": "https://bitaqa.tn/",
+       "lue_le": "2026-12-27T23:11:51+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Blackboard",
+  "cle": [
+   "blackboard",
+   "US",
+   "blackboard.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:blackboard.com",
+    "url": "https://www.blackboard.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:22+00:00",
+    "champs": {
+     "presentation": "Blackboard was founded on one conviction: technology should make teaching and learning better. We’ve built our platform on that principle, and today, we’re embracing another: AI will again improve teaching and learning. We’re not adding features to check boxes. We’re building the environment where exceptional teaching happens and where every learner gets the experience they deserve."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Buzzbip",
+  "cle": [
+   "buzzbip",
+   "TN",
+   "buzzbip.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:buzzbip.com",
+    "url": "https://www.buzzbip.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:52+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Messagerie et notifications",
+       "preuve": "DECLAREE",
+       "extrait": "BuzzBip is an AI-powered WhatsApp and SMS marketing platform built for eCommerce brands.",
+       "url": "https://www.buzzbip.com/",
+       "lue_le": "2026-12-27T23:04:52+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "BuzzBip — AI WhatsApp & SMS Marketing Platform for eCommerce | Official Meta Tech Provider",
+       "url": "https://www.buzzbip.com/",
+       "lue_le": "2026-12-27T23:04:52+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Gestion d'entreprise (ERP, CRM)",
+       "preuve": "DEDUITE",
+       "extrait": "One conversational CRM for the whole customer journey",
+       "url": "https://www.buzzbip.com/",
+       "lue_le": "2026-12-27T23:04:52+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:buzzbip.com",
+    "url": "https://www.buzzbip.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:52+00:00",
+    "champs": {
+     "presentation": "BuzzBip is the omnichannel messaging and automation platform for SMEs in Tunisia and MENA — WhatsApp Business API, SMS, website chat, BuzzBot AI agents, CRM and marketing in one inbox."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "ByteDance",
+  "cle": [
+   "bytedance",
+   "CN",
+   "bytedance.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:bytedance.com",
+    "url": "https://www.bytedance.com/products-services",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:30+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Dreamina AI",
+       "url": "https://www.bytedance.com/products-services",
+       "lue_le": "2026-12-27T23:08:30+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Commerce en ligne",
+       "preuve": "DECLAREE",
+       "extrait": "Douyin E-commerce",
+       "url": "https://www.bytedance.com/products-services",
+       "lue_le": "2026-12-27T23:08:30+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Visioconférence",
+       "preuve": "DEDUITE",
+       "extrait": "Lark is the next-generation collaboration tool that boosts organizations' efficiency, creativity, and engagement by integrating Messenger, Docs, Calendar, Video calls, Emails, and more into one easy-to-use app.",
+       "url": "https://www.bytedance.com/products-services",
+       "lue_le": "2026-12-27T23:08:30+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:bytedance.com",
+    "url": "https://www.bytedance.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:24+00:00",
+    "champs": {
+     "presentation": "ByteDance is an innovative global technology company serving users across over 150 markets. Guided by its mission to inspire creativity and enrich life, the company develops products and services that empower people and organizations to create, connect and discover, and enable businesses to enhance productivity and efficiency. Privacy, trust and safety are embedded in ByteDance's offerings and technologies."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Calico",
+  "cle": [
+   "calico",
+   "US",
+   "calicolabs.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:calicolabs.com",
+    "url": "https://www.calicolabs.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:33+00:00",
+    "champs": {
+     "presentation": "Our mission is said simply, yet it is quite ambitious. Calico is working to better understand the biology of aging and using those insights to advance foundational discoveries into potential medicines that enable people to lead longer and healthier lives."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Chill&Lit",
+  "cle": [
+   "chill et lit",
+   "TN",
+   "chillandlit.tn"
+  ],
+  "sources": [
+   {
+    "source": "analyse_description",
+    "identifiant": "capacites:chillandlit.tn",
+    "url": "https://startup.gov.tn/en/database",
+    "licence": "",
+    "lue_le": "2026-12-27T22:13:36+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Chill&Lit is a fashion marketplace that offers fashion brands and boutiques a targeted audience to sell their inventory online.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Compagnie tunisienne de navigation",
+  "cle": [
+   "compagnie tunisienne de navigation",
+   "TN",
+   "ctn.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:ctn.com.tn",
+    "url": "https://www.ctn.com.tn/ctn/presentation",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:20+00:00",
+    "champs": {
+     "presentation": "La CTN est leader dans le domaine maritime de passagers et de véhicules sur les deux régulières reliant la Goulette aux deux ports de Gênes et de Marseille. Elle assure également le transport de marchandises (en remorques et en conteneurs) sur les lignes régulières reliant Rades à Marseille, Gênes, Livourne, Barcelone, Sagunto, Novorossiysk et Istanbul."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Creometry",
+  "cle": [
+   "creometry",
+   "TN",
+   "creometry.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:creometry.com",
+    "url": "https://creometry.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:08+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Cloud",
+       "preuve": "DECLAREE",
+       "extrait": "Creometry, a collaborative cloud platform and developer ecosystem",
+       "url": "https://creometry.com/",
+       "lue_le": "2026-12-27T23:05:08+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "DEFENDR",
+  "cle": [
+   "defendr",
+   "TN",
+   "defendr.gg"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:defendr.gg",
+    "url": "https://defendr.gg/en",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:40+00:00",
+    "champs": {
+     "presentation": "DEFENDR.GG is an esports tournament platform for Tunisia, the Middle East and Africa (MEA). Players join tournaments for free, and organizers create and run their own."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "DIDA MIND",
+  "cle": [
+   "dida mind",
+   "TN",
+   "didamind.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:didamind.com",
+    "url": "https://www.didamind.com/fr/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:06+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Internet des objets",
+       "preuve": "DECLAREE",
+       "extrait": "Solution IoT",
+       "url": "https://www.didamind.com/fr/",
+       "lue_le": "2026-12-27T23:04:57+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Développement web",
+       "preuve": "DECLAREE",
+       "extrait": "Développement Web",
+       "url": "https://www.didamind.com/fr/solution-iot/",
+       "lue_le": "2026-12-27T23:05:02+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Analyse de données",
+       "preuve": "DECLAREE",
+       "extrait": "Analyse de données",
+       "url": "https://www.didamind.com/fr/energy-save-logiciel-gestion-energetique/",
+       "lue_le": "2026-12-27T23:05:04+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Développement mobile",
+       "preuve": "DECLAREE",
+       "extrait": "Développement Mobile",
+       "url": "https://www.didamind.com/fr/solution-iot/",
+       "lue_le": "2026-12-27T23:05:02+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DECLAREE",
+       "extrait": "Intelligence Artificielle",
+       "url": "https://www.didamind.com/fr/qui-sommes-nous/",
+       "lue_le": "2026-12-27T23:04:59+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Gestion scolaire",
+       "preuve": "DECLAREE",
+       "extrait": "C'est une application de gestion scolaire performante adéquate à la spécificité de l’enseignement.",
+       "url": "https://www.didamind.com/fr/logiciel-gestion-etablissement-enseignement/",
+       "lue_le": "2026-12-27T23:05:06+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Machine learning",
+       "preuve": "DEDUITE",
+       "extrait": "Notre logiciel vous permet de prédire de possibles pénalisations pour excès de puissance ou de consommation de réactive et les éliminer de votre facture électrique.",
+       "url": "https://www.didamind.com/fr/energy-save-logiciel-gestion-energetique/",
+       "lue_le": "2026-12-27T23:05:04+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Dabchy",
+  "cle": [
+   "dabchy",
+   "TN",
+   "dabchy.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:dabchy.com",
+    "url": "https://www.dabchy.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:43+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Dabchy, votre marketplace simple, rapide et sécurisée en Tunisie !",
+       "url": "https://www.dabchy.com/",
+       "lue_le": "2026-12-27T23:11:43+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Dash Sports",
+  "cle": [
+   "dash sports",
+   "TN",
+   "dashsports.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:dashsports.tn",
+    "url": "https://www.dashsports.tn",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:54+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Géolocalisation",
+       "preuve": "DEDUITE",
+       "extrait": "GPS hardware and performance analytics built into one football system.",
+       "url": "https://www.dashsports.tn/",
+       "lue_le": "2026-12-27T23:11:54+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Internet des objets",
+       "preuve": "DEDUITE",
+       "extrait": "Dash Sports is an African GPS performance system for football clubs, combining wearable player trackers and analytics software to monitor speed, distance, workload, and tactical data on every athlete.",
+       "url": "https://www.dashsports.tn/",
+       "lue_le": "2026-12-27T23:11:54+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:dashsports.tn",
+    "url": "https://www.dashsports.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:54+00:00",
+    "champs": {
+     "presentation": "Dash Sports is an African GPS performance system for football clubs, combining wearable player trackers and analytics software to monitor speed, distance, workload, and tactical data on every athlete."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "DeepAI",
+  "cle": [
+   "deepai",
+   "TN",
+   "deepai.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:deepai.tn",
+    "url": "https://deepai.tn",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:43+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DECLAREE",
+       "extrait": "Enterprise AI",
+       "url": "https://deepai.tn/",
+       "lue_le": "2026-12-27T23:08:32+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Traitement du langage naturel",
+       "preuve": "DECLAREE",
+       "extrait": "Natural Language Processing",
+       "url": "https://deepai.tn/",
+       "lue_le": "2026-12-27T23:08:32+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Vision par ordinateur",
+       "preuve": "DECLAREE",
+       "extrait": "Attuned to your specific needs, we deliver personalized AI solutions for businesses across industries, from image recognition to predictive analytics.",
+       "url": "https://deepai.tn/solutions/",
+       "lue_le": "2026-12-27T23:08:43+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "DeepSeek",
+  "cle": [
+   "deepseek",
+   "CN",
+   "deepseek.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:deepseek.com",
+    "url": "https://deepseek.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:44+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "深度求索（DeepSeek），探索未至之境。专注于研究世界领先的通用人工智能底层模型与技术，开源 DeepSeek-V4、DeepSeek-R1 等前沿大模型。和 DeepSeek AI 对话，轻松接入 API。",
+       "url": "https://deepseek.com/",
+       "lue_le": "2026-12-27T23:12:44+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Deepnrise",
+  "cle": [
+   "deepnrise",
+   "TN",
+   "deepnrise.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:deepnrise.com",
+    "url": "https://deepnrise.com/about-us-one/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:02+00:00",
+    "champs": {
+     "presentation": "Nous sommes une société spécialisée dans l’intégration de solutions de gestion industrielle"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Docic",
+  "cle": [
+   "docic",
+   "TN",
+   "docic.net"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:docic.net",
+    "url": "https://docic.net",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:22+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "DOCIC | La plateforme IA qui unifie votre dossier médical",
+       "url": "https://docic.net/",
+       "lue_le": "2026-12-27T23:12:22+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:docic.net",
+    "url": "https://docic.net/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:22+00:00",
+    "champs": {
+     "presentation": "DOCIC est une plateforme d'intelligence artificielle qui assure l'interopérabilité entre tous les acteurs du parcours médical : patients, médecins, médecins du travail et assurances. Vos documents de santé sont stockés, structurés et partagés automatiquement en toute sécurité, à tout moment, depuis n'importe quel appareil."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Doctolys",
+  "cle": [
+   "doctolys",
+   "TN",
+   "doctolys.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:doctolys.com",
+    "url": "https://www.doctolys.com/en",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:01+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "doctoLys | AI Medical Office App",
+       "url": "https://www.doctolys.com/en",
+       "lue_le": "2026-12-27T23:12:01+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "E-Tafakna",
+  "cle": [
+   "e tafakna",
+   "TN",
+   "e-tafakna.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:e-tafakna.com",
+    "url": "https://e-tafakna.com/en/solutions/teams",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:00+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "AI agents",
+       "url": "https://e-tafakna.com/en/solutions/teams",
+       "lue_le": "2026-12-27T23:12:00+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:e-tafakna.com",
+    "url": "https://e-tafakna.com/en",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:52+00:00",
+    "champs": {
+     "ville": "Tunis",
+     "adresse": "Cité les pins, Rue de la fleur d'érable, Tunis 1053"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "ECG Lab",
+  "cle": [
+   "ecg lab",
+   "TN",
+   "ecglab.net"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:ecglab.net",
+    "url": "https://ecglab.net",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:48+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "ECG Lab is a medical technology company committed to transforming cardiac diagnostics by utilizing medical-grade artificial intelligence and cloud technology.",
+       "url": "https://ecglab.net/",
+       "lue_le": "2026-12-27T23:11:48+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "EDATA Warehouse",
+  "cle": [
+   "edata warehouse",
+   "TN",
+   "edata-warehouse.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:edata-warehouse.com",
+    "url": "https://www.edata-warehouse.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:57+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "UX",
+       "preuve": "DECLAREE",
+       "extrait": "Ui/Ux/Ux writing & design thinking",
+       "url": "https://www.edata-warehouse.com/",
+       "lue_le": "2026-12-27T23:11:54+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Développement web",
+       "preuve": "DECLAREE",
+       "extrait": "Conception de site ecommerce Prestashop",
+       "url": "https://www.edata-warehouse.com/",
+       "lue_le": "2026-12-27T23:11:54+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Commerce en ligne",
+       "preuve": "DECLAREE",
+       "extrait": "Conception de site ecommerce Prestashop",
+       "url": "https://www.edata-warehouse.com/",
+       "lue_le": "2026-12-27T23:11:54+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Gestion d'entreprise (ERP, CRM)",
+       "preuve": "DEDUITE",
+       "extrait": "Sage 100C ERP",
+       "url": "https://www.edata-warehouse.com/about/",
+       "lue_le": "2026-12-27T23:11:57+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Analyse de données",
+       "preuve": "DEDUITE",
+       "extrait": "Business Intelligence",
+       "url": "https://www.edata-warehouse.com/",
+       "lue_le": "2026-12-27T23:11:54+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "EGAMarketplace",
+  "cle": [
+   "egamarketplace",
+   "TN",
+   "egamarketplace.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:egamarketplace.com",
+    "url": "https://egamarketplace.com/en",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:54+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Why Buy From EGA Marketplace?",
+       "url": "https://egamarketplace.com/en",
+       "lue_le": "2026-12-27T23:11:54+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:egamarketplace.com",
+    "url": "https://egamarketplace.com/en",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:54+00:00",
+    "champs": {
+     "presentation": "The first marketplace in MENA. Buy and sell games, gift cards, software, and more with complete confidence."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "ENSIT",
+  "cle": [
+   "ensit",
+   "TN",
+   "ensit.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:ensit.tn",
+    "url": "https://www.ensit.tn/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:22+00:00",
+    "champs": {
+     "presentation": "L’ENSIT est un établissement public à caractère administratif de l’Université de Tunis qui accueille des élèves ingénieurs, des mastériens et des doctorants dans des spécialités variées et pointées vers des métiers innovants. C’est une école d’ingénieurs multidisciplinaire qui se distingue par une formation technique de qualité, ainsi qu’une activité de recherche scientifique variée et pionnière."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "EQT Partners",
+  "cle": [
+   "eqt partners",
+   "SE",
+   "eqtgroup.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:eqtgroup.com",
+    "url": "https://eqtgroup.com/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:37+00:00",
+    "champs": {
+     "presentation": "A global private markets firm. 30+ years of unlocking returns and growth for investors beyond public markets."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Elco Solutions",
+  "cle": [
+   "elco solutions",
+   "TN",
+   "elco-solutions.de"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:elco-solutions.de",
+    "url": "https://www.elco-solutions.de/en/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:12+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Internet des objets",
+       "preuve": "DECLAREE",
+       "extrait": "We offer fast, affordable, high quality consulting and development services for any operating system, any processor, any application, any communication protocol — as well as specific expertise in industrial automation, automotive, and IoT.",
+       "url": "https://www.elco-solutions.de/en/",
+       "lue_le": "2026-12-27T23:05:12+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:elco-solutions.de",
+    "url": "https://www.elco-solutions.de/en/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:12+00:00",
+    "champs": {
+     "ville": "Tunis",
+     "adresse": "Immeuble SANA boulevard Beji Caied Essebssi, Centre Urbain Nord 1003, Tunis – Tunisia"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "ElevenLabs",
+  "cle": [
+   "elevenlabs",
+   "GB",
+   "elevenlabs.io"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:elevenlabs.io",
+    "url": "https://elevenlabs.io/agents/technology",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:56+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DECLAREE",
+       "extrait": "Attorney Answering Service (24/7 Voice AI)",
+       "url": "https://elevenlabs.io/agents/technology",
+       "lue_le": "2026-12-27T23:12:56+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Traitement du langage naturel",
+       "preuve": "DEDUITE",
+       "extrait": "Law Chatbots",
+       "url": "https://elevenlabs.io/agents/technology",
+       "lue_le": "2026-12-27T23:12:56+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Evertek",
+  "cle": [
+   "evertek",
+   "TN",
+   "evertek.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:evertek.com.tn",
+    "url": "https://evertek.com.tn/apropos",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:33+00:00",
+    "champs": {
+     "presentation": "EVERTEK est une marque jeune, dynamique et en pleine croissance. À l'ère de l'interconnexion intelligente, elle poursuit l'idée de valeur «innovation, esprit pionnier, excellence, partage», setient au courant de l'actualité, écoute attentivement ACTIVE EVERY DAY la demande des clients et investit sans cesse dans la R&D et l'innovation."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "FININFO SOLUTIONS",
+  "cle": [
+   "fininfo solutions",
+   "TN",
+   "fininfosolutions.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:fininfosolutions.com",
+    "url": "https://fininfosolutions.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:12+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "API et intégration",
+       "preuve": "DECLAREE",
+       "extrait": "Intégration logicielle financière",
+       "url": "https://fininfosolutions.com/",
+       "lue_le": "2026-12-27T23:05:12+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Faculté de médecine de Tunis",
+  "cle": [
+   "faculte de medecine de tunis",
+   "TN",
+   "fmt.rnu.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:fmt.rnu.tn",
+    "url": "https://fmt.rnu.tn/fr/faculte-de-medecine-de-tunis/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:31+00:00",
+    "champs": {
+     "presentation": "La faculté de médecine de Tunis ou FMT est un établissement universitaire tunisien relevant depuis 2000 de l'université de Tunis - El Manar. Fondée en octobre 1964."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "FelCloud",
+  "cle": [
+   "felcloud",
+   "TN",
+   "felcloud.tn"
+  ],
+  "sources": [
+   {
+    "source": "analyse_description",
+    "identifiant": "capacites:felcloud.tn",
+    "url": "https://startup.gov.tn/en/database",
+    "licence": "",
+    "lue_le": "2026-12-27T22:13:36+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Cloud",
+       "preuve": "DECLAREE",
+       "extrait": "FelCloud is a Cloud Computing platform that allows companies to dynamically allocate computing resources (VM, Storage, Loadbalancer, Router....) with billing per second.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Focus Corporation",
+  "cle": [
+   "focus",
+   "TN",
+   "focus-corporation.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:focus-corporation.com",
+    "url": "https://focus-corporation.com/it-infrastructure-solutions/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:13+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Cybersécurité",
+       "preuve": "DECLAREE",
+       "extrait": "Network & IT Security",
+       "url": "https://focus-corporation.com/it-infrastructure-solutions/",
+       "lue_le": "2026-12-27T23:12:13+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Footlink.tn",
+  "cle": [
+   "footlink tn",
+   "TN",
+   "footlink.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:footlink.tn",
+    "url": "https://footlink.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:28+00:00",
+    "champs": {
+     "presentation": "Footlink.tn est la plateforme de référence du football tunisien. Suivez l'actualité en direct, les transferts, les résultats des matchs, les statistiques des joueurs, et toute l'info sur la Ligue 1 et les clubs tunisiens."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Fouita",
+  "cle": [
+   "fouita",
+   "TN",
+   "fouita.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:fouita.com",
+    "url": "https://fouita.com/website-widgets/platforms/duda",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:52+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "AI Chatbot for duda",
+       "url": "https://fouita.com/website-widgets/platforms/duda",
+       "lue_le": "2026-12-27T23:08:52+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Traitement du langage naturel",
+       "preuve": "DEDUITE",
+       "extrait": "AI Chatbot for duda",
+       "url": "https://fouita.com/website-widgets/platforms/duda",
+       "lue_le": "2026-12-27T23:08:52+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Founders Fund",
+  "cle": [
+   "founders fund",
+   "US",
+   "foundersfund.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:foundersfund.com",
+    "url": "https://foundersfund.com/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:51+00:00",
+    "champs": {
+     "presentation": "Founders Fund is a San Francisco based venture capital firm investing in companies building revolutionary technologies."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "GE Healthcare",
+  "cle": [
+   "ge healthcare",
+   "US",
+   "gehealthcare.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:gehealthcare.com",
+    "url": "https://www.gehealthcare.com/en-us/services/cybersecurity",
+    "licence": "",
+    "lue_le": "2026-12-27T23:13:21+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Cybersécurité",
+       "preuve": "DECLAREE",
+       "extrait": "Skeye™ Cybersecurity",
+       "url": "https://www.gehealthcare.com/en-us/services/cybersecurity",
+       "lue_le": "2026-12-27T23:13:21+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Analyse de données",
+       "preuve": "DECLAREE",
+       "extrait": "GE HealthCare provides digital infrastructure, data analytics & decision support tools helps in diagnosis, treatment and monitoring of patients",
+       "url": "https://www.gehealthcare.com/en-us",
+       "lue_le": "2026-12-27T23:13:07+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "GE HealthCare is helping clinicians reclaim time through remote consultations and AI-powered imaging that lets them focus on what matters most: their patients.",
+       "url": "https://www.gehealthcare.com/en-us/about",
+       "lue_le": "2026-12-27T23:13:11+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:gehealthcare.com",
+    "url": "https://www.gehealthcare.com/en-us/about",
+    "licence": "",
+    "lue_le": "2026-12-27T23:13:11+00:00",
+    "champs": {
+     "presentation": "As a leading global medical technology company, we provide a broad portfolio of products, solutions and services used in the diagnosis, treatment and monitoring of patients."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Goldman Sachs",
+  "cle": [
+   "goldman sachs",
+   "US",
+   "goldmansachs.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:goldmansachs.com",
+    "url": "https://www.goldmansachs.com/what-we-do/our-businesses",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:01+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Paiement en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "For Corporate Treasurers and Payments Executives, Transaction Banking (TxB™) is a tech-forward banking platform of choice to meet their electronic payment, foreign exchange, and liquidity needs.",
+       "url": "https://www.goldmansachs.com/what-we-do/our-businesses",
+       "lue_le": "2026-12-27T23:00:01+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:goldmansachs.com",
+    "url": "https://www.goldmansachs.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T22:59:59+00:00",
+    "champs": {
+     "presentation": "The Goldman Sachs Group, Inc. is a leading global investment banking, securities, and asset and wealth management firm that provides a wide range of financial services."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Google",
+  "cle": [
+   "google",
+   "US",
+   "about.google"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:about.google",
+    "url": "https://about.google/products/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:04+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Try AI tools",
+       "url": "https://about.google/products/",
+       "lue_le": "2026-12-27T23:00:04+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Grameen Bank",
+  "cle": [
+   "grameen bank",
+   "BD",
+   "grameenbank.org.bd"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:grameenbank.org.bd",
+    "url": "https://grameenbank.org.bd/about/introduction",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:05+00:00",
+    "champs": {
+     "presentation": "Up to October 2026, the cumulative amount of loan disbursement by Grameen Bank, since inception, stood at US$ 42,696.11 million (BDT 3,759,421.04 million) to 10.67 million borrower members, 97% of whom are female members."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Hannibal Lease",
+  "cle": [
+   "hannibal lease",
+   "TN",
+   "hannibalease.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:hannibalease.com",
+    "url": "https://www.hannibalease.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:16+00:00",
+    "champs": {
+     "presentation": "Etablissement de leasing Tunisien, Créée en Juillet 2001 par un groupe d’investisseurs privés, Hannibal Lease est un établissement de crédit indépendant doté d’une structure décisionnelle souple et autonome."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Hello Dati",
+  "cle": [
+   "hello dati",
+   "TN",
+   "hellodati.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:hellodati.com",
+    "url": "https://hellodati.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:03+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Analyse de données",
+       "preuve": "DECLAREE",
+       "extrait": "Analyse des données",
+       "url": "https://hellodati.com/",
+       "lue_le": "2026-12-27T23:12:03+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:hellodati.com",
+    "url": "https://hellodati.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:03+00:00",
+    "champs": {
+     "ville": "Tunis",
+     "adresse": "Bureau A09, Bloc A 5ème étage Imm Zitouna 1073 Montplaisir, Tunis"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "HiveColab",
+  "cle": [
+   "hivecolab",
+   "UG",
+   "hivecolab.org"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:hivecolab.org",
+    "url": "https://www.hivecolab.org/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:13:04+00:00",
+    "champs": {
+     "presentation": "Hive Colab is an open, community-owned, co-working hub for young tech entrepreneurs in Uganda. We offer digital entrepreneurs access to the internet, a quiet professional working environment to develop their ideas, hold events and generally collaborate. Hive Colab is an innovation and incubation hub, a collaborative co-working space for Uganda's business and tech community"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "IBM",
+  "cle": [
+   "ibm",
+   "US",
+   "ibm.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:ibm.com",
+    "url": "https://www.ibm.com/us-en",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:43+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Cloud",
+       "preuve": "DECLAREE",
+       "extrait": "For more than a century, IBM has been a global technology innovator, leading advances in AI, automation and hybrid cloud solutions that help businesses grow.",
+       "url": "https://www.ibm.com/us-en",
+       "lue_le": "2026-12-27T23:12:43+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Ideon",
+  "cle": [
+   "ideon",
+   "SE",
+   "ideon.se"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:ideon.se",
+    "url": "https://ideon.se/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:34+00:00",
+    "champs": {
+     "presentation": "Ideon Science Park is one of Sweden's leading science parks and incubators, operating at the intersection of deep tech business, academia, and society."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Imaginario AI",
+  "cle": [
+   "imaginario ai",
+   "TN",
+   "imaginario.ai"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:imaginario.ai",
+    "url": "https://imaginario.ai",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:57+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Our AI systems",
+       "url": "https://imaginario.ai/",
+       "lue_le": "2026-12-27T23:04:57+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:imaginario.ai",
+    "url": "https://imaginario.ai/about/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:01+00:00",
+    "champs": {
+     "presentation": "Imaginario AI is a video intelligence platform for marketing and post-production teams, founded in London in 2022 and backed by Comcast and Techstars."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "In-Q-Tel",
+  "cle": [
+   "in q tel",
+   "US",
+   "iqt.org"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:iqt.org",
+    "url": "https://www.iqt.org/about",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:41+00:00",
+    "champs": {
+     "presentation": "IQT is the most trusted leader in accelerating the transition of groundbreaking technologies from the private to the public sector to advance the national security and economic prosperity of America and its allies."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Industry X.0",
+  "cle": [
+   "industry x 0",
+   "TN",
+   "industryx0.pro"
+  ],
+  "sources": [
+   {
+    "source": "analyse_description",
+    "identifiant": "capacites:industryx0.pro",
+    "url": "https://startup.gov.tn/en/database",
+    "licence": "",
+    "lue_le": "2026-12-27T22:13:36+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Internet des objets",
+       "preuve": "DECLAREE",
+       "extrait": "Industry X.0 provides industries with technological solutions (Iot) and IT solutions based on artificial intelligence that allow them to master Product Life-cycle Management.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Industry X.0 provides industries with technological solutions (Iot) and IT solutions based on artificial intelligence that allow them to master Product Life-cycle Management.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "InstaDeep",
+  "cle": [
+   "instadeep",
+   "TN",
+   "instadeep.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:instadeep.com",
+    "url": "https://instadeep.com/solutions/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:45+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Machine learning",
+       "preuve": "DEDUITE",
+       "extrait": "At InstaDeep we apply AI to IoT data to cater for today’s highly specialized manufacturer needs, allowing us to accurately predict and avoid machine failure, minimize downtime and improve system reliability.",
+       "url": "https://instadeep.com/solutions/",
+       "lue_le": "2026-12-27T23:04:45+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Institut Supérieur des Arts et Métiers de Sfax",
+  "cle": [
+   "institut superieur des arts et metiers de sfax",
+   "TN",
+   "isams.rnu.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:isams.rnu.tn",
+    "url": "https://isams.rnu.tn/fr/institut/presentation-isams",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:29+00:00",
+    "champs": {
+     "presentation": "L’Institut Supérieur des Arts et Métiers de Sfax (ISAMS) est un établissement public d’enseignement supérieur et de recherche relevant de l’Université de Sfax et placé sous la tutelle du Ministère de l’Enseignement Supérieur et de la Recherche Scientifique."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Institut des Hautes Études de Tunis",
+  "cle": [
+   "institut des hautes etudes de tunis",
+   "TN",
+   "ihet.ens.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:ihet.ens.tn",
+    "url": "https://ihet.ens.tn/universite-privee-tunis/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:37+00:00",
+    "champs": {
+     "presentation": "Fondé en 1998, l’Institut des Hautes Études à Tunis est un établissement privé d’enseignement supérieur en Tunisie, reconnu comme une référence dans le domaine des universités privées (Faculté Privée). Depuis plus de 24 ans, l’Institut des Hautes Études à Tunis occupe une place de choix parmi les universités privées en Tunisie."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Jigsaw",
+  "cle": [
+   "jigsaw",
+   "US",
+   ""
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:467",
+    "url": "https://jigsaw.google/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:56+00:00",
+    "champs": {
+     "presentation": "Jigsaw is an incubator within Google that builds technologies to give people greater agency in the world around them."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Jumia",
+  "cle": [
+   "jumia",
+   "NG",
+   "group.jumia.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:group.jumia.com",
+    "url": "https://group.jumia.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:07+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "The Leading E-commerce Platform in Africa",
+       "url": "https://group.jumia.com/",
+       "lue_le": "2026-12-27T23:12:07+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Kabylis",
+  "cle": [
+   "kabylis",
+   "TN",
+   "kabylis.tn"
+  ],
+  "sources": [
+   {
+    "source": "analyse_description",
+    "identifiant": "capacites:kabylis.tn",
+    "url": "https://startup.gov.tn/en/database",
+    "licence": "",
+    "lue_le": "2026-12-27T22:13:36+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Kabylis is an online marketplace for booking guesthouses and experiences of all kinds.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Kahoot!",
+  "cle": [
+   "kahoot",
+   "NO",
+   "kahoot.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:kahoot.com",
+    "url": "https://kahoot.com/schools/kahoot-edu/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:53+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Save teachers’ time and let them create kahoots in seconds with our AI tools, or turn AI off: using AI at is completely your choice.",
+       "url": "https://kahoot.com/schools/kahoot-edu/",
+       "lue_le": "2026-12-27T23:12:53+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:kahoot.com",
+    "url": "https://kahoot.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:48+00:00",
+    "champs": {
+     "presentation": "Kahoot! is a game-based learning platform that brings engagement and fun to 1+ billion players every year at school, at work, and at home."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Karhabti.app",
+  "cle": [
+   "karhabti app",
+   "TN",
+   "karhabti.app"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:karhabti.app",
+    "url": "https://karhabti.app/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:49+00:00",
+    "champs": {
+     "presentation": "Application gratuite pour trouver un garage de confiance près de chez vous en Tunisie, réserver en ligne et suivre l’entretien de votre voiture. iPhone et Android."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Kinko",
+  "cle": [
+   "kinko",
+   "TN",
+   "kinkobooking.com"
+  ],
+  "sources": [
+   {
+    "source": "analyse_description",
+    "identifiant": "capacites:kinkobooking.com",
+    "url": "https://startup.gov.tn/en/database",
+    "licence": "",
+    "lue_le": "2026-12-27T22:13:36+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Kinko is a marketplace that offers a reservation management solution for tourist institutions to help maximize their gains by dynamically managing stock and selling prices.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Kohlberg Kravis Roberts",
+  "cle": [
+   "kohlberg kravis roberts",
+   "US",
+   "kkr.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:kkr.com",
+    "url": "https://www.kkr.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:52+00:00",
+    "champs": {
+     "presentation": "KKR is a leading global investment firm offering solutions in alternative assets spanning real estate, private credit, private equity, and infrastructure, as well as liquid credit, capital markets and insurance."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Konnect",
+  "cle": [
+   "konnect",
+   "TN",
+   "konnect.network"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:konnect.network",
+    "url": "https://konnect.network",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:43+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "API et intégration",
+       "preuve": "DEDUITE",
+       "extrait": "API de paiement",
+       "url": "https://konnect.network/",
+       "lue_le": "2026-12-27T23:11:43+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Plugins e-commerce",
+       "url": "https://konnect.network/",
+       "lue_le": "2026-12-27T23:11:43+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "LR Move",
+  "cle": [
+   "lr move",
+   "TN",
+   "lrmove.net"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:lrmove.net",
+    "url": "https://www.lrmove.net/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:56+00:00",
+    "champs": {
+     "presentation": "À Tunis et en Tunisie, préparez un trajet en fauteuil roulant, un transfert à l’aéroport ou une escale à La Goulette avec LR MOVE. Demandez un devis."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Laboratoires Bell",
+  "cle": [
+   "laboratoires bell",
+   "US",
+   "nokia.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:nokia.com",
+    "url": "https://www.nokia.com/telecommunication-providers/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:58+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "AI-RAN",
+       "url": "https://www.nokia.com/telecommunication-providers/",
+       "lue_le": "2026-12-27T23:12:58+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Cloud",
+       "preuve": "DEDUITE",
+       "extrait": "AI and cloud solutions",
+       "url": "https://www.nokia.com/ai-and-cloud-providers/",
+       "lue_le": "2026-12-27T23:12:54+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:nokia.com",
+    "url": "https://www.nokia.com/bell-labs/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:45+00:00",
+    "champs": {
+     "presentation": "We are radically transforming computing, networks, security and industry. For a century, our visionary research at Nokia Bell Labs has constantly pushed the frontiers of what’s possible. Now, with our pioneering spirit powering Nokia’s real-world impact, we are building quantum technologies to radically transform industries and reshape how we live."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Linkivia",
+  "cle": [
+   "linkivia",
+   "TN",
+   "linkivia.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:linkivia.com",
+    "url": "https://linkivia.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:59+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Accéder à la marketplace",
+       "url": "https://linkivia.com/",
+       "lue_le": "2026-12-27T23:11:59+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Lisssen",
+  "cle": [
+   "lisssen",
+   "TN",
+   "lisssen.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:lisssen.com",
+    "url": "https://lisssen.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:58+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DECLAREE",
+       "extrait": "AI Solutions",
+       "url": "https://lisssen.com/",
+       "lue_le": "2026-12-27T23:08:51+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Développement web",
+       "preuve": "DECLAREE",
+       "extrait": "Product management, web development, communication, and AI solutions.",
+       "url": "https://lisssen.com/",
+       "lue_le": "2026-12-27T23:08:51+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "E-commerce solutions",
+       "url": "https://lisssen.com/services",
+       "lue_le": "2026-12-27T23:08:58+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Masmoudi",
+  "cle": [
+   "masmoudi",
+   "TN",
+   "masmoudi.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:masmoudi.tn",
+    "url": "https://masmoudi.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:48+00:00",
+    "champs": {
+     "presentation": "Masmoudi est une boutique en ligne qui vous offre les meilleures pâtisseries tunisiennes et orientales. Livraison rapide dans toute la Tunisie !"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "MedEspoir",
+  "cle": [
+   "medespoir",
+   "TN",
+   "medespoir.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:medespoir.com",
+    "url": "https://www.medespoir.com/agence.php",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:26+00:00",
+    "champs": {
+     "presentation": "Medespoir est une société franco-tunisienne fondée à la fin des années 2000."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Meta",
+  "cle": [
+   "meta",
+   "US",
+   "meta.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:meta.com",
+    "url": "https://www.meta.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:05+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Meta: Shop AI Glasses, Meta Glasses & Quest Headsets",
+       "url": "https://www.meta.com/",
+       "lue_le": "2026-12-27T23:00:05+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Microsoft",
+  "cle": [
+   "microsoft",
+   "US",
+   "microsoft.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:microsoft.com",
+    "url": "https://www.microsoft.com/fr-tn",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:43+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DECLAREE",
+       "extrait": "Microsoft – IA, Cloud, Productivité, Informatique, Jeux et applications",
+       "url": "https://www.microsoft.com/fr-tn",
+       "lue_le": "2026-12-27T23:12:43+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:microsoft.com",
+    "url": "https://www.microsoft.com/fr-tn",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:43+00:00",
+    "champs": {
+     "presentation": "Découvrez les produits et services Microsoft et l’assistance pour votre famille ou votre entreprise. Découvrez Microsoft 365, Copilot, Teams, Xbox, Windows, Azure, etc."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Mistral AI",
+  "cle": [
+   "mistral ai",
+   "FR",
+   "mistral.ai"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:mistral.ai",
+    "url": "https://mistral.ai/products/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:43+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DECLAREE",
+       "extrait": "Build your AI with Mistral.",
+       "url": "https://mistral.ai/products/",
+       "lue_le": "2026-12-27T23:04:43+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:mistral.ai",
+    "url": "https://mistral.ai/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:34+00:00",
+    "champs": {
+     "presentation": "Mistral AI builds frontier open-weight models you own. Customize with Forge, deploy agents with Studio, run on-prem, your VPC, or our European sovereign cloud."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Morgan Stanley",
+  "cle": [
+   "morgan stanley",
+   "US",
+   "morganstanley.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:morganstanley.com",
+    "url": "https://www.morganstanley.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:22+00:00",
+    "champs": {
+     "presentation": "We help individuals, families, businesses and institutions to build, manage and preserve wealth—providing tailored advice, capabilities and the scale of a world-class financial firm."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "National School of Electronics and Telecommunications of Sfax, Tunisia",
+  "cle": [
+   "national school of electronics et telecommunications of sfax tunisia",
+   "TN",
+   "enetcom.rnu.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:enetcom.rnu.tn",
+    "url": "https://enetcom.rnu.tn/fr/lecole/presentation-footer",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:28+00:00",
+    "champs": {
+     "presentation": "L'Ecole Nationale d'Electronique et des Télécommunications de Sfax (ENET’Com), établissement public à caractère administratif"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Nouvelair Tunisie",
+  "cle": [
+   "nouvelair tunisie",
+   "TN",
+   "nouvelair.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:nouvelair.com",
+    "url": "https://www.nouvelair.com/fr",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:07+00:00",
+    "champs": {
+     "presentation": "Que vous ayez envie de partir pour un voyage d’affaire, ou pour changer d’air, Nouvelair assure de nombreux vols pas chers à destination de Tunis, Monastir, Djerba et au départ de plus de 130 aéroports répartis sur plus de 30 pays notant Paris, Nice, Marseille, Lyon, Munich, Berlin, Moscou, Stockholm…"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "OFFENSYLAB",
+  "cle": [
+   "offensylab",
+   "TN",
+   "offensylab.io"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:offensylab.io",
+    "url": "https://offensylab.io",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:33+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Cybersécurité",
+       "preuve": "DECLAREE",
+       "extrait": "AI-native pentest-as-a-service",
+       "url": "https://offensylab.io/",
+       "lue_le": "2026-12-27T23:08:33+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "AI-native pentest-as-a-service",
+       "url": "https://offensylab.io/",
+       "lue_le": "2026-12-27T23:08:33+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "OpenAI",
+  "cle": [
+   "openai",
+   "US",
+   "openai.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:openai.com",
+    "url": "https://openai.com/about/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:49+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DECLAREE",
+       "extrait": "We build AI to elevate humanity.",
+       "url": "https://openai.com/about/",
+       "lue_le": "2026-12-27T23:12:49+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:openai.com",
+    "url": "https://openai.com/about/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:49+00:00",
+    "champs": {
+     "presentation": "OpenAI is an AI research and deployment company. Our mission is to ensure that artificial general intelligence benefits all of humanity."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Padlet",
+  "cle": [
+   "padlet",
+   "US",
+   "padlet.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:padlet.com",
+    "url": "https://padlet.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:02+00:00",
+    "champs": {
+     "presentation": "Beautiful boards and canvases for visual thinkers and learners. Used by 40 million people worldwide. Get started for free."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Pedago",
+  "cle": [
+   "pedago",
+   "TN",
+   "pedago.ai"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:pedago.ai",
+    "url": "https://pedago.ai/fr/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:37+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "L’intelligence artificielle au service d’une éducation parfaite Rejoindre la liste blanche A propos de nous Notre Mission Assister les enseignants, les élèves et les établissements éducatifs pour atteindre une éducation parfaite grâce à l’assistance de l’intelligence artificielle.",
+       "url": "https://pedago.ai/fr/",
+       "lue_le": "2026-12-27T23:08:37+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:pedago.ai",
+    "url": "https://pedago.ai/fr/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:37+00:00",
+    "champs": {
+     "ville": "Nabeul",
+     "adresse": "Avenue Mongi slim 8000 Nabeul"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Plug and Play Tech Center",
+  "cle": [
+   "plug et play tech center",
+   "US",
+   "plugandplaytechcenter.com"
+  ],
+  "sources": [],
+  "site_signale": null,
+  "correction": {
+   "description": "Global innovation platform and technology accelerator",
+   "url": "https://www.wikidata.org/wiki/Q43080071",
+   "licence": "CC0 1.0",
+   "lue_le": "2026-12-27T22:13:36.593465+00:00"
+  }
+ },
+ {
+  "nom": "Poulina",
+  "cle": [
+   "poulina",
+   "TN",
+   "poulinagroupholding.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:poulinagroupholding.com",
+    "url": "https://www.poulinagroupholding.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:35+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Paiement en ligne",
+       "preuve": "DECLAREE",
+       "extrait": "Poulina Group Holding développe des solutions numériques innovantes dans les domaines de la data, des services internet, de l’Internet des Objets (IoT), de la mobilité et du paiement mobile.",
+       "url": "https://www.poulinagroupholding.com/",
+       "lue_le": "2026-12-27T23:08:35+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Internet des objets",
+       "preuve": "DECLAREE",
+       "extrait": "Poulina Group Holding développe des solutions numériques innovantes dans les domaines de la data, des services internet, de l’Internet des Objets (IoT), de la mobilité et du paiement mobile.",
+       "url": "https://www.poulinagroupholding.com/",
+       "lue_le": "2026-12-27T23:08:35+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:poulinagroupholding.com",
+    "url": "https://www.poulinagroupholding.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:35+00:00",
+    "champs": {
+     "presentation": "Poulina Group Holding est un acteur majeur de l’industrie tunisienne, actif dans l’aviculture, le bois, le photovoltaïque ainsi que plusieurs autres services."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Pwn & Patch",
+  "cle": [
+   "pwn et patch",
+   "TN",
+   "pwnandpatch.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:pwnandpatch.com",
+    "url": "https://pwnandpatch.com/en/services",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:42+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Cybersécurité",
+       "preuve": "DECLAREE",
+       "extrait": "Penetration Testing",
+       "url": "https://pwnandpatch.com/en/services",
+       "lue_le": "2026-12-27T23:08:42+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "QualiMaker",
+  "cle": [
+   "qualimaker",
+   "TN",
+   "qualimaker.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:qualimaker.com",
+    "url": "https://www.qualimaker.com/fr",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:59+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Logiciel qualité ISO et SMQ avec IA · QualiMaker",
+       "url": "https://www.qualimaker.com/fr",
+       "lue_le": "2026-12-27T23:04:59+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:qualimaker.com",
+    "url": "https://www.qualimaker.com/fr",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:59+00:00",
+    "champs": {
+     "presentation": "QualiMaker est une startup novatrice qui résout les problèmes que rencontrent les entreprises pour obtenir et maintenir leurs certifications et leurs accréditations. Notre solution est disponible en SaaS, accessible partout, ou en installation locale selon votre besoin."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Relead",
+  "cle": [
+   "relead",
+   "TN",
+   "relead.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:relead.tn",
+    "url": "https://relead.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:53+00:00",
+    "champs": {
+     "ville": "Sousse",
+     "adresse": "Rue de Tadjikistan, Sahloul 2, 4054 Sousse"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Revampr",
+  "cle": [
+   "revampr",
+   "TN",
+   "revampr.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:revampr.com",
+    "url": "https://revampr.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:45+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DECLAREE",
+       "extrait": "Revampr is a Tunisian AI startup with the national Startup Label.",
+       "url": "https://revampr.com/",
+       "lue_le": "2026-12-27T23:11:45+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Vision par ordinateur",
+       "preuve": "DEDUITE",
+       "extrait": "Three kinds of page that standard OCR struggles with",
+       "url": "https://revampr.com/",
+       "lue_le": "2026-12-27T23:11:45+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:revampr.com",
+    "url": "https://revampr.com/company/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:47+00:00",
+    "champs": {
+     "ville": "Tunis",
+     "adresse": "Rue de l’Artisanat, Charguia 2, Tunis, Tunisia"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Régie nationale des tabacs et des allumettes",
+  "cle": [
+   "regie nationale des tabacs et des allumettes",
+   "TN",
+   "rnta.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:rnta.tn",
+    "url": "https://www.rnta.tn/presentation",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:13+00:00",
+    "champs": {
+     "presentation": "Créée en 1870 et réformée en 1964, la Régie Nationale des Tabacs et des Allumettes (RNTA) est l'entreprise publique principale du secteur des tabacs en Tunisie, elle est chargée d'exploiter au profit de l'Etat le monopole fiscal des tabacs, et a donc pour mission l'approvisionnement stable des recettes fiscales."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "SAFESPHERE",
+  "cle": [
+   "safesphere",
+   "TN",
+   "safesphere.net"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:safesphere.net",
+    "url": "https://safesphere.net",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:39+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Internet des objets",
+       "preuve": "DECLAREE",
+       "extrait": "SAFESPHERE's IoT solutions have revolutionized our workflow.",
+       "url": "https://safesphere.net/",
+       "lue_le": "2026-12-27T23:08:39+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "SHYK",
+  "cle": [
+   "shyk",
+   "TN",
+   "shyk.fr"
+  ],
+  "sources": [],
+  "site_signale": {
+   "motif": "Domaine repris par un tiers : l'enregistrement date du 08/05/2026 (Afnic) et l'adresse affiche des pages de casino. Le site de SHYK (séjours yoga et bien-être) y est archivé jusqu'au 09/03/2026 (web.archive.org).",
+   "date": "2026-12-28"
+  },
+  "correction": null
+ },
+ {
+  "nom": "Satisfy Insight",
+  "cle": [
+   "satisfy insight",
+   "TN",
+   "satisfyinsight.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:satisfyinsight.com",
+    "url": "https://satisfyinsight.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:10+00:00",
+    "champs": {
+     "presentation": "Satisfy Insight, startup TravelTech, aide les acteurs du tourisme à réussir leur transformation digitale grâce à ses solutions SaaS et son service de consulting."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Saydalid",
+  "cle": [
+   "saydalid",
+   "TN",
+   "saydalid.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:saydalid.com",
+    "url": "https://www.saydalid.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:56+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Systèmes de recommandation",
+       "preuve": "DEDUITE",
+       "extrait": "Notre système de recommandation analyse à la fois les symptômes du patient et le stock de la pharmacie.",
+       "url": "https://www.saydalid.com/",
+       "lue_le": "2026-12-27T23:11:56+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Scientiworld",
+  "cle": [
+   "scientiworld",
+   "TN",
+   "scientiworld.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:scientiworld.com",
+    "url": "https://scientiworld.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:25+00:00",
+    "champs": {
+     "presentation": "ScientiWorld : la plateforme universitaire modulaire et souveraine. 19 modules, un moteur de workflow sans code, adaptable à toute structure — université, faculté, institut, département, laboratoire."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Screenflex",
+  "cle": [
+   "screenflex",
+   "TN",
+   "screenflex.pro"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:screenflex.pro",
+    "url": "https://screenflex.pro/about-us",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:06+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "We build a cloud platform that runs digital signage on almost any screen, and AI experiences that let those screens measure and respond to the people in front of them.",
+       "url": "https://screenflex.pro/about-us",
+       "lue_le": "2026-12-27T23:12:06+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Seabex",
+  "cle": [
+   "seabex",
+   "TN",
+   "seabex.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:seabex.com",
+    "url": "https://seabex.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:41+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Conseils IA 24h/24 sur mobile",
+       "url": "https://seabex.com/",
+       "lue_le": "2026-12-27T23:04:41+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Sequoia Capital",
+  "cle": [
+   "sequoia capital",
+   "US",
+   "sequoiacap.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:sequoiacap.com",
+    "url": "https://sequoiacap.com/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:54+00:00",
+    "champs": {
+     "presentation": "We help the daring build legendary companies from idea to IPO and beyond."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "ShippingLog",
+  "cle": [
+   "shippinglog",
+   "TN",
+   "shippinglog.tn"
+  ],
+  "sources": [
+   {
+    "source": "analyse_description",
+    "identifiant": "capacites:shippinglog.tn",
+    "url": "https://startup.gov.tn/en/database",
+    "licence": "",
+    "lue_le": "2026-12-27T22:13:36+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Machine learning",
+       "preuve": "DEDUITE",
+       "extrait": "ShippingLog is an intelligent Last Mile delivery platform that utilizes Business Intelligence and Machine Learning technologies to make delivery operations smarter, more efficient, and more connected than ever before.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "deduite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Analyse de données",
+       "preuve": "DEDUITE",
+       "extrait": "ShippingLog is an intelligent Last Mile delivery platform that utilizes Business Intelligence and Machine Learning technologies to make delivery operations smarter, more efficient, and more connected than ever before.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Shipzzer",
+  "cle": [
+   "shipzzer",
+   "TN",
+   "shipzzer.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:shipzzer.com",
+    "url": "https://shipzzer.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:36+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Vision par ordinateur",
+       "preuve": "DEDUITE",
+       "extrait": "Depot Management Software - Real-Time OCR & EMR",
+       "url": "https://shipzzer.com/",
+       "lue_le": "2026-12-27T23:04:36+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Siemens Healthineers",
+  "cle": [
+   "siemens healthineers",
+   "DE",
+   "siemens-healthineers.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:siemens-healthineers.com",
+    "url": "https://www.siemens-healthineers.com/company",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:48+00:00",
+    "champs": {
+     "presentation": "Our portfolio of products, services, and solutions is at the center of clinical decision-making and treatment pathways. Patient-centered innovation has been and always will be at the core of our company. We aspire to create better outcomes and experiences for patients no matter where they live or what they are facing."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "SoK'ari",
+  "cle": [
+   "sok ari",
+   "TN",
+   "sokaricare.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:sokaricare.com",
+    "url": "https://www.sokaricare.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:09+00:00",
+    "champs": {
+     "presentation": "SoK'ari est une application mobile ludique et éducative destinée aux diabétiques. Elle propose un journal d'auto-surveillance, une visualisation graphique, ainsi qu'une base de données alimentaire visuelle pour aider les patients à déterminer la composition de leurs repas et à leur fournir des conseils nutritionnels pour maintenir une alimentation équilibrée."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Société de transport des hydrocarbures par pipelines",
+  "cle": [
+   "de transport des hydrocarbures par pipelines",
+   "TN",
+   "sotrapil.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:sotrapil.com.tn",
+    "url": "https://sotrapil.com.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:33+00:00",
+    "champs": {
+     "presentation": "SOTRAPIL, société de transport des hydrocarbures par pipelines a pour activité le transport en Tunisie des produits raffinés dits produits blancs : Gasoil, Pétrole, Essence normale, super, sans plomb"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Société des ciments de Gabès",
+  "cle": [
+   "des ciments de gabes",
+   "TN",
+   "cimentsdegabes.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:cimentsdegabes.com.tn",
+    "url": "https://cimentsdegabes.com.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:00+00:00",
+    "champs": {
+     "presentation": "La Société des Ciments de Gabès est une société anonyme créée en 1973 spécialisée dans la fabrication des liants (Ciments et chaux artificielle). Son usine à Gabès est entrée en production en 1977. Son marché privilégié s’étend sur toute la zone Sud de la Tunisie."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Société nationale de cellulose et de papier alfa",
+  "cle": [
+   "nationale de cellulose et de papier alfa",
+   "TN",
+   "sncpa.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:sncpa.com.tn",
+    "url": "https://www.sncpa.com.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:14+00:00",
+    "champs": {
+     "presentation": "La SNCPA, Société Nationale de Cellulose et de Papier Alfa a pour activité la production de la Pâte d'Alfa, du papier d'impression et d'écriture et la production de Soude et de Chlore Gaz transformé en Chlore liquide et Acide Chlorhydrique"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Société tunisienne de banque",
+  "cle": [
+   "tunisienne de banque",
+   "TN",
+   "stb.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:stb.com.tn",
+    "url": "https://www.stb.com.tn/fr/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:19+00:00",
+    "champs": {
+     "presentation": "STB Bank, Société Tunisienne de Banque : services bancaires sur mesure pour particuliers, jeunes, professionnels et entreprises. Votre partenaire de confiance en Tunisie"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Société tunisienne de l'électricité et du gaz",
+  "cle": [
+   "tunisienne de l electricite et du gaz",
+   "TN",
+   "steg.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:steg.com.tn",
+    "url": "https://www.steg.com.tn:443/fr/historiques",
+    "licence": "",
+    "lue_le": "2026-12-27T23:09:22+00:00",
+    "champs": {
+     "presentation": "En 1962, dans le but d'harmoniser le secteur de l'énergie électrique et du gaz, l'Etat Tunisien, Par la loi N°62-8 du 3 Avril 1962, a créé la Société Tunisienne de l'Electricité et du Gaz (STEG) et il lui a confié la production, le transport et la distribution de l'électricité et du gaz."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Sofia Technologies",
+  "cle": [
+   "sofia technologies",
+   "TN",
+   "sofia-technologies.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:sofia-technologies.com",
+    "url": "https://sofia-technologies.com/iot-solutions/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:03+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Internet des objets",
+       "preuve": "DECLAREE",
+       "extrait": "IOT Solutions",
+       "url": "https://sofia-technologies.com/iot-solutions/",
+       "lue_le": "2026-12-27T23:11:59+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "API et intégration",
+       "preuve": "DECLAREE",
+       "extrait": "Embedded system integration",
+       "url": "https://sofia-technologies.com/rd-services/product-engineering/",
+       "lue_le": "2026-12-27T23:12:03+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Sotetel",
+  "cle": [
+   "sotetel",
+   "TN",
+   "sotetel.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:sotetel.tn",
+    "url": "https://www.sotetel.tn/fr/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:55+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Cybersécurité",
+       "preuve": "DECLAREE",
+       "extrait": "Cybersécurité",
+       "url": "https://www.sotetel.tn/fr/",
+       "lue_le": "2026-12-27T23:12:36+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Internet des objets",
+       "preuve": "DECLAREE",
+       "extrait": "IOT et ville intelligente",
+       "url": "https://www.sotetel.tn/fr/",
+       "lue_le": "2026-12-27T23:12:36+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Cloud",
+       "preuve": "DEDUITE",
+       "extrait": "Nos experts vous aident à choisir les systèmes d’exploitation et les meilleurs plateformes ‘Cloud’, en intégrant des solutions open source et/ou propriétaires, et ainsi en déployant des solutions de ‘Cloud’ qui répondent à vos contraintes de temps, à vos initiatives commerciales et à vos exigences budgétaires.",
+       "url": "https://www.sotetel.tn/fr/solutions/data-center-solutions/",
+       "lue_le": "2026-12-27T23:12:55+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:sotetel.tn",
+    "url": "https://www.sotetel.tn/fr/sotetel/a-propos/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:39+00:00",
+    "champs": {
+     "presentation": "SOTETEL est le bâtisseur des réseaux et des services de télécommunications. Ses activités couvrent l’infrastructure des réseaux fixes, radioélectriques et mobiles, l’infrastructure des réseaux convergents, les solutions des communications, les applications métiers et les solutions d’accès unifiés et d’intelligence."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "South Mediterranean University",
+  "cle": [
+   "south mediterranean university",
+   "TN",
+   "smu.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:smu.tn",
+    "url": "https://www.smu.tn/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:35+00:00",
+    "champs": {
+     "presentation": "Discover South Mediterranean University, your premier private university in Tunisia offering international diplomas and a global education experience."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "SpaceXSI",
+  "cle": [
+   "spacexsi",
+   "US",
+   "spacexsi.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:spacexsi.com",
+    "url": "https://spacexsi.com/company",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:27+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DECLAREE",
+       "extrait": "We build AI to understand the universe.",
+       "url": "https://spacexsi.com/company",
+       "lue_le": "2026-12-27T23:08:27+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Traitement du langage naturel",
+       "preuve": "DEDUITE",
+       "extrait": "SpaceXSI builds Grok, an AI chatbot with voice chat, image and video generation, real-time search, and advanced reasoning.",
+       "url": "https://spacexsi.com/",
+       "lue_le": "2026-12-27T23:08:22+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:spacexsi.com",
+    "url": "https://spacexsi.com/company",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:27+00:00",
+    "champs": {
+     "presentation": "SpaceXSI is a company working on building artificial intelligence to accelerate human scientific discovery. We are guided by our mission to advance our collective understanding of the universe."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "SupplyzPro",
+  "cle": [
+   "supplyzpro",
+   "TN",
+   "supplyzpro.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:supplyzpro.com",
+    "url": "https://supplyzpro.com/fr",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:44+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Gestion comptable et financière",
+       "preuve": "DECLAREE",
+       "extrait": "Découvrez SupplyzPro — une plateforme simple et tout-en-un, avec l’IA, pour gérer votre entreprise : ventes et achats, inventaire en temps réel, facturation, fournisseurs, paiements, et plus encore.",
+       "url": "https://supplyzpro.com/fr",
+       "lue_le": "2026-12-27T23:04:44+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "en Parlant à nos Agents IA",
+       "url": "https://supplyzpro.com/fr",
+       "lue_le": "2026-12-27T23:04:44+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Gestion d'entreprise (ERP, CRM)",
+       "preuve": "DEDUITE",
+       "extrait": "SupplyzPro — ERP Simple et Intelligent pour Votre Entreprise",
+       "url": "https://supplyzpro.com/fr",
+       "lue_le": "2026-12-27T23:04:44+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:supplyzpro.com",
+    "url": "https://supplyzpro.com/fr",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:44+00:00",
+    "champs": {
+     "ville": "Tunis",
+     "adresse": "The Dot, Cité les pins, Rue de la fleur d'érable, Tunis 1053, Tunisie"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "T Works",
+  "cle": [
+   "t works",
+   "IN",
+   "tworks.telangana.gov.in"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:tworks.telangana.gov.in",
+    "url": "https://tworks.telangana.gov.in/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:18+00:00",
+    "champs": {
+     "presentation": "T Works, an initiative of government of Telangana, is India's largest prototyping centre in Hyderabad built with an aim to create and celebrate a culture of hobbyists, makers, and innovators who explore and experiment without the fear of the failure. Explore Product Design Services, Components Sourcing, Rapid Prototyping Services such as 3D printing, CNC, etc."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "T-Hub",
+  "cle": [
+   "t hub",
+   "IN",
+   "t-hub.co"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:t-hub.co",
+    "url": "https://www.t-hub.co/about-us",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:33+00:00",
+    "champs": {
+     "presentation": "Incorporated in 2015, T-Hub has provided 2,000+ national and international startups access to superior technology, talent, mentors, customers, corporates, investors and government agencies, among other innovation ecosystem stakeholders."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "TOLLXPRESS",
+  "cle": [
+   "tollxpress",
+   "TN",
+   "tollxpress.fr"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:tollxpress.fr",
+    "url": "https://www.tollxpress.fr",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:20+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Conçue pour automatiser et optimiser les opérations de péage de bout en bout, notre système repose sur les dernières innovations en intelligence artificielle.",
+       "url": "https://www.tollxpress.fr/",
+       "lue_le": "2026-12-27T23:00:20+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:tollxpress.fr",
+    "url": "https://www.tollxpress.fr/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:20+00:00",
+    "champs": {
+     "presentation": "Notre société TollXpress propose une solution intelligente et innovante conçue pour gérer efficacement les opérations de péage. Reposant sur une technologie d'intelligence artificielle et d'automatisation, elle couvre et optimise l'ensemble des fonctionnalités associées à la gestion des péages."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Tabaani",
+  "cle": [
+   "tabaani",
+   "TN",
+   "tabaani.co"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:tabaani.co",
+    "url": "https://www.tabaani.co",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:54+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "ASSIL by Tabaani - AI Travel Companion",
+       "url": "https://www.tabaani.co/",
+       "lue_le": "2026-12-27T23:04:54+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:tabaani.co",
+    "url": "https://www.tabaani.co/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:54+00:00",
+    "champs": {
+     "presentation": "Transform your travel dreams into reality with ASSIL by Tabaani. Get personalized AI recommendations in seconds."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Tajrabti",
+  "cle": [
+   "tajrabti",
+   "TN",
+   "tajrabti.com"
+  ],
+  "sources": [
+   {
+    "source": "analyse_description",
+    "identifiant": "capacites:tajrabti.com",
+    "url": "https://startup.gov.tn/en/database",
+    "licence": "",
+    "lue_le": "2026-12-27T22:13:36+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Tajrabti is a marketplace that connects experts, enthusiasts or professionals in their field with participants or travelers.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Talifouni+",
+  "cle": [
+   "talifouni",
+   "TN",
+   "talifouni.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:talifouni.com",
+    "url": "https://talifouni.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:47+00:00",
+    "champs": {
+     "presentation": "The all-in-one solution for phone repair shops with QR tracking, customer management, and seamless repair workflows."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Techstars",
+  "cle": [
+   "techstars",
+   "US",
+   "techstars.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:techstars.com",
+    "url": "https://www.techstars.com/about",
+    "licence": "",
+    "lue_le": "2026-12-27T23:13:38+00:00",
+    "champs": {
+     "presentation": "Techstars is a leading pre-seed and early-stage venture capital firm. We have delivered strong, consistent returns across our portfolio since our first accelerator in 2007."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Think-it",
+  "cle": [
+   "think it",
+   "TN",
+   "think-it.io"
+  ],
+  "sources": [
+   {
+    "source": "analyse_description",
+    "identifiant": "capacites:think-it.io",
+    "url": "https://startup.gov.tn/en/database",
+    "licence": "",
+    "lue_le": "2026-12-27T22:13:36+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Cloud",
+       "preuve": "DECLAREE",
+       "extrait": "Our collective develops AI and Cloud solutions to help innovation leaders achieve high quality results at lower costs.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:think-it.io",
+    "url": "https://think-it.io/ai-product-development/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:52+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Who we're currently building AI with",
+       "url": "https://think-it.io/ai-product-development/",
+       "lue_le": "2026-12-27T23:11:52+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Traitement du langage naturel",
+       "preuve": "DEDUITE",
+       "extrait": "We created a GenAI chatbot for Planetir to find the best candidate for job openings.",
+       "url": "https://think-it.io/ai-product-development/",
+       "lue_le": "2026-12-27T23:11:52+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Thnity",
+  "cle": [
+   "thnity",
+   "TN",
+   "thnity.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:thnity.com",
+    "url": "https://thnity.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:41+00:00",
+    "champs": {
+     "presentation": "Thnity is a free one-stop-shop for easy access to the full spectrum of urban mobility"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Ticketchainer",
+  "cle": [
+   "ticketchainer",
+   "TN",
+   "ticketchainer.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:ticketchainer.com",
+    "url": "https://ticketchainer.com/solutions-sur-mesure/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:23+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "TECHNOLOGIE",
+       "libelle": "JavaScript",
+       "preuve": "DEDUITE",
+       "extrait": "Environnements : AWS serverless, Node.js, Vue.js / React, bases de données SQL et NoSQL",
+       "url": "https://ticketchainer.com/solutions-sur-mesure/",
+       "lue_le": "2026-12-27T23:00:23+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "TECHNOLOGIE",
+       "libelle": "React",
+       "preuve": "DEDUITE",
+       "extrait": "Environnements : AWS serverless, Node.js, Vue.js / React, bases de données SQL et NoSQL",
+       "url": "https://ticketchainer.com/solutions-sur-mesure/",
+       "lue_le": "2026-12-27T23:00:23+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "TECHNOLOGIE",
+       "libelle": "Vue",
+       "preuve": "DEDUITE",
+       "extrait": "Environnements : AWS serverless, Node.js, Vue.js / React, bases de données SQL et NoSQL",
+       "url": "https://ticketchainer.com/solutions-sur-mesure/",
+       "lue_le": "2026-12-27T23:00:23+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "TECHNOLOGIE",
+       "libelle": "Node.js",
+       "preuve": "DEDUITE",
+       "extrait": "Environnements : AWS serverless, Node.js, Vue.js / React, bases de données SQL et NoSQL",
+       "url": "https://ticketchainer.com/solutions-sur-mesure/",
+       "lue_le": "2026-12-27T23:00:23+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "TECHNOLOGIE",
+       "libelle": "SQL",
+       "preuve": "DEDUITE",
+       "extrait": "Environnements : AWS serverless, Node.js, Vue.js / React, bases de données SQL et NoSQL",
+       "url": "https://ticketchainer.com/solutions-sur-mesure/",
+       "lue_le": "2026-12-27T23:00:23+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "TECHNOLOGIE",
+       "libelle": "AWS",
+       "preuve": "DEDUITE",
+       "extrait": "Environnements : AWS serverless, Node.js, Vue.js / React, bases de données SQL et NoSQL",
+       "url": "https://ticketchainer.com/solutions-sur-mesure/",
+       "lue_le": "2026-12-27T23:00:23+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Toshiba",
+  "cle": [
+   "toshiba",
+   "JP",
+   "toshiba.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:toshiba.com",
+    "url": "https://toshiba.com/taes/geothermal-power-solutions/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:50+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Internet des objets",
+       "preuve": "DEDUITE",
+       "extrait": "Excellent Operation Support: IoT Solutions",
+       "url": "https://toshiba.com/taes/geothermal-power-solutions/",
+       "lue_le": "2026-12-27T23:04:50+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:toshiba.com",
+    "url": "https://toshiba.com/tai/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:04:36+00:00",
+    "champs": {
+     "presentation": "Toshiba America delivers energy, industrial and electronics solutions, from clean power generation and UPS systems to semiconductors."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Travaris",
+  "cle": [
+   "travaris",
+   "TN",
+   "travaris.app"
+  ],
+  "sources": [
+   {
+    "source": "analyse_description",
+    "identifiant": "capacites:travaris.app",
+    "url": "https://startup.gov.tn/en/database",
+    "licence": "",
+    "lue_le": "2026-12-27T22:13:36+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Travaris is a web and mobile application building an artificial intelligence engine that will help travelers live a local and authentic experience to connect strongly to their destination.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Tunis International Bank",
+  "cle": [
+   "tunis international bank",
+   "TN",
+   "tib.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:tib.com.tn",
+    "url": "https://www.tib.com.tn/en/about-tib-group/tunis-international-bank",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:26+00:00",
+    "champs": {
+     "presentation": "Tunis International Bank was created in June 1982 and was the first commercial bank established in Tunisia as a fully licensed banking corporation dealing essentially with non-residents under the Tunisian Law of July 12th, 1976 replaced on August 12th, 2009. TIB operates under the supervision of the Central Bank of Tunisia (CBT) and is a member of Tunisia‘s Clearing House Association."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Tunisair",
+  "cle": [
+   "tunisair",
+   "TN",
+   "tunisair.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:tunisair.com",
+    "url": "https://www.tunisair.com/fr/presentation",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:24+00:00",
+    "champs": {
+     "presentation": "Acteur historique du développement touristique, TUNISAIR soutient activement les différents segments du tourisme tunisien : balnéaire, culturel, médical, sportif et d'affaires. La compagnie nationale accorde une attention particulière à ses passagers tunisiens résidant à l’étranger, ainsi qu’aux pèlerins, en leur offrant des services adaptés à leurs besoins spécifiques."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Tunisair Express",
+  "cle": [
+   "tunisair express",
+   "TN",
+   "tunisairexpress.net"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:tunisairexpress.net",
+    "url": "https://www.tunisairexpress.net/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:16+00:00",
+    "champs": {
+     "presentation": "Site officiel Tunisair Express® ,Réservez votre billet d'avion au meilleur prix pour un vol interne entre Tunis, Djerba, Sfax, Tozeur ou de proximité vers Malte, Palerme, Naples, Constantine ou Tripoli"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Tunisavia",
+  "cle": [
+   "tunisavia",
+   "TN",
+   "tunisavia.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:tunisavia.com.tn",
+    "url": "https://tunisavia.com.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:05:06+00:00",
+    "champs": {
+     "presentation": "Grâce à son savoir-faire dans les travaux aériens par avions et hélicoptères, TUNISAVIA a su trouver sa vocation dans l’assistance aux compagnies pétrolières et gazières de la région aussi bien en on-shore qu’en off-shore et ce, depuis sa création en 1974."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Tunisian Campers",
+  "cle": [
+   "tunisian campers",
+   "TN",
+   "tunisiancampers.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:tunisiancampers.com",
+    "url": "https://tunisiancampers.com/histoire-concept/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:06+00:00",
+    "champs": {
+     "presentation": "une communauté qui fait découvrir la nature tunisienne"
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:tunisiancampers.com",
+    "url": "https://tunisiancampers.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:59+00:00",
+    "champs": {
+     "ville": "Tunis",
+     "adresse": "2ème étage, Villa numéro 14, Rue de Syrie, Tunis 2046, Tunisie"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Tunisian Saudi Bank",
+  "cle": [
+   "tunisian saudi bank",
+   "TN",
+   "tsb.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:tsb.com.tn",
+    "url": "https://tsb.com.tn/fr",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:10+00:00",
+    "champs": {
+     "presentation": "Bienvenue sur le site de la TSB Bank (Tunisian Saudi Bank), ex STUSID Bank, et découvrez tous nos produits bancaires que vous soyez Particuliers ou Professionnels"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Tunisie Leasing & Factoring",
+  "cle": [
+   "tunisie leasing et factoring",
+   "TN",
+   "tlf.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:tlf.com.tn",
+    "url": "https://www.tlf.com.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:30+00:00",
+    "champs": {
+     "presentation": "Tunisie Leasing & Factoring est le pionnier du Leasing, du Factoring et de la Location Longue Durée (LLD) en Tunisie. Nous accompagnons les entreprises et les professionnels dans leurs projets de croissance avec des solutions de financement flexibles, rapides et adaptées à chaque besoin."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "UBS",
+  "cle": [
+   "ubs",
+   "CH",
+   "ubs.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:ubs.com",
+    "url": "https://www.ubs.com/ch/en/services/corporates.html",
+    "licence": "",
+    "lue_le": "2026-12-27T23:13:08+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Paiement en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Payment solutions",
+       "url": "https://www.ubs.com/ch/en/services/corporates.html",
+       "lue_le": "2026-12-27T23:13:08+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:ubs.com",
+    "url": "https://www.ubs.com/global/en.html",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:51+00:00",
+    "champs": {
+     "presentation": "UBS is a global firm providing financial services in over 50 markets. Visit our site to find out what we offer in your market."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Ulysse Trading and Industrial Companies",
+  "cle": [
+   "ulysse trading et industrial companies",
+   "TN",
+   "utic.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:utic.tn",
+    "url": "https://utic.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:19+00:00",
+    "champs": {
+     "presentation": "Le groupe UTIC une force de diversité et de savoir faire, spécialisé dans la grande distribution des voitures suzuki, bus OTOKAR, produit agroalimentaire"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Université Arabe des Sciences",
+  "cle": [
+   "universite arabe des sciences",
+   "TN",
+   "uas.ens.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:uas.ens.tn",
+    "url": "https://uas.ens.tn/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:41+00:00",
+    "champs": {
+     "presentation": "Découvrez l’Université Arabe des Sciences (UAS), université privée en Tunisie. Formations en ingénierie, économie, droit, stages, et ouverture internationale."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Université Ibn Khaldoun",
+  "cle": [
+   "universite ibn khaldoun",
+   "TN",
+   "uik.ens.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:uik.ens.tn",
+    "url": "https://uik.ens.tn/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:30+00:00",
+    "champs": {
+     "presentation": "UIK est une université privée à Tunis qui offre un large éventail de spécialités adaptées aux besoins du marché."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Université Montplaisir Tunis",
+  "cle": [
+   "universite montplaisir tunis",
+   "TN",
+   "umt.ens.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:umt.ens.tn",
+    "url": "https://www.umt.ens.tn/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:40+00:00",
+    "champs": {
+     "presentation": "Pionnière de l’enseignement supérieur privé en Tunisie, fondée en 1993, premier établissement privé agréé par l’État, agrément numéro 01 – 2001. L’université Montplaisir Tunis est réputée pour son avant-gardisme technologique et pédagogique."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Université Tunis Carthage",
+  "cle": [
+   "universite tunis carthage",
+   "TN",
+   "utctunisie.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:utctunisie.com",
+    "url": "https://www.utctunisie.com/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:18+00:00",
+    "champs": {
+     "presentation": "L'UTC est la meilleure université privée en Tunisie en architecture, gestion, finance, et design. L'UTC offre des diplômes de licence, master, MBA."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Université de jendouba",
+  "cle": [
+   "universite de jendouba",
+   "TN",
+   "uj.rnu.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:uj.rnu.tn",
+    "url": "https://uj.rnu.tn/fr/universite/presentation",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:33+00:00",
+    "champs": {
+     "presentation": "L’Université de Jendouba (UJ) a été crée par le décret numéro 1662-2003 du 4 août 2003 concrétisant ainsi la politique de l’état dans sa volonté de décentraliser la connaissance et la technologie et de promouvoir le rôle vital de l’Université dans la région du Nord-Ouest tunisien regroupant 04 gouvernorats (Jendouba, Béja, Kef et Siliana)."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Université de tunis - el manar",
+  "cle": [
+   "universite de tunis el manar",
+   "TN",
+   "utm.rnu.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:utm.rnu.tn",
+    "url": "https://utm.rnu.tn/utm/fr/universite--presentation",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:27+00:00",
+    "champs": {
+     "presentation": "L'Université de Tunis El Manar est un établissement public à caractère administratif créé en 1987 sous le nom de « Université des sciences, des techniques et de médecine de Tunis » par l’article 97 da la loi n°87-83 du 31 décembre 1987. Elle a eu sa dénomination actuelle selon le décret n° 2000-2826 de 27 novembre 2000, portant sur le changement d'appellation d'universités."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Uvey",
+  "cle": [
+   "uvey",
+   "TN",
+   "uvey.ai"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:uvey.ai",
+    "url": "https://uvey.ai",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:08+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Gestion comptable et financière",
+       "preuve": "DECLAREE",
+       "extrait": "Uvey — Logiciel de gestion et comptabilité en Tunisie",
+       "url": "https://uvey.ai/",
+       "lue_le": "2026-12-27T23:00:08+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:uvey.ai",
+    "url": "https://uvey.ai/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:08+00:00",
+    "champs": {
+     "presentation": "Uvey réunit les entreprises tunisiennes et leur cabinet comptable : facturation El Fatoora, trésorerie, stock, RH, comptabilité et déclarations."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Virtual University of Tunis",
+  "cle": [
+   "virtual university of tunis",
+   "TN",
+   "uvt.rnu.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:uvt.rnu.tn",
+    "url": "https://www.uvt.rnu.tn/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:27+00:00",
+    "champs": {
+     "presentation": "L’université Virtuelle de Tunis (UVT), établissement public, a pour principale mission de développer des cours et des programmes universitaires d'enseignement en ligne pour les universités tunisiennes."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Vital Tools",
+  "cle": [
+   "vital tools",
+   "TN",
+   "electron-erp.netlify.app"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:electron-erp.netlify.app",
+    "url": "https://electron-erp.netlify.app/services/cash-flow",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:08+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Gestion comptable et financière",
+       "preuve": "DECLAREE",
+       "extrait": "Seamless Income and Expense Management",
+       "url": "https://electron-erp.netlify.app/services/cash-flow",
+       "lue_le": "2026-12-27T23:12:08+00:00",
+       "methode": "site_officiel",
+       "niveau": "explicite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Gestion d'entreprise (ERP, CRM)",
+       "preuve": "DEDUITE",
+       "extrait": "CRM Sales",
+       "url": "https://electron-erp.netlify.app/",
+       "lue_le": "2026-12-27T23:11:53+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Watto",
+  "cle": [
+   "watto",
+   "TN",
+   "watto.tn"
+  ],
+  "sources": [
+   {
+    "source": "analyse_description",
+    "identifiant": "capacites:watto.tn",
+    "url": "https://startup.gov.tn/en/database",
+    "licence": "",
+    "lue_le": "2026-12-27T22:13:36+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Our gift card marketplace complements the money pot feature, offering a versatile gifting solution for individuals seeking the perfect present.",
+       "url": "https://startup.gov.tn/en/database",
+       "lue_le": "2026-12-27T22:13:36+00:00",
+       "methode": "description",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "WeGestU",
+  "cle": [
+   "wegestu",
+   "TN",
+   "wegestu.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:wegestu.com",
+    "url": "https://wegestu.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:49+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "Vivier de talents IT, tests techniques, matching IA et gestion des consultants : la plateforme de recrutement tout-en-un .",
+       "url": "https://wegestu.com/",
+       "lue_le": "2026-12-27T23:11:49+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      },
+      {
+       "type": "PRODUIT",
+       "libelle": "Systèmes de recommandation",
+       "preuve": "DEDUITE",
+       "extrait": "Vivier de talents IT, tests techniques, matching IA et gestion des consultants : la plateforme de recrutement tout-en-un .",
+       "url": "https://wegestu.com/",
+       "lue_le": "2026-12-27T23:11:49+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:wegestu.com",
+    "url": "https://wegestu.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:49+00:00",
+    "champs": {
+     "presentation": "Vivier de talents IT, tests techniques, matching IA et gestion des consultants : la plateforme de recrutement tout-en-un"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "WebMD",
+  "cle": [
+   "webmd",
+   "US",
+   "webmd.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:webmd.com",
+    "url": "https://www.webmd.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:22+00:00",
+    "champs": {
+     "presentation": "As a leader in digital health publishing for more than 25 years, WebMD strives to maintain the most comprehensive and reliable source of health and medical information on the internet."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Wells Fargo",
+  "cle": [
+   "wells fargo",
+   "US",
+   "wellsfargo.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:wellsfargo.com",
+    "url": "https://www.wellsfargo.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:01+00:00",
+    "champs": {
+     "presentation": "Committed to the financial health of our customers and communities. Explore bank accounts, loans, mortgages, investing, credit cards & banking services»"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Wildkard",
+  "cle": [
+   "wildkard",
+   "TN",
+   "wildkard.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:wildkard.tn",
+    "url": "https://wildkard.tn",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:58+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "SERVICE",
+       "libelle": "Commerce en ligne",
+       "preuve": "DEDUITE",
+       "extrait": "Wildkard — Marketplace Tunisienne",
+       "url": "https://wildkard.tn/",
+       "lue_le": "2026-12-27T23:11:58+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Womia",
+  "cle": [
+   "womia",
+   "TN",
+   "womia.io"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:womia.io",
+    "url": "https://www.womia.io",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:45+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Intelligence artificielle",
+       "preuve": "DEDUITE",
+       "extrait": "AI-powered clinical imaging platform enabling precision cardiovascular care, early disease detection, and inclusive medical research.",
+       "url": "https://www.womia.io/",
+       "lue_le": "2026-12-27T23:11:45+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:womia.io",
+    "url": "https://www.womia.io/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:45+00:00",
+    "champs": {
+     "presentation": "Womia is an AI-powered clinical imaging platform enabling precision cardiovascular care, early disease detection, and inclusive medical research across 4 countries with 13+ hospital partnerships."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "X-Mall",
+  "cle": [
+   "x mall",
+   "TN",
+   "x-mall.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:x-mall.tn",
+    "url": "https://www.x-mall.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:33+00:00",
+    "champs": {
+     "ville": "Sousse",
+     "adresse": "X-Mall, office 33, Cyber Parc Av. Charles De Gaulle Hammam sousse, sousse 4000"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "Yandex",
+  "cle": [
+   "yandex",
+   "RU",
+   "yandex.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:yandex.com",
+    "url": "https://yandex.com",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:22+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Machine learning",
+       "preuve": "DEDUITE",
+       "extrait": "Yandex is a technology company that builds intelligent products and services powered by machine learning.",
+       "url": "https://yandex.com/",
+       "lue_le": "2026-12-27T23:08:22+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:yandex.com",
+    "url": "https://yandex.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:08:22+00:00",
+    "champs": {
+     "presentation": "Yandex is a technology company that builds intelligent products and services powered by machine learning. Our goal is to help consumers and businesses better navigate the online and offline world. Since 1997, we have delivered world-class, locally relevant search and information services."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "ZAYOLI",
+  "cle": [
+   "zayoli",
+   "TN",
+   "zayoli.com"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:zayoli.com",
+    "url": "https://www.zayoli.com/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:00:21+00:00",
+    "champs": {
+     "presentation": "Zayoli, soins naturels pour bébé formulés et fabriqués en Tunisie. Lancement en janvier 2027."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "groupe TTS",
+  "cle": [
+   "groupe tts",
+   "TN",
+   "tts.com.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:tts.com.tn",
+    "url": "https://www.tts.com.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:24+00:00",
+    "champs": {
+     "presentation": "Classé parmi les 10 plus grands groupes économiques en Tunisie, TTS Group et ses filiales opèrent dans divers secteurs d’activité clés de l’économie tunisienne."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "iMMOTECH",
+  "cle": [
+   "immotech",
+   "TN",
+   "immotech.app"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "capacites:immotech.app",
+    "url": "https://immotech.app/en/nos-produits",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:04+00:00",
+    "champs": {
+     "capacites": [
+      {
+       "type": "PRODUIT",
+       "libelle": "Gestion d'entreprise (ERP, CRM)",
+       "preuve": "DEDUITE",
+       "extrait": "CRM & CMS",
+       "url": "https://immotech.app/en/nos-produits",
+       "lue_le": "2026-12-27T23:12:04+00:00",
+       "methode": "site_officiel",
+       "niveau": "deduite"
+      }
+     ]
+    }
+   },
+   {
+    "source": "site_officiel",
+    "identifiant": "localisation:immotech.app",
+    "url": "https://immotech.app/en/products",
+    "licence": "",
+    "lue_le": "2026-12-27T23:11:54+00:00",
+    "champs": {
+     "ville": "Bardo",
+     "adresse": "33 Avenue Habib Bourguiba, 2000, Bardo, Tunis."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "tayara.tn",
+  "cle": [
+   "tayara tn",
+   "TN",
+   "tayara.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:tayara.tn",
+    "url": "https://www.tayara.tn/",
+    "licence": "",
+    "lue_le": "2026-12-27T23:12:41+00:00",
+    "champs": {
+     "presentation": "Tayara, achat et vente gratuitement des voitures, de l'immobilier, des smartphones, des ordinateurs, des électroménagers et plus."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "École Supérieure Privée d'Ingénierie et de Technologies",
+  "cle": [
+   "ecole superieure privee d ingenierie et de technologies",
+   "TN",
+   "esprit.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:esprit.tn",
+    "url": "https://www.esprit.tn/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:18+00:00",
+    "champs": {
+     "presentation": "ESPRIT propose un cycle ingénieur en informatique agréé par l'état la seule école en tunisie associé à CGE, CDIO, AUF et UNESCO et acrédité EUR-ACE."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "École Supérieure Privée de l'Aéronautique et des Technologies",
+  "cle": [
+   "ecole superieure privee de l aeronautique et des technologies",
+   "TN",
+   "esat.ens.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:esat.ens.tn",
+    "url": "https://esat.ens.tn/fr/about-us.php",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:19+00:00",
+    "champs": {
+     "presentation": "Le cursus est basé sur une formation pratique solide, et un programme reconnu et sans cesse actualisé. La formation pratique s’acquiert en laboratoire, sur Simulateur, et à travers des stages dans les entreprises. Le jeune étudiant valorise ainsi une formation diplômante par une expérience professionnelle."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "École Supérieure des Communications de Tunis",
+  "cle": [
+   "ecole superieure des communications de tunis",
+   "TN",
+   "supcom.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:supcom.tn",
+    "url": "https://supcom.tn/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:29+00:00",
+    "champs": {
+     "presentation": "La vocation première de SUP’COM est de former des ingénieurs en Télécommunication. Cependant, SUP’COM offre aussi deux mastères M2"
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ },
+ {
+  "nom": "École Supérieure des Études Administratives et Commerciales",
+  "cle": [
+   "ecole superieure des etudes administratives et commerciales",
+   "TN",
+   "eseac.ens.tn"
+  ],
+  "sources": [
+   {
+    "source": "site_officiel",
+    "identifiant": "presentation:eseac.ens.tn",
+    "url": "https://www.eseac.ens.tn/",
+    "licence": "",
+    "lue_le": "2026-12-28T15:45:27+00:00",
+    "champs": {
+     "presentation": "ESEAC à Sfax propose des licences, mastères et MBA en droit, business, finance, marketing, data et intelligence artificielle."
+    }
+   }
+  ],
+  "site_signale": null,
+  "correction": null
+ }
+]

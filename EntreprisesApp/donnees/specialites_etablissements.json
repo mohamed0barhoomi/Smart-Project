@@ -1,0 +1,4995 @@
+{
+ "sources": {
+  "recherche": "OpenAlex (CC0 1.0), institutions rapprochées par identifiant ROR ; au plus 25 sujets principaux par établissement",
+  "programmes": "page d'accueil de l'établissement, lue par lire_sites, site confirmé"
+ },
+ "lu_le": "2026-12-28",
+ "etablissements": {
+  "000g0zm60": {
+   "nom": "Université de jendouba",
+   "publications": 3675,
+   "url": "https://openalex.org/I54316950",
+   "recherche": [
+    {
+     "champ": "Medicine",
+     "sous_champ": "Orthopedics and Sports Medicine",
+     "publications": 504
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 305
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 273
+    },
+    {
+     "champ": "Health Professions",
+     "sous_champ": "Physical Therapy, Sports Therapy and Rehabilitation",
+     "publications": 212
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 204
+    },
+    {
+     "champ": "Psychology",
+     "sous_champ": "Developmental and Educational Psychology",
+     "publications": 184
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Physiology (medical)",
+     "publications": 169
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 112
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 94
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Public Health, Environmental and Occupational Health",
+     "publications": 80
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Animal Science and Zoology",
+     "publications": 66
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Safety Research",
+     "publications": 65
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "History",
+     "publications": 63
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Education",
+     "publications": 62
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Strategy and Management",
+     "publications": 61
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 60
+    }
+   ]
+  },
+  "0053fb273": {
+   "nom": "Faculty of Medicine of Sfax",
+   "publications": 4985,
+   "url": "https://openalex.org/I4404532929",
+   "recherche": [
+    {
+     "champ": "Medicine",
+     "sous_champ": "Infectious Diseases",
+     "publications": 237
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Genetics",
+     "publications": 223
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Orthopedics and Sports Medicine",
+     "publications": 182
+    },
+    {
+     "champ": "Psychology",
+     "sous_champ": "Experimental and Cognitive Psychology",
+     "publications": 159
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Rheumatology",
+     "publications": 154
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Reproductive Medicine",
+     "publications": 122
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Clinical Biochemistry",
+     "publications": 111
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Nephrology",
+     "publications": 93
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 85
+    },
+    {
+     "champ": "Pharmacology, Toxicology and Pharmaceutics",
+     "sous_champ": "Toxicology",
+     "publications": 85
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Physiology (medical)",
+     "publications": 77
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Ophthalmology",
+     "publications": 76
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Pharmacology (medical)",
+     "publications": 76
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Endocrinology, Diabetes and Metabolism",
+     "publications": 75
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Emergency Medicine",
+     "publications": 74
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Clinical Neurology",
+     "publications": 73
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Surgery",
+     "publications": 67
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Anesthesiology and Pain Medicine",
+     "publications": 66
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Psychiatry and Mental health",
+     "publications": 66
+    }
+   ]
+  },
+  "007e7p392": {
+   "nom": "Institut Supérieur des Etudes Technologiques de Zaghouan",
+   "publications": 51,
+   "url": "https://openalex.org/I4405266083",
+   "recherche": [
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 26
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 14
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Organic Chemistry",
+     "publications": 8
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 7
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Waste Management and Disposal",
+     "publications": 5
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 5
+    },
+    {
+     "champ": "Nursing",
+     "sous_champ": "Nutrition and Dietetics",
+     "publications": 5
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Environmental Engineering",
+     "publications": 3
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 3
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Marketing",
+     "publications": 2
+    },
+    {
+     "champ": "Chemical Engineering",
+     "sous_champ": "Fluid Flow and Transfer Processes",
+     "publications": 2
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 2
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Pollution",
+     "publications": 2
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Biomaterials",
+     "publications": 2
+    }
+   ]
+  },
+  "007szyf68": {
+   "nom": "Institut Supérieur des Technologies de l'Information et de la Communication",
+   "publications": 288,
+   "url": "https://openalex.org/I4405258171",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 239
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 54
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Biomedical Engineering",
+     "publications": 41
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 41
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Energy Engineering and Power Technology",
+     "publications": 23
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Molecular Biology",
+     "publications": 22
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Statistical and Nonlinear Physics",
+     "publications": 21
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 15
+    },
+    {
+     "champ": "Health Professions",
+     "sous_champ": "Health Information Management",
+     "publications": 15
+    },
+    {
+     "champ": "Health Professions",
+     "sous_champ": "Speech and Hearing",
+     "publications": 9
+    }
+   ]
+  },
+  "00cvp0686": {
+   "nom": "Institut Supérieur des Études Technologiques de Gafsa",
+   "publications": 91,
+   "url": "https://openalex.org/I4210086032",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Building and Construction",
+     "publications": 21
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 19
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 18
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 13
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 11
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Polymers and Plastics",
+     "publications": 9
+    },
+    {
+     "champ": "Chemical Engineering",
+     "sous_champ": "Fluid Flow and Transfer Processes",
+     "publications": 4
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Computational Mechanics",
+     "publications": 4
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Geology",
+     "publications": 3
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 3
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Surgery",
+     "publications": 3
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 2
+    }
+   ]
+  },
+  "00dmpgj58": {
+   "nom": "Université de Sousse",
+   "publications": 17778,
+   "url": "https://openalex.org/I8636806",
+   "recherche": [
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 1316
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 870
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 579
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Pulmonary and Respiratory Medicine",
+     "publications": 477
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 329
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Orthopedics and Sports Medicine",
+     "publications": 271
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "General Economics, Econometrics and Finance",
+     "publications": 269
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Geometry and Topology",
+     "publications": 243
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 198
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Physiology (medical)",
+     "publications": 182
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 155
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 154
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Soil Science",
+     "publications": 153
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Insect Science",
+     "publications": 151
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 146
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 146
+    }
+   ]
+  },
+  "00dqdz389": {
+   "nom": "École Supérieure Privée de l'Aéronautique et des Technologies",
+   "publications": 13,
+   "url": "https://openalex.org/I4210166331",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Computational Mechanics",
+     "publications": 5
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 3
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Spectroscopy",
+     "publications": 2
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 2
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanics of Materials",
+     "publications": 2
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Ecology",
+     "publications": 2
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Surfaces, Coatings and Films",
+     "publications": 2
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 2
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Forestry",
+     "publications": 1
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 1
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Physical and Theoretical Chemistry",
+     "publications": 1
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 1
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Energy Engineering and Power Technology",
+     "publications": 1
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 1
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 1
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Polymers and Plastics",
+     "publications": 1
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Numerical Analysis",
+     "publications": 1
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Atomic and Molecular Physics, and Optics",
+     "publications": 1
+    }
+   ]
+  },
+  "00dse3307": {
+   "nom": "École Polytechnique de Tunisie",
+   "publications": 2056,
+   "url": "https://openalex.org/I2800887215",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 855
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 274
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanics of Materials",
+     "publications": 140
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 97
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Aerospace Engineering",
+     "publications": 65
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Industrial and Manufacturing Engineering",
+     "publications": 65
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Civil and Structural Engineering",
+     "publications": 54
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 44
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Polymers and Plastics",
+     "publications": 34
+    }
+   ]
+  },
+  "00hhe7195": {
+   "nom": "Université Ez-Zitouna",
+   "publications": 612,
+   "url": "https://openalex.org/I3131082147",
+   "recherche": [
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Religious studies",
+     "publications": 379
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Education",
+     "publications": 106
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Political Science and International Relations",
+     "publications": 88
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Law",
+     "publications": 72
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 69
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Sociology and Political Science",
+     "publications": 32
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "History",
+     "publications": 26
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Philosophy",
+     "publications": 25
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 24
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "General Economics, Econometrics and Finance",
+     "publications": 20
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Anthropology",
+     "publications": 10
+    }
+   ]
+  },
+  "00nhtcg76": {
+   "nom": "Université de monastir",
+   "publications": 25074,
+   "url": "https://openalex.org/I166928557",
+   "recherche": [
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 1195
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 945
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Condensed Matter Physics",
+     "publications": 930
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Polymers and Plastics",
+     "publications": 808
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 661
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 611
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Computational Mechanics",
+     "publications": 411
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 401
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 387
+    },
+    {
+     "champ": "Chemical Engineering",
+     "sous_champ": "Fluid Flow and Transfer Processes",
+     "publications": 376
+    },
+    {
+     "champ": "Dentistry",
+     "sous_champ": "General Dentistry",
+     "publications": 370
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Inorganic Chemistry",
+     "publications": 352
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Genetics",
+     "publications": 344
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 328
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 313
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Analytical Chemistry",
+     "publications": 309
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Atomic and Molecular Physics, and Optics",
+     "publications": 309
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 298
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 296
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Hardware and Architecture",
+     "publications": 291
+    }
+   ]
+  },
+  "00rxcsz93": {
+   "nom": "Université Privée du Sud",
+   "publications": 0,
+   "url": "https://openalex.org/I4210095206",
+   "recherche": []
+  },
+  "00sd4s212": {
+   "nom": "Institut Supérieur des Études Technologiques de Nabeul",
+   "publications": 293,
+   "url": "https://openalex.org/I4210095403",
+   "recherche": [
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Polymers and Plastics",
+     "publications": 44
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 28
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Environmental Engineering",
+     "publications": 23
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 17
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 16
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Global and Planetary Change",
+     "publications": 14
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Civil and Structural Engineering",
+     "publications": 13
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Geometry and Topology",
+     "publications": 10
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Soil Science",
+     "publications": 9
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Ecology",
+     "publications": 8
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Atmospheric Science",
+     "publications": 7
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 7
+    },
+    {
+     "champ": "Chemical Engineering",
+     "sous_champ": "Fluid Flow and Transfer Processes",
+     "publications": 6
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 6
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Safety, Risk, Reliability and Quality",
+     "publications": 6
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Management, Monitoring, Policy and Law",
+     "publications": 6
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Pollution",
+     "publications": 6
+    }
+   ]
+  },
+  "0105bda30": {
+   "nom": "Virtual University of Tunis",
+   "publications": 237,
+   "url": "https://openalex.org/I4210099802",
+   "recherche": [
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Education",
+     "publications": 165
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Public Health, Environmental and Occupational Health",
+     "publications": 27
+    },
+    {
+     "champ": "Health Professions",
+     "sous_champ": "Physical Therapy, Sports Therapy and Rehabilitation",
+     "publications": 24
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "History and Philosophy of Science",
+     "publications": 16
+    },
+    {
+     "champ": "Psychology",
+     "sous_champ": "Social Psychology",
+     "publications": 13
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Genetics (clinical)",
+     "publications": 8
+    },
+    {
+     "champ": "Psychology",
+     "sous_champ": "Developmental and Educational Psychology",
+     "publications": 7
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Linguistics and Language",
+     "publications": 7
+    },
+    {
+     "champ": "Health Professions",
+     "sous_champ": "General Health Professions",
+     "publications": 5
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 5
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Health Informatics",
+     "publications": 5
+    }
+   ]
+  },
+  "011bq0640": {
+   "nom": "Higher Institute of Food Industries of Tunis",
+   "publications": 448,
+   "url": "https://openalex.org/I4210099641",
+   "recherche": [
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 434
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 87
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Organic Chemistry",
+     "publications": 71
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 65
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Animal Science and Zoology",
+     "publications": 59
+    },
+    {
+     "champ": "Nursing",
+     "sous_champ": "Nutrition and Dietetics",
+     "publications": 35
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Biomaterials",
+     "publications": 16
+    },
+    {
+     "champ": "Immunology and Microbiology",
+     "sous_champ": "Applied Microbiology and Biotechnology",
+     "publications": 15
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Biotechnology",
+     "publications": 11
+    }
+   ]
+  },
+  "01de7dx97": {
+   "nom": "Institut Supérieur des Sciences Appliquées et de Technologies de Gafsa",
+   "publications": 77,
+   "url": "https://openalex.org/I4387152501",
+   "recherche": [
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Atomic and Molecular Physics, and Optics",
+     "publications": 14
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 8
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 6
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 6
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanics of Materials",
+     "publications": 6
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 5
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Signal Processing",
+     "publications": 5
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 5
+    },
+    {
+     "champ": "Chemical Engineering",
+     "sous_champ": "Fluid Flow and Transfer Processes",
+     "publications": 4
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 4
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Building and Construction",
+     "publications": 3
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Polymers and Plastics",
+     "publications": 3
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Modeling and Simulation",
+     "publications": 3
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Civil and Structural Engineering",
+     "publications": 2
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Metals and Alloys",
+     "publications": 2
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Clinical Neurology",
+     "publications": 2
+    }
+   ]
+  },
+  "01fv8ny24": {
+   "nom": "École Supérieure des Études Administratives et Commerciales",
+   "publications": 8,
+   "url": "https://openalex.org/I4210106046",
+   "recherche": [
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Education",
+     "publications": 3
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Sociology and Political Science",
+     "publications": 3
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Animal Science and Zoology",
+     "publications": 2
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 2
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Safety, Risk, Reliability and Quality",
+     "publications": 2
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Agronomy and Crop Science",
+     "publications": 1
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 1
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Management Information Systems",
+     "publications": 1
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Analytical Chemistry",
+     "publications": 1
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Electrochemistry",
+     "publications": 1
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computational Theory and Mathematics",
+     "publications": 1
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Software",
+     "publications": 1
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 1
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Urban Studies",
+     "publications": 1
+    }
+   ],
+   "programmes": [
+    "ESEAC à Sfax propose des licences, mastères et MBA en droit, business, finance, marketing, data et intelligence artificielle.",
+    "Partenaires académiques à l’international IE Business SchoolMadrid · EspagneLicences & Mastères EM NormandieNormandie · FranceMobilité WES'SUPGenève · SuisseÉchanges"
+   ],
+   "url_programmes": "https://www.eseac.ens.tn/",
+   "programmes_lus_le": "2026-12-27"
+  },
+  "01fy5k372": {
+   "nom": "École Nationale d'Ingénieurs de Gabès",
+   "publications": 3465,
+   "url": "https://openalex.org/I4210106624",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 1472
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 586
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 556
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 496
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 327
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Energy Engineering and Power Technology",
+     "publications": 94
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Environmental Engineering",
+     "publications": 94
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Building and Construction",
+     "publications": 93
+    }
+   ]
+  },
+  "01g37t325": {
+   "nom": "Université Ibn Khaldoun",
+   "publications": 343,
+   "url": "https://openalex.org/I4210110732",
+   "recherche": [
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Education",
+     "publications": 79
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanics of Materials",
+     "publications": 73
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Religious studies",
+     "publications": 37
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Sociology and Political Science",
+     "publications": 30
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 28
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Marketing",
+     "publications": 18
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Aerospace Engineering",
+     "publications": 17
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Language and Linguistics",
+     "publications": 12
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "History",
+     "publications": 7
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 7
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Organizational Behavior and Human Resource Management",
+     "publications": 6
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Cultural Studies",
+     "publications": 6
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 5
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Management Information Systems",
+     "publications": 5
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 5
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Software",
+     "publications": 5
+    }
+   ]
+  },
+  "01kzjzn40": {
+   "nom": "Université de gafsa",
+   "publications": 3181,
+   "url": "https://openalex.org/I35845393",
+   "recherche": [
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 276
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 167
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Algebra and Number Theory",
+     "publications": 158
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Mathematical Physics",
+     "publications": 129
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Geometry and Topology",
+     "publications": 125
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 98
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Orthopedics and Sports Medicine",
+     "publications": 86
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 75
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 74
+    },
+    {
+     "champ": "Chemical Engineering",
+     "sous_champ": "Fluid Flow and Transfer Processes",
+     "publications": 71
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 67
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Geochemistry and Petrology",
+     "publications": 61
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 61
+    },
+    {
+     "champ": "Psychology",
+     "sous_champ": "Developmental and Educational Psychology",
+     "publications": 61
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Computational Mechanics",
+     "publications": 58
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 55
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Polymers and Plastics",
+     "publications": 52
+    },
+    {
+     "champ": "Pharmacology, Toxicology and Pharmaceutics",
+     "sous_champ": "Pharmacology",
+     "publications": 48
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Environmental Engineering",
+     "publications": 47
+    }
+   ]
+  },
+  "01nr6ek07": {
+   "nom": "Institut Supérieur d'Informatique et de Mathématiques de Monastir",
+   "publications": 242,
+   "url": "https://openalex.org/I4387153576",
+   "recherche": [
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Software",
+     "publications": 63
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computational Theory and Mathematics",
+     "publications": 57
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 46
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 42
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 31
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Management Information Systems",
+     "publications": 24
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 17
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 17
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 12
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 9
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Modeling and Simulation",
+     "publications": 6
+    },
+    {
+     "champ": "Neuroscience",
+     "sous_champ": "Cognitive Neuroscience",
+     "publications": 6
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Atomic and Molecular Physics, and Optics",
+     "publications": 6
+    }
+   ]
+  },
+  "01thp0k37": {
+   "nom": "Faculté des Sciences de Sfax",
+   "publications": 11616,
+   "url": "https://openalex.org/I4405252705",
+   "recherche": [
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 2587
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 2439
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 1061
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Mathematical Physics",
+     "publications": 964
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Inorganic Chemistry",
+     "publications": 715
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 596
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Physical and Theoretical Chemistry",
+     "publications": 381
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Algebra and Number Theory",
+     "publications": 315
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 291
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 269
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Condensed Matter Physics",
+     "publications": 211
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 204
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 191
+    }
+   ]
+  },
+  "01xf5pq20": {
+   "nom": "Université Tunis Carthage",
+   "publications": 688,
+   "url": "https://openalex.org/I4210110695",
+   "recherche": [
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 69
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 62
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 50
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 50
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Marketing",
+     "publications": 32
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Strategy and Management",
+     "publications": 23
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 15
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 10
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 9
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "History",
+     "publications": 9
+    }
+   ],
+   "programmes": [
+    "L'UTC est la meilleure université privée en Tunisie en architecture, gestion, finance, et design. L'UTC offre des diplômes de licence, master, MBA.",
+    "Bénéficiez d’un large éventail de Licences et de Master dans plusieurs domaines du Business à l'UTC, université privée en Tunisie!"
+   ],
+   "url_programmes": "https://www.utctunisie.com/",
+   "programmes_lus_le": "2026-12-27"
+  },
+  "021f99908": {
+   "nom": "École Supérieure Privée d'Ingénierie et de Technologies",
+   "publications": 565,
+   "url": "https://openalex.org/I4210112335",
+   "recherche": [
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 60
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 57
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 49
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Education",
+     "publications": 46
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 39
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Health Informatics",
+     "publications": 22
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 21
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Science Applications",
+     "publications": 14
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 14
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Aerospace Engineering",
+     "publications": 12
+    },
+    {
+     "champ": "Health Professions",
+     "sous_champ": "Health Information Management",
+     "publications": 12
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Mathematical Physics",
+     "publications": 10
+    }
+   ],
+   "programmes": [
+    "ESPRIT propose un cycle ingénieur en informatique agréé par l'état la seule école en tunisie associé à CGE, CDIO, AUF et UNESCO et acrédité EUR-ACE."
+   ],
+   "url_programmes": "https://www.esprit.tn/",
+   "programmes_lus_le": "2026-12-27"
+  },
+  "022efad20": {
+   "nom": "Université de gabès",
+   "publications": 9551,
+   "url": "https://openalex.org/I68916915",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 1668
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 947
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 883
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 881
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 368
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 323
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 233
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Environmental Engineering",
+     "publications": 212
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 192
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 179
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 169
+    }
+   ]
+  },
+  "024mpte60": {
+   "nom": "Université de kairouan",
+   "publications": 3317,
+   "url": "https://openalex.org/I55167344",
+   "recherche": [
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 605
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 438
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 374
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 221
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 206
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 104
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 62
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 59
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Mathematical Physics",
+     "publications": 51
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Condensed Matter Physics",
+     "publications": 50
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 47
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 41
+    }
+   ]
+  },
+  "029cgt552": {
+   "nom": "Université de tunis - el manar",
+   "publications": 38436,
+   "url": "https://openalex.org/I63596082",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 1777
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 1412
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 768
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Genetics",
+     "publications": 697
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 636
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 461
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Atomic and Molecular Physics, and Optics",
+     "publications": 437
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 383
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Inorganic Chemistry",
+     "publications": 369
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 363
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Microbiology (medical)",
+     "publications": 359
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 343
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 328
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Health, Toxicology and Mutagenesis",
+     "publications": 320
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Mathematical Physics",
+     "publications": 313
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 293
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Earth-Surface Processes",
+     "publications": 292
+    }
+   ]
+  },
+  "02a6s9190": {
+   "nom": "ENSIT",
+   "publications": 3099,
+   "url": "https://openalex.org/I4405254846",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 801
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 647
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Energy Engineering and Power Technology",
+     "publications": 234
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 177
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 165
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 152
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 144
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Spectroscopy",
+     "publications": 127
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Safety, Risk, Reliability and Quality",
+     "publications": 103
+    }
+   ]
+  },
+  "02acc9e56": {
+   "nom": "Institut des Hautes Études de Tunis",
+   "publications": 32,
+   "url": "https://openalex.org/I4210112794",
+   "recherche": [
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 11
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 6
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 5
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Statistics and Probability",
+     "publications": 5
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 4
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Strategy and Management",
+     "publications": 4
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Sociology and Political Science",
+     "publications": 4
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Marketing",
+     "publications": 3
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Software",
+     "publications": 3
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 3
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Ecology, Evolution, Behavior and Systematics",
+     "publications": 2
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Communication",
+     "publications": 2
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Language and Linguistics",
+     "publications": 1
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Information Systems and Management",
+     "publications": 1
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Industrial and Manufacturing Engineering",
+     "publications": 1
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Rheumatology",
+     "publications": 1
+    }
+   ],
+   "programmes": [
+    "IHE TUNIS : Institut des Hautes Études, spécialisé en Licences et Masters Pro en droit, Marketing et Communication, entrepreneuriat numérique...",
+    "Licence en Commerce et Finance Internationale",
+    "Licence en Business Intelligence",
+    "Licence en Comptabilité",
+    "Licence en Finance",
+    "Licence en Marketing",
+    "Licence en Monnaie, Finance, Banque et Assurance",
+    "Licence en Droit Privé",
+    "Licence en Droit Public",
+    "Master Professionnel en Droit International Humanitaire et Droits de l’Homme",
+    "Master Professionnel en Management et Marketing de la Santé et Produits Pharmaceutiques",
+    "Master Professionnel en Risk Management",
+    "Master Professionnel en Sécurité des Systèmes Informatiques et des Réseaux"
+   ],
+   "url_programmes": "https://ihet.ens.tn/",
+   "programmes_lus_le": "2026-12-27"
+  },
+  "02fyv5292": {
+   "nom": "Mediterranean School of Business",
+   "publications": 125,
+   "url": "https://openalex.org/I3131031036",
+   "recherche": [
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 49
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 47
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Strategy and Management",
+     "publications": 14
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "General Economics, Econometrics and Finance",
+     "publications": 14
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Safety, Risk, Reliability and Quality",
+     "publications": 12
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Information Systems and Management",
+     "publications": 6
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Marketing",
+     "publications": 5
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Health Informatics",
+     "publications": 5
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Management Science and Operations Research",
+     "publications": 4
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 3
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 3
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Sociology and Political Science",
+     "publications": 3
+    }
+   ]
+  },
+  "02hec4r03": {
+   "nom": "Institut préparatoire aux études d'ingénieurs de Sfax",
+   "publications": 500,
+   "url": "https://openalex.org/I4405268935",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 55
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 51
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 44
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 43
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 26
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanics of Materials",
+     "publications": 24
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computational Theory and Mathematics",
+     "publications": 23
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Geometry and Topology",
+     "publications": 23
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Radiation",
+     "publications": 23
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Soil Science",
+     "publications": 16
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Discrete Mathematics and Combinatorics",
+     "publications": 14
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 13
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Atmospheric Science",
+     "publications": 12
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Algebra and Number Theory",
+     "publications": 12
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Condensed Matter Physics",
+     "publications": 12
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 10
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Global and Planetary Change",
+     "publications": 10
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Surgery",
+     "publications": 10
+    }
+   ]
+  },
+  "02j07fr50": {
+   "nom": "Université Centrale de Tunis",
+   "publications": 66,
+   "url": "https://openalex.org/I4210131235",
+   "recherche": [
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Radiation",
+     "publications": 10
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 9
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 7
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 5
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 4
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Ceramics and Composites",
+     "publications": 4
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 4
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 3
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Building and Construction",
+     "publications": 3
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Physiology (medical)",
+     "publications": 3
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Management Information Systems",
+     "publications": 2
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Hardware and Architecture",
+     "publications": 2
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 2
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Management Science and Operations Research",
+     "publications": 2
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 2
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 2
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 2
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Industrial and Manufacturing Engineering",
+     "publications": 2
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Hematology",
+     "publications": 2
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Orthopedics and Sports Medicine",
+     "publications": 2
+    }
+   ]
+  },
+  "02jwd3b35": {
+   "nom": "National School of Electronics and Telecommunications of Sfax, Tunisia",
+   "publications": 1110,
+   "url": "https://openalex.org/I4405255060",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 284
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 195
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 165
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 108
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 93
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Signal Processing",
+     "publications": 63
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 48
+    },
+    {
+     "champ": "Health Professions",
+     "sous_champ": "Health Information Management",
+     "publications": 43
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 35
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Human-Computer Interaction",
+     "publications": 34
+    }
+   ],
+   "programmes": [
+    "Licence en TIC Formation Doctorale Mastère Professionnel Formation d'Ingénieurs Mastère de Recherche",
+    "Licence en TIC",
+    "Mastère Professionnel : Systèmes Embarqués",
+    "Mastère Professionnel : Réseaux Informatiques & Télécommunications"
+   ],
+   "url_programmes": "https://enetcom.rnu.tn/fr",
+   "programmes_lus_le": "2026-12-27"
+  },
+  "02q1spa57": {
+   "nom": "Université de Tunis",
+   "publications": 15638,
+   "url": "https://openalex.org/I108714496",
+   "recherche": [
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 861
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 855
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 545
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 520
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 485
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Industrial and Manufacturing Engineering",
+     "publications": 457
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 233
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "History",
+     "publications": 219
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 216
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 207
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 184
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "General Economics, Econometrics and Finance",
+     "publications": 183
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 173
+    }
+   ]
+  },
+  "02qrt6d45": {
+   "nom": "Institut Préparatoire aux Études d'Ingénieurs de Monastir",
+   "publications": 824,
+   "url": "https://openalex.org/I4210118693",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Computational Mechanics",
+     "publications": 242
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 129
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Atomic and Molecular Physics, and Optics",
+     "publications": 126
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 118
+    },
+    {
+     "champ": "Chemical Engineering",
+     "sous_champ": "Fluid Flow and Transfer Processes",
+     "publications": 75
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 40
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Inorganic Chemistry",
+     "publications": 32
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 32
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Fuel Technology",
+     "publications": 29
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 29
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Biomedical Engineering",
+     "publications": 27
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanics of Materials",
+     "publications": 27
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Discrete Mathematics and Combinatorics",
+     "publications": 27
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Geometry and Topology",
+     "publications": 25
+    }
+   ]
+  },
+  "02rfbsc53": {
+   "nom": "Institut Supérieur des Études Technologiques en Communications de Tunis",
+   "publications": 158,
+   "url": "https://openalex.org/I4210120884",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 100
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 62
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Management Information Systems",
+     "publications": 12
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 9
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 8
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 6
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 5
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 4
+    }
+   ]
+  },
+  "02smqg134": {
+   "nom": "Institut Supérieur de Biotechnologie de Sfax",
+   "publications": 678,
+   "url": "https://openalex.org/I4210111338",
+   "recherche": [
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 106
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 89
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Organic Chemistry",
+     "publications": 80
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 69
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 57
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Pollution",
+     "publications": 55
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 55
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Physical and Theoretical Chemistry",
+     "publications": 26
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Biotechnology",
+     "publications": 24
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Health, Toxicology and Mutagenesis",
+     "publications": 21
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Waste Management and Disposal",
+     "publications": 20
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Environmental Chemistry",
+     "publications": 19
+    },
+    {
+     "champ": "Immunology and Microbiology",
+     "sous_champ": "Applied Microbiology and Biotechnology",
+     "publications": 19
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Analytical Chemistry",
+     "publications": 17
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Endocrinology, Diabetes and Metabolism",
+     "publications": 17
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Molecular Biology",
+     "publications": 16
+    }
+   ]
+  },
+  "02v1f8p03": {
+   "nom": "Institut Supérieur des Arts et Métiers de Sfax",
+   "publications": 75,
+   "url": "https://openalex.org/I4405271678",
+   "recherche": [
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Polymers and Plastics",
+     "publications": 27
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Visual Arts and Performing Arts",
+     "publications": 18
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Building and Construction",
+     "publications": 14
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Architecture",
+     "publications": 10
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Human-Computer Interaction",
+     "publications": 8
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Museology",
+     "publications": 6
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Biomedical Engineering",
+     "publications": 6
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 6
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 6
+    },
+    {
+     "champ": "Health Professions",
+     "sous_champ": "Occupational Therapy",
+     "publications": 4
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Archeology (arts and humanities)",
+     "publications": 3
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Graphics and Computer-Aided Design",
+     "publications": 3
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 3
+    },
+    {
+     "champ": "Neuroscience",
+     "sous_champ": "Cognitive Neuroscience",
+     "publications": 3
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Marketing",
+     "publications": 2
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Urban Studies",
+     "publications": 2
+    }
+   ],
+   "programmes": [
+    "Département Design",
+    "Département Arts Plastiques"
+   ],
+   "url_programmes": "https://isams.rnu.tn/fr",
+   "programmes_lus_le": "2026-12-27"
+  },
+  "02zdnfn05": {
+   "nom": "Institut National Agronomique de Tunisie",
+   "publications": 3395,
+   "url": "https://openalex.org/I4210130933",
+   "recherche": [
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 972
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 323
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Soil Science",
+     "publications": 291
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Animal Science and Zoology",
+     "publications": 273
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Insect Science",
+     "publications": 205
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Genetics",
+     "publications": 193
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Environmental Engineering",
+     "publications": 142
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 102
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Aquatic Science",
+     "publications": 96
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Oceanography",
+     "publications": 93
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Ecology",
+     "publications": 85
+    }
+   ]
+  },
+  "032dr6n38": {
+   "nom": "Université Méditerranéenne Libre de Tunis",
+   "publications": 10,
+   "url": "https://openalex.org/I4210163371",
+   "recherche": [
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Molecular Biology",
+     "publications": 3
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Analytical Chemistry",
+     "publications": 3
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Organic Chemistry",
+     "publications": 3
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 2
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Biomedical Engineering",
+     "publications": 2
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Radiation",
+     "publications": 2
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 1
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "History",
+     "publications": 1
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Museology",
+     "publications": 1
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Biochemistry",
+     "publications": 1
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Cell Biology",
+     "publications": 1
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 1
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Strategy and Management",
+     "publications": 1
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 1
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Computational Mechanics",
+     "publications": 1
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 1
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 1
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Numerical Analysis",
+     "publications": 1
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 1
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Oncology",
+     "publications": 1
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Political Science and International Relations",
+     "publications": 1
+    }
+   ]
+  },
+  "033xhzd30": {
+   "nom": "Université libre de tunis",
+   "publications": 75,
+   "url": "https://openalex.org/I3129295481",
+   "recherche": [
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 25
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 22
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 15
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Organic Chemistry",
+     "publications": 7
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 5
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Analytical Chemistry",
+     "publications": 4
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 4
+    },
+    {
+     "champ": "Immunology and Microbiology",
+     "sous_champ": "Applied Microbiology and Biotechnology",
+     "publications": 4
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Insect Science",
+     "publications": 3
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Molecular Biology",
+     "publications": 3
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Biomedical Engineering",
+     "publications": 3
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Health, Toxicology and Mutagenesis",
+     "publications": 2
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 2
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 2
+    },
+    {
+     "champ": "Nursing",
+     "sous_champ": "Nutrition and Dietetics",
+     "publications": 2
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Radiation",
+     "publications": 2
+    }
+   ]
+  },
+  "036h2t531": {
+   "nom": "Université Privée d'Enseignement Supérieur El Amel",
+   "publications": 0,
+   "url": "https://openalex.org/I4210166476",
+   "recherche": []
+  },
+  "037hcdr69": {
+   "nom": "Institut Supérieur d'Informatique de Mahdia",
+   "publications": 182,
+   "url": "https://openalex.org/I4387152546",
+   "recherche": [
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 49
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 37
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 37
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Geometry and Topology",
+     "publications": 26
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 19
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 17
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 9
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Signal Processing",
+     "publications": 8
+    },
+    {
+     "champ": "Health Professions",
+     "sous_champ": "Health Information Management",
+     "publications": 8
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Modeling and Simulation",
+     "publications": 8
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 7
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Biomedical Engineering",
+     "publications": 6
+    }
+   ],
+   "programmes": [
+    "Département Computer Engineering",
+    "Département Data Sciences",
+    "LICENCE EN SOFTWARES ENGINEERING AND INTELLIGENT SYSTEMS",
+    "LICENCE EN BIG DATA AND DATA ANALYTICS",
+    "LICENCE EN BUSINESS INTELLIGENCE",
+    "Licence Computer Engineering (LCE)",
+    "Licence computer science (LCS)",
+    "Licence Business Computing (LBC)",
+    "Mastère Professionnel : Computer Engineering - Expert Réseaux",
+    "Mastère Professionnel : Sciences des Données (Data Sciences)"
+   ],
+   "url_programmes": "https://isima.rnu.tn/fr",
+   "programmes_lus_le": "2026-12-27"
+  },
+  "038ajm817": {
+   "nom": "Université Arabe des Sciences",
+   "publications": 28,
+   "url": "https://openalex.org/I4210143442",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 12
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 5
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 5
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 5
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Polymers and Plastics",
+     "publications": 3
+    },
+    {
+     "champ": "Pharmacology, Toxicology and Pharmaceutics",
+     "sous_champ": "Toxicology",
+     "publications": 3
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 2
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Management Science and Operations Research",
+     "publications": 2
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 2
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Civil and Structural Engineering",
+     "publications": 2
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 2
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 2
+    },
+    {
+     "champ": "Immunology and Microbiology",
+     "sous_champ": "Immunology",
+     "publications": 2
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Surfaces, Coatings and Films",
+     "publications": 2
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Atomic and Molecular Physics, and Optics",
+     "publications": 2
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Statistics and Probability",
+     "publications": 1
+    }
+   ]
+  },
+  "03a0zrg31": {
+   "nom": "Université Internationale de Tunis",
+   "publications": 11,
+   "url": "https://openalex.org/I4210127797",
+   "recherche": [
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Management Information Systems",
+     "publications": 8
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Industrial and Manufacturing Engineering",
+     "publications": 8
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Management Science and Operations Research",
+     "publications": 6
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Marketing",
+     "publications": 2
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Philosophy",
+     "publications": 1
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Religious studies",
+     "publications": 1
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 1
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Aerospace Engineering",
+     "publications": 1
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Civil and Structural Engineering",
+     "publications": 1
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Statistical and Nonlinear Physics",
+     "publications": 1
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Political Science and International Relations",
+     "publications": 1
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Sociology and Political Science",
+     "publications": 1
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Transportation",
+     "publications": 1
+    }
+   ],
+   "programmes": [
+    "Licence en Sc. juridiques LL.B.",
+    "Licence en Gestion BBA",
+    "Licence en Sc. et technologie informatique B.Sc.",
+    "Master of Science in Business Management — Tunisie et Allemagne",
+    "Master en Droit LL.M.",
+    "Master en Sc. Management M.Sc.",
+    "Master en Comptabilité",
+    "Diplôme d'ingénieur en génie logiciel",
+    "Master en sécurité informatique M.Sc.",
+    "Global Master of Business Administration",
+    "Master of Business Administration MBA en Tunisie"
+   ],
+   "url_programmes": "https://univ-internationale.com/fr",
+   "programmes_lus_le": "2026-12-27"
+  },
+  "03b1zjt31": {
+   "nom": "École Nationale d'Ingénieurs de Tunis",
+   "publications": 10494,
+   "url": "https://openalex.org/I4210131288",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 2104
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 1039
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 401
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 323
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Signal Processing",
+     "publications": 321
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Mathematical Physics",
+     "publications": 255
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 201
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Atomic and Molecular Physics, and Optics",
+     "publications": 184
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Computational Mechanics",
+     "publications": 166
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 163
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Industrial and Manufacturing Engineering",
+     "publications": 161
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 159
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Civil and Structural Engineering",
+     "publications": 156
+    }
+   ]
+  },
+  "03jd7xe26": {
+   "nom": "Faculté des Sciences Economiques et de Gestion de Sfax",
+   "publications": 4080,
+   "url": "https://openalex.org/I4405255911",
+   "recherche": [
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 1271
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 1085
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Strategy and Management",
+     "publications": 626
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 585
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Management Science and Operations Research",
+     "publications": 319
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Industrial and Manufacturing Engineering",
+     "publications": 226
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 204
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "General Economics, Econometrics and Finance",
+     "publications": 168
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Management of Technology and Innovation",
+     "publications": 156
+    }
+   ]
+  },
+  "03mcjjp59": {
+   "nom": "École Supérieure des Communications de Tunis",
+   "publications": 2309,
+   "url": "https://openalex.org/I4405269272",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 1483
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 1128
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 145
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Hardware and Architecture",
+     "publications": 68
+    }
+   ],
+   "programmes": [
+    "La vocation première de SUP’COM est de former des ingénieurs en Télécommunication. Cependant, SUP’COM offre aussi deux mastères M2"
+   ],
+   "url_programmes": "https://supcom.tn/",
+   "programmes_lus_le": "2026-12-27"
+  },
+  "03pyhhg10": {
+   "nom": "Faculté de médecine de Tunis",
+   "publications": 10024,
+   "url": "https://openalex.org/I4403386600",
+   "recherche": [
+    {
+     "champ": "Medicine",
+     "sous_champ": "Pulmonary and Respiratory Medicine",
+     "publications": 1020
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Infectious Diseases",
+     "publications": 805
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Rheumatology",
+     "publications": 742
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Genetics",
+     "publications": 293
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Ophthalmology",
+     "publications": 245
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Psychiatry and Mental health",
+     "publications": 222
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Microbiology (medical)",
+     "publications": 184
+    },
+    {
+     "champ": "Psychology",
+     "sous_champ": "Experimental and Cognitive Psychology",
+     "publications": 182
+    },
+    {
+     "champ": "Immunology and Microbiology",
+     "sous_champ": "Parasitology",
+     "publications": 165
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Physiology (medical)",
+     "publications": 164
+    },
+    {
+     "champ": "Psychology",
+     "sous_champ": "Clinical Psychology",
+     "publications": 149
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Management Science and Operations Research",
+     "publications": 147
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Gastroenterology",
+     "publications": 134
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Pharmacology (medical)",
+     "publications": 131
+    }
+   ]
+  },
+  "03y2yf271": {
+   "nom": "Time Université",
+   "publications": 30,
+   "url": "https://openalex.org/I4210145739",
+   "recherche": [
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Molecular Biology",
+     "publications": 14
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 9
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 7
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 6
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 4
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Strategy and Management",
+     "publications": 3
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 3
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Cardiology and Cardiovascular Medicine",
+     "publications": 3
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 2
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Marketing",
+     "publications": 2
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Radiology, Nuclear Medicine and Imaging",
+     "publications": 2
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 1
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Information Systems and Management",
+     "publications": 1
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Ophthalmology",
+     "publications": 1
+    }
+   ]
+  },
+  "03y5bfq47": {
+   "nom": "Health International Private University",
+   "publications": 0,
+   "url": "https://openalex.org/I4210145742",
+   "recherche": []
+  },
+  "040a4rx48": {
+   "nom": "Institut Supérieur du Sport et de l’Éducation Physique de Sfax",
+   "publications": 1312,
+   "url": "https://openalex.org/I4210154820",
+   "recherche": [
+    {
+     "champ": "Medicine",
+     "sous_champ": "Orthopedics and Sports Medicine",
+     "publications": 576
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Physiology (medical)",
+     "publications": 435
+    },
+    {
+     "champ": "Psychology",
+     "sous_champ": "Developmental and Educational Psychology",
+     "publications": 329
+    },
+    {
+     "champ": "Health Professions",
+     "sous_champ": "Physical Therapy, Sports Therapy and Rehabilitation",
+     "publications": 316
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Public Health, Environmental and Occupational Health",
+     "publications": 223
+    },
+    {
+     "champ": "Psychology",
+     "sous_champ": "Experimental and Cognitive Psychology",
+     "publications": 212
+    },
+    {
+     "champ": "Neuroscience",
+     "sous_champ": "Cognitive Neuroscience",
+     "publications": 87
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Management Science and Operations Research",
+     "publications": 70
+    },
+    {
+     "champ": "Neuroscience",
+     "sous_champ": "Endocrine and Autonomic Systems",
+     "publications": 61
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Education",
+     "publications": 59
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Safety Research",
+     "publications": 54
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Pharmacology (medical)",
+     "publications": 44
+    },
+    {
+     "champ": "Psychology",
+     "sous_champ": "Clinical Psychology",
+     "publications": 40
+    },
+    {
+     "champ": "Nursing",
+     "sous_champ": "Nutrition and Dietetics",
+     "publications": 35
+    }
+   ]
+  },
+  "045yr8682": {
+   "nom": "Ecole Nationale d'Ingénieurs de Monastir",
+   "publications": 4862,
+   "url": "https://openalex.org/I4391012590",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 1401
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 953
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Computational Mechanics",
+     "publications": 834
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 463
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Polymers and Plastics",
+     "publications": 442
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 365
+    },
+    {
+     "champ": "Chemical Engineering",
+     "sous_champ": "Fluid Flow and Transfer Processes",
+     "publications": 213
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanics of Materials",
+     "publications": 139
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Industrial and Manufacturing Engineering",
+     "publications": 133
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 112
+    }
+   ]
+  },
+  "049d1x723": {
+   "nom": "Faculté des Lettres et des Sciences Humaines de Sfax",
+   "publications": 423,
+   "url": "https://openalex.org/I4404532901",
+   "recherche": [
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Linguistics and Language",
+     "publications": 78
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Language and Linguistics",
+     "publications": 65
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Anthropology",
+     "publications": 40
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Literature and Literary Theory",
+     "publications": 35
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Political Science and International Relations",
+     "publications": 26
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "History",
+     "publications": 23
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 20
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Geochemistry and Petrology",
+     "publications": 17
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Earth-Surface Processes",
+     "publications": 14
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Sociology and Political Science",
+     "publications": 12
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Classics",
+     "publications": 11
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Religious studies",
+     "publications": 11
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Environmental Engineering",
+     "publications": 9
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Communication",
+     "publications": 9
+    }
+   ]
+  },
+  "04ak1vs79": {
+   "nom": "École Supérieure des Ingénieurs de l'Équipement Rural",
+   "publications": 145,
+   "url": "https://openalex.org/I4210134946",
+   "recherche": [
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 60
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Soil Science",
+     "publications": 28
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Environmental Engineering",
+     "publications": 22
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Energy Engineering and Power Technology",
+     "publications": 14
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 10
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 10
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 7
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Civil and Structural Engineering",
+     "publications": 7
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Management, Monitoring, Policy and Law",
+     "publications": 7
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 6
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Waste Management and Disposal",
+     "publications": 6
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Atmospheric Science",
+     "publications": 5
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Global and Planetary Change",
+     "publications": 4
+    }
+   ]
+  },
+  "04d4sd432": {
+   "nom": "Université de Sfax",
+   "publications": 41374,
+   "url": "https://openalex.org/I142899784",
+   "recherche": [
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 2099
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 1815
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 940
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 918
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Software",
+     "publications": 894
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 890
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 835
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Inorganic Chemistry",
+     "publications": 718
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 644
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Biotechnology",
+     "publications": 572
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 530
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 510
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Orthopedics and Sports Medicine",
+     "publications": 509
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Mathematical Physics",
+     "publications": 495
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Strategy and Management",
+     "publications": 464
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 434
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Molecular Biology",
+     "publications": 414
+    }
+   ]
+  },
+  "04g1met76": {
+   "nom": "École nationale des sciences de l'informatique",
+   "publications": 3258,
+   "url": "https://openalex.org/I4405260920",
+   "recherche": [
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 913
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 621
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 519
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 357
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Software",
+     "publications": 283
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Management Information Systems",
+     "publications": 113
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Industrial and Manufacturing Engineering",
+     "publications": 83
+    }
+   ]
+  },
+  "04w9mdw91": {
+   "nom": "Institut Supérieur de Gestion de Tunis",
+   "publications": 1802,
+   "url": "https://openalex.org/I4210140729",
+   "recherche": [
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 465
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Industrial and Manufacturing Engineering",
+     "publications": 279
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Management Science and Operations Research",
+     "publications": 264
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 193
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 192
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Strategy and Management",
+     "publications": 88
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computational Theory and Mathematics",
+     "publications": 82
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 51
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Transportation",
+     "publications": 50
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 45
+    }
+   ]
+  },
+  "0503ejf32": {
+   "nom": "Université de la manouba",
+   "publications": 9229,
+   "url": "https://openalex.org/I83259278",
+   "recherche": [
+    {
+     "champ": "Medicine",
+     "sous_champ": "Orthopedics and Sports Medicine",
+     "publications": 895
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 743
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 687
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Accounting",
+     "publications": 396
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 388
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 385
+    },
+    {
+     "champ": "Psychology",
+     "sous_champ": "Developmental and Educational Psychology",
+     "publications": 323
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Strategy and Management",
+     "publications": 313
+    },
+    {
+     "champ": "Health Professions",
+     "sous_champ": "Physical Therapy, Sports Therapy and Rehabilitation",
+     "publications": 308
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 269
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "History",
+     "publications": 190
+    },
+    {
+     "champ": "Immunology and Microbiology",
+     "sous_champ": "Parasitology",
+     "publications": 186
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Physiology (medical)",
+     "publications": 177
+    }
+   ]
+  },
+  "052wtvs60": {
+   "nom": "Institut National de la Recherche Agronomique de Tunisie",
+   "publications": 1740,
+   "url": "https://openalex.org/I4210142661",
+   "recherche": [
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 1076
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Animal Science and Zoology",
+     "publications": 366
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Genetics",
+     "publications": 289
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Insect Science",
+     "publications": 184
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 125
+    },
+    {
+     "champ": "Immunology and Microbiology",
+     "sous_champ": "Virology",
+     "publications": 86
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Soil Science",
+     "publications": 65
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 61
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Agronomy and Crop Science",
+     "publications": 57
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Development",
+     "publications": 56
+    }
+   ]
+  },
+  "053a0ya32": {
+   "nom": "Academie navale de Menzel Bourguiba",
+   "publications": 72,
+   "url": "https://openalex.org/I4396570593",
+   "recherche": [
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 43
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Ocean Engineering",
+     "publications": 26
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 14
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 13
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Environmental Engineering",
+     "publications": 5
+    },
+    {
+     "champ": "Energy",
+     "sous_champ": "Energy Engineering and Power Technology",
+     "publications": 4
+    },
+    {
+     "champ": "Chemical Engineering",
+     "sous_champ": "Fluid Flow and Transfer Processes",
+     "publications": 3
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 3
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Automotive Engineering",
+     "publications": 3
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Computational Mechanics",
+     "publications": 3
+    }
+   ]
+  },
+  "053y1tm43": {
+   "nom": "Mateur Higher School of Agriculture",
+   "publications": 226,
+   "url": "https://openalex.org/I4210155520",
+   "recherche": [
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Animal Science and Zoology",
+     "publications": 250
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 49
+    },
+    {
+     "champ": "Biochemistry, Genetics and Molecular Biology",
+     "sous_champ": "Genetics",
+     "publications": 45
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 31
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Agronomy and Crop Science",
+     "publications": 25
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Soil Science",
+     "publications": 16
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Aquatic Science",
+     "publications": 9
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Analytical Chemistry",
+     "publications": 9
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Physiology (medical)",
+     "publications": 7
+    }
+   ]
+  },
+  "055794q57": {
+   "nom": "Institut Supérieur des Etudes Technologiques de Tozeur",
+   "publications": 15,
+   "url": "https://openalex.org/I4405261337",
+   "recherche": [
+    {
+     "champ": "Energy",
+     "sous_champ": "Renewable Energy, Sustainability and the Environment",
+     "publications": 15
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 5
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Computational Mechanics",
+     "publications": 4
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 4
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 3
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 3
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Automotive Engineering",
+     "publications": 2
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Aquatic Science",
+     "publications": 1
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 1
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "History",
+     "publications": 1
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Literature and Literary Theory",
+     "publications": 1
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Ocean Engineering",
+     "publications": 1
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Safety, Risk, Reliability and Quality",
+     "publications": 1
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 1
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 1
+    }
+   ],
+   "programmes": [
+    "Mastère Professionnel en Énergies Nouvelles et Renouvelables Formation Continue À Distance",
+    "Licence appliquée en Technologies de l’Informatique",
+    "Licence appliquée en Génie Electrique",
+    "Mastère professionnel en Energies nouvelles et renouvelables",
+    "Master DevOps & Cloud"
+   ],
+   "url_programmes": "https://isett.rnu.tn/fr",
+   "programmes_lus_le": "2026-12-27"
+  },
+  "057x6za15": {
+   "nom": "Université de carthage",
+   "publications": 21483,
+   "url": "https://openalex.org/I179097149",
+   "recherche": [
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 1156
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 1026
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 871
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Inorganic Chemistry",
+     "publications": 607
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 490
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Health, Toxicology and Mutagenesis",
+     "publications": 461
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Physical and Theoretical Chemistry",
+     "publications": 412
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 381
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 282
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 280
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Oceanography",
+     "publications": 279
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 250
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Organic Chemistry",
+     "publications": 221
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Pollution",
+     "publications": 216
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Soil Science",
+     "publications": 204
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 197
+    }
+   ]
+  },
+  "059hjeb83": {
+   "nom": "Institut supérieur de documentation",
+   "publications": 169,
+   "url": "https://openalex.org/I4405257450",
+   "recherche": [
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Library and Information Sciences",
+     "publications": 160
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 40
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 36
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Conservation",
+     "publications": 26
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Education",
+     "publications": 25
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Literature and Literary Theory",
+     "publications": 19
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Language and Linguistics",
+     "publications": 7
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Signal Processing",
+     "publications": 5
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Communication",
+     "publications": 5
+    }
+   ]
+  },
+  "05cdryb21": {
+   "nom": "Université Montplaisir Tunis",
+   "publications": 2,
+   "url": "https://openalex.org/I4210157202",
+   "recherche": [
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Marketing",
+     "publications": 3
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Law",
+     "publications": 3
+    }
+   ],
+   "programmes": [
+    "Diplôme d’Ingénieur en Réseaux et Télécommunication",
+    "Master en Droit des affaires",
+    "Master Droit des affaires",
+    "Licence en Finance"
+   ],
+   "url_programmes": "https://www.umt.ens.tn/",
+   "programmes_lus_le": "2026-12-27"
+  },
+  "05hy29p91": {
+   "nom": "Faculté des Sciences et Techniques de Sidi Bouzid",
+   "publications": 506,
+   "url": "https://openalex.org/I4405287565",
+   "recherche": [
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Materials Chemistry",
+     "publications": 229
+    },
+    {
+     "champ": "Materials Science",
+     "sous_champ": "Electronic, Optical and Magnetic Materials",
+     "publications": 177
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 108
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 83
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Condensed Matter Physics",
+     "publications": 41
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Biochemistry (medical)",
+     "publications": 29
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 19
+    },
+    {
+     "champ": "Chemistry",
+     "sous_champ": "Organic Chemistry",
+     "publications": 19
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 16
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Environmental Engineering",
+     "publications": 11
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Water Science and Technology",
+     "publications": 11
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Aquatic Science",
+     "publications": 10
+    },
+    {
+     "champ": "Health Professions",
+     "sous_champ": "Health Information Management",
+     "publications": 10
+    }
+   ]
+  },
+  "05k9ds907": {
+   "nom": "Institut Supérieur d'Informatique et des Technologies de Communication de Hammam Sousse",
+   "publications": 1476,
+   "url": "https://openalex.org/I4405257713",
+   "recherche": [
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 351
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 332
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 290
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Geometry and Topology",
+     "publications": 179
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Vision and Pattern Recognition",
+     "publications": 114
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 86
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Industrial and Manufacturing Engineering",
+     "publications": 45
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Hardware and Architecture",
+     "publications": 39
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Management Information Systems",
+     "publications": 38
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Statistics and Probability",
+     "publications": 38
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Science Applications",
+     "publications": 37
+    }
+   ]
+  },
+  "05srrpx28": {
+   "nom": "Institut Supérieur des Métiers du Patrimoine de Tunis",
+   "publications": 28,
+   "url": "https://openalex.org/I4405261750",
+   "recherche": [
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Health, Toxicology and Mutagenesis",
+     "publications": 9
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Geology",
+     "publications": 8
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Plant Science",
+     "publications": 6
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Geochemistry and Petrology",
+     "publications": 6
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Animal Science and Zoology",
+     "publications": 5
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Global and Planetary Change",
+     "publications": 4
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Aquatic Science",
+     "publications": 3
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Paleontology",
+     "publications": 3
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Ocean Engineering",
+     "publications": 3
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Agronomy and Crop Science",
+     "publications": 2
+    },
+    {
+     "champ": "Agricultural and Biological Sciences",
+     "sous_champ": "Food Science",
+     "publications": 2
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Archeology (arts and humanities)",
+     "publications": 2
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "History",
+     "publications": 2
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Tourism, Leisure and Hospitality Management",
+     "publications": 2
+    },
+    {
+     "champ": "Earth and Planetary Sciences",
+     "sous_champ": "Oceanography",
+     "publications": 2
+    },
+    {
+     "champ": "Environmental Science",
+     "sous_champ": "Pollution",
+     "publications": 2
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Anthropology",
+     "publications": 2
+    },
+    {
+     "champ": "Social Sciences",
+     "sous_champ": "Archeology",
+     "publications": 2
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Classics",
+     "publications": 1
+    },
+    {
+     "champ": "Immunology and Microbiology",
+     "sous_champ": "Applied Microbiology and Biotechnology",
+     "publications": 1
+    }
+   ]
+  },
+  "05sypk760": {
+   "nom": "Military Academy, Tunisia",
+   "publications": 269,
+   "url": "https://openalex.org/I4405273423",
+   "recherche": [
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 62
+    },
+    {
+     "champ": "Mathematics",
+     "sous_champ": "Applied Mathematics",
+     "publications": 51
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Civil and Structural Engineering",
+     "publications": 22
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 18
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 17
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 16
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanics of Materials",
+     "publications": 16
+    },
+    {
+     "champ": "Medicine",
+     "sous_champ": "Pediatrics, Perinatology and Child Health",
+     "publications": 9
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Science Applications",
+     "publications": 8
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Computational Mechanics",
+     "publications": 8
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Building and Construction",
+     "publications": 7
+    },
+    {
+     "champ": "Arts and Humanities",
+     "sous_champ": "Language and Linguistics",
+     "publications": 6
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 6
+    }
+   ]
+  },
+  "05x7s6790": {
+   "nom": "South Mediterranean University",
+   "publications": 275,
+   "url": "https://openalex.org/I4405273500",
+   "recherche": [
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Finance",
+     "publications": 37
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Information Systems",
+     "publications": 22
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "Economics and Econometrics",
+     "publications": 22
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Control and Systems Engineering",
+     "publications": 19
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Electrical and Electronic Engineering",
+     "publications": 19
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Artificial Intelligence",
+     "publications": 18
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Safety, Risk, Reliability and Quality",
+     "publications": 16
+    },
+    {
+     "champ": "Business, Management and Accounting",
+     "sous_champ": "Strategy and Management",
+     "publications": 14
+    },
+    {
+     "champ": "Computer Science",
+     "sous_champ": "Computer Networks and Communications",
+     "publications": 9
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Atomic and Molecular Physics, and Optics",
+     "publications": 8
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Mechanical Engineering",
+     "publications": 7
+    },
+    {
+     "champ": "Physics and Astronomy",
+     "sous_champ": "Statistical and Nonlinear Physics",
+     "publications": 7
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Information Systems and Management",
+     "publications": 6
+    },
+    {
+     "champ": "Decision Sciences",
+     "sous_champ": "Management Science and Operations Research",
+     "publications": 5
+    },
+    {
+     "champ": "Economics, Econometrics and Finance",
+     "sous_champ": "General Economics, Econometrics and Finance",
+     "publications": 5
+    },
+    {
+     "champ": "Engineering",
+     "sous_champ": "Biomedical Engineering",
+     "publications": 5
+    }
+   ]
+  }
+ }
+}

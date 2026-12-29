@@ -1,0 +1,15 @@
+{# Tableau de services et technologies. Attend `capacites` (liste non vide). #}
+<div class="table-wrap">
+    <table class="table">
+        <thead><tr><th>Élément</th><th>Type</th><th>Niveau de preuve</th></tr></thead>
+        <tbody>
+            {% for c in capacites %}
+            <tr>
+                <td><strong>{{ c.libelle }}</strong>{% if c.extrait and c.extrait != c.libelle %}<div class="muted small">« {{ c.extrait|truncatechars:240 }} »</div>{% endif %}</td>
+                <td>{{ c.get_type_capacite_display }}</td>
+                <td><span class="badge {% if c.preuve == 'VERIFIEE' %}badge-success{% elif c.preuve == 'DEDUITE' %}badge-warning{% else %}badge-muted{% endif %}">{{ c.get_preuve_display }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

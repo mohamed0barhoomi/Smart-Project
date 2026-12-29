@@ -1,0 +1,7 @@
+{# Phrases où l'analyse n'a rien reconnu. Attend `non_reconnus`. #}
+{% if non_reconnus %}
+<ul>
+    {% for p in non_reconnus|slice:":6" %}<li><strong>{{ p.lieu }}</strong> : « {{ p.extrait }} »</li>{% endfor %}
+    {% if non_reconnus|length > 6 %}<li class="muted">… et {{ non_reconnus|length|add:"-6" }} autre{{ non_reconnus|length|add:"-6"|pluralize }}.</li>{% endif %}
+</ul>
+{% endif %}

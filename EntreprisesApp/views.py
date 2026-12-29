@@ -1,137 +1,56 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from Projet_App.models import Projet
 from UtilisateursApp.views import admin_requis, est_admin, paginer
 
+from . import recommandation as reco
 from .filtres_entreprise import EntrepriseRechercheForm
-from .forms import EntrepriseForm, ProfilRecommandationForm
-from .models import Entreprise, ProfilRecommandation
-from .scoring import Reference, classer, decouper_competences, entreprise_a_une_competence, texte_correspond
-
-
-def preferences_du_profil(user):
-    """18.1 Compétences et préférences enregistrées par l'utilisateur ({} si aucun profil)."""
-    profil = ProfilRecommandation.objects.filter(user=user).first()
-    if profil is None:
-        return {}
-    valeurs = {
-        "competences": ", ".join(profil.liste_competences()),
-        "secteur": profil.secteur_prefere.strip(),
-        "localisation": profil.localisation_preferee.strip(),
-        "type_opportunite": profil.type_opportunite_prefere,
-    }
-    return {cle: v for cle, v in valeurs.items() if v}
-
-
-def filtrer(entreprises, criteres, competences):
-    """14.7 Combine (ET) tous les critères saisis ; un critère vide est ignoré."""
-    if criteres.get("type_opportunite"):                                          # 14.5
-        entreprises = entreprises.filter(type_opportunite=criteres["type_opportunite"])
-    resultats = list(entreprises)
-    if criteres.get("secteur"):                                                   # 14.3
-        resultats = [e for e in resultats if texte_correspond(criteres["secteur"], e.secteur)]
-    if criteres.get("localisation"):                                              # 14.4
-        resultats = [e for e in resultats if texte_correspond(criteres["localisation"], e.localisation)]
-    if competences:                                                               # 14.6
-        resultats = [e for e in resultats if entreprise_a_une_competence(e, competences)]
-    return resultats
+from .forms import EntrepriseForm
+from .models import CapaciteEntreprise, Entreprise
+from .qualite import identite, informations
+from .views_projet import relation
 
 
 @login_required
 def listEntreprises(request):
-    """Liste des entreprises avec recherche multicritère et score de pertinence.
-
-    Trois situations :
-    - première visite (aucun paramètre) : le formulaire est pré-rempli avec les préférences du
-      profil (18.2), qui servent au score mais NE filtrent PAS la liste ;
-    - recherche envoyée (?recherche=1&…) : les critères saisis filtrent la liste ;
-    - réinitialisation (?reinitialiser=1) : formulaire vide, toutes les entreprises (18.3).
-    Dans tous les cas le score compare chaque entreprise à la valeur saisie pour un critère,
-    sinon à la préférence du profil.
-    """
-    preferences = preferences_du_profil(request.user)
-    # Recherche explicite : formulaire envoyé (recherche=1) ou critère présent dans l'adresse
-    # (lien partagé, retour arrière du navigateur…) ; sinon les critères seraient ignorés en silence.
-    recherche_envoyee = "recherche" in request.GET or any(
-        request.GET.get(cle, "").strip() for cle in EntrepriseRechercheForm.CRITERES + ("score_min",))
-    reinitialise = "reinitialiser" in request.GET and not recherche_envoyee
-
-    if recherche_envoyee:
-        form = EntrepriseRechercheForm(request.GET)
-        form.is_valid()                                   # les champs invalides sont ignorés
-        criteres, competences, score_min = form.criteres(), form.liste_competences(), form.score_minimum()
-    else:
-        form = EntrepriseRechercheForm(initial={} if reinitialise else preferences)
-        criteres, competences, score_min = {}, [], 0
-
-    # 15 : référence du score = critère saisi, sinon préférence du profil
-    reference = Reference(
-        competences=competences or decouper_competences(preferences.get("competences", "")),
-        secteur=criteres.get("secteur") or preferences.get("secteur", ""),
-        localisation=criteres.get("localisation") or preferences.get("localisation", ""),
-        type_opportunite=criteres.get("type_opportunite") or preferences.get("type_opportunite", ""),
-    )
-
-    nb_total = Entreprise.objects.count()
-    resultats = classer(filtrer(Entreprise.objects.all(), criteres, competences), reference)   # 15.5
-    nb_correspondances = len(resultats)
-
-    score_ignore = False
-    if score_min:                                                                 # 17.2
-        if reference.est_vide():
-            score_ignore = True                         # aucun score calculable : on ne filtre pas
-        else:
-            resultats = [e for e in resultats if e.score is not None and e.score >= score_min]
-
-    # Résumé des filtres réellement appliqués (affiché au-dessus des résultats)
-    filtres_appliques = []
-    if criteres.get("competences"):
-        filtres_appliques.append(("Compétences", criteres["competences"]))
-    if criteres.get("secteur"):
-        filtres_appliques.append(("Secteur", criteres["secteur"]))
-    if criteres.get("localisation"):
-        filtres_appliques.append(("Localisation", criteres["localisation"]))
-    if criteres.get("type_opportunite"):
-        filtres_appliques.append(("Opportunité", dict(Entreprise.TYPES_OPPORTUNITE)[criteres["type_opportunite"]]))
-    if score_min and not score_ignore:
-        filtres_appliques.append(("Score minimum", f"{score_min} %"))
-
+    """Annuaire des organisations, avec recherche. Les recommandations, elles, dépendent d'un projet."""
+    form = EntrepriseRechercheForm(request.GET)
+    resultats = form.filtrer(Entreprise.objects.prefetch_related("capacites"))
     return render(request, 'entreprise/entreprise_list.html', {
-        "filtres_appliques": filtres_appliques,
         "liste": paginer(request, resultats),
         "form": form,
+        "filtre_actif": bool(form.criteres()),
         "est_admin": est_admin(request.user),
-        "nb_total": nb_total,
-        "nb_correspondances": nb_correspondances,
-        "recherche_envoyee": recherche_envoyee,
-        "prerempli": not recherche_envoyee and not reinitialise and bool(preferences),
-        "a_un_profil": bool(preferences),
-        "reference_vide": reference.est_vide(),
-        "score_min": score_min,
-        "score_ignore": score_ignore,
-        "secteurs": Entreprise.objects.order_by("secteur").values_list("secteur", flat=True).distinct(),
-        "localisations": Entreprise.objects.order_by("localisation").values_list("localisation", flat=True).distinct(),
+        "nb_total": Entreprise.objects.count(),
     })
-
-
-@login_required
-def preferencesRecommandation(request):
-    """Page « Mes préférences » : compétences et préférences utilisées pour le score (US 18)."""
-    profil = ProfilRecommandation.objects.filter(user=request.user).first() or ProfilRecommandation(user=request.user)
-    form = ProfilRecommandationForm(request.POST or None, instance=profil)
-    if request.method == "POST" and form.is_valid():
-        form.save()
-        messages.success(request, "Vos préférences de recommandation ont été enregistrées.")
-        return redirect('entreprise:entreprise_list')
-    return render(request, 'entreprise/preferences_form.html', {"form": form})
 
 
 @login_required
 def detailEntreprise(request, pk):
     """Fiche consultable par tout utilisateur connecté ; boutons Modifier/Supprimer pour l'admin seulement."""
     entreprise = get_object_or_404(Entreprise, pk=pk)
+    capacites, sources = list(entreprise.capacites.select_related("source")), list(entreprise.sources.all())
+    # Arrivée depuis les recommandations d'un projet : lien de retour, seulement vers un projet de l'utilisateur
+    numero = request.GET.get("projet", "")
+    projet = Projet.objects.filter(pk=numero, proprietaire=request.user).first() if numero.isdecimal() and len(numero) < 10 else None
+    trouvees = [x for liste in reco.recommander(projet, Entreprise.objects.filter(pk=pk)).par_categorie.values() for x in liste] if projet else []
+    demandee = request.GET.get("relation", "").upper()
+    choisie = next((x for x in trouvees if x.categorie == demandee), None) or max(trouvees, key=lambda x: x.score, default=None)
     return render(request, 'entreprise/entreprise_detail.html', {
         "entreprise": entreprise,
+        "reco": choisie,
+        "relation": relation(choisie.categorie) if choisie else None,
+        "derniere_lecture": max((s.date_collecte for s in sources), default=None),
+        "projet_courant": projet,
+        "capacites": sorted(capacites, key=lambda c: c.preuve == CapaciteEntreprise.DEDUITE),
+        "declarees": [c for c in capacites if c.preuve != CapaciteEntreprise.DEDUITE],
+        "deduites": [c for c in capacites if c.preuve == CapaciteEntreprise.DEDUITE],
+        "identite": identite(entreprise),
+        "informations": informations(entreprise, capacites, sources),
+        "identifiants": [(nom, valeur, lien.format(valeur) if lien else "") for nom, valeur, lien in (
+            ("LEI", entreprise.lei, "https://search.gleif.org/#/record/{}"), ("Wikidata", entreprise.wikidata_id, "https://www.wikidata.org/wiki/{}"),
+            ("ROR", entreprise.ror_id, "https://ror.org/{}"), ("Registre du commerce", entreprise.identifiant_legal, "")) if valeur],
         "est_admin": est_admin(request.user),
     })
 

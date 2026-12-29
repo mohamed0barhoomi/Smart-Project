@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Organisations recommandées · {{ projet_courant.nom }}{% endblock %}
+{% block page_class %}module-reco{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{% static 'css/recommandations.css' %}?v=17">{% endblock %}
+
+{% block content %}
+{% include "partials/projet_etapes.html" with projet=projet_courant %}
+<div class="ext">
+{% if not profil.suffisant %}
+<header class="reco-hero reco-sombre">
+<div class="page-head">
+    <div>
+        <span class="eyebrow">Recommandations</span>
+        <h1>Les organisations liées à votre projet</h1>
+    </div>
+    <div class="page-actions"><a href="{% url 'entreprise:recommandations_projets' %}" class="btn btn-secondary">Autre projet</a></div>
+</div>
+</header>
+<section class="panel reco-vague" role="status">
+    <div class="panel-head"><h2>Nous n'avons pas assez compris ce projet</h2></div>
+    <div class="panel-body">
+        <p>Aucune organisation n'est proposée, pour ne pas en inventer. Votre projet est peut-être encore trop général, ou <strong>il emploie des mots que notre analyse ne connaît pas</strong>. Dans ce cas, il n'est pas forcément mal décrit.</p>
+        {% if non_reconnus %}
+        <h3>Phrases que nous n'avons pas su interpréter</h3>
+        {% include "entreprise/_mots_inconnus.html" %}
+        {% endif %}
+        <h3>Ce qu'il faut ajouter</h3>
+        <ul>
+            <li><strong>Ce que les gens feront avec</strong> : « payer une facture en ligne », « prendre rendez-vous avec un médecin ».</li>
+            <li><strong>À qui il s'adresse</strong> : étudiants, cliniques, commerçants, usines…</li>
+            <li><strong>Son domaine</strong> : santé, commerce, agriculture…</li>
+            <li><strong>Ses besoins techniques</strong>, si vous les connaissez : capteurs, lecture de documents scannés, carte et GPS…</li>
+        </ul>
+        <div class="page-actions" style="margin-top: 18px">
+            <a href="{% url 'chat' projet_courant.pk %}" class="btn btn-primary">Préciser la description</a>
+        </div>
+    </div>
+</section>
+{% else %}
+{% if profil.contradictions %}<div class="alert alert-warning" role="status"><div>{% for c in profil.contradictions %}<p>Votre projet demande « {{ c.libelle }} » à un endroit et l'exclut à un autre. <a href="{% url 'chat' projet_courant.pk %}">Préciser la description</a></p>{% endfor %}</div></div>{% endif %}
+<header class="page-head reco-entree">
+    <div>
+        <span class="eyebrow">Recommandations</span>
+        <h1>Les organisations liées à votre projet</h1>
+        <p class="muted">Choisissez une relation pour découvrir les organisations concernées.</p>
+    </div>
+    <div class="page-actions"><button type="button" class="btn btn-primary" id="plan-ouvrir" aria-controls="plan-fenetre" aria-describedby="plan-envoi" data-url="{% url 'entreprise:plan_action' projet_courant.pk %}" hidden>{% include "entreprise/_icone.html" with nom="ampoule" %}<span>Plan d'action</span></button></div>
+</header>
+<p class="muted small plan-envoi" id="plan-envoi">« Plan d'action » envoie le résumé de votre projet et les informations publiques des organisations à Groq, un service d'IA externe. Le nom et l'e-mail de votre compte en sont retirés.</p>
+<ul class="reco-relations">
+    {% for r in relations %}
+    <li><a class="reco-sombre" href="{% url 'entreprise:recommandations_relation' projet_courant.pk r.code %}">
+        <span class="reco-relation-tete">
+            <span class="reco-pastille est-{{ r.code }}">{% include "entreprise/_icone.html" with nom=r.icone %}</span>
+            <span class="reco-nombre{% if not r.solides %} est-vide{% endif %}">{% if r.solides %}<b>{{ r.solides }}</b> résultat{{ r.solides|pluralize }}{% elif r.faibles %}<b>{{ r.faibles }}</b> piste{{ r.faibles|pluralize }} faible{{ r.faibles|pluralize }}{% elif r.generalistes %}<b>{{ r.generalistes }}</b> structure{{ r.generalistes|pluralize }} générale{{ r.generalistes|pluralize }}{% else %}<b>0</b> résultat{% endif %}</span>
+        </span>
+        <strong>{{ r.titre }}</strong>
+        <span class="reco-question">{{ r.question }}</span>
+        <span class="reco-decouvrir">Découvrir <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a></li>
+    {% endfor %}
+</ul>
+<p class="muted small">Ces organisations sont choisies par des règles et des données publiques, sans IA. Aucune organisation n'a confirmé son intérêt : vérifiez avant de la contacter.</p>
+
+<section class="reco-hero reco-sombre" aria-labelledby="reco-projet-nom">
+<div class="page-head">
+    <div>
+        <span class="eyebrow">Votre projet</span>
+        <h2 id="reco-projet-nom">{{ projet_courant.nom }}</h2>
+        <p>{{ projet_courant.description|truncatechars:180 }}</p>
+    </div>
+    <div class="page-actions"><a href="{% url 'entreprise:recommandations_projets' %}" class="btn btn-secondary">Autre projet</a></div>
+</div>
+<div class="reco-compris">
+    <h3>Ce que nous avons compris</h3>
+    <div class="reco-profil">
+        {% for e in profil.domaines %}<span>{{ e.libelle }}</span>{% endfor %}
+        {% for e in besoins|slice:":3" %}<span>{{ e.libelle }}</span>{% endfor %}
+        {% for e in competences|slice:":3" %}<span>{{ e.libelle }}</span>{% endfor %}
+    </div>
+    {% if besoins|length > 3 or competences|length > 3 or profil.technologies %}
+    <details class="reco-pli">
+        <summary><span class="si-ferme">Tout voir</span><span class="si-ouvert">Réduire</span></summary>
+        {# La suite seulement : les premières étiquettes restent affichées au-dessus #}
+        <div class="reco-profil">
+            {% for e in besoins|slice:"3:" %}<span>{{ e.libelle }}</span>{% endfor %}{% for e in competences|slice:"3:" %}<span>{{ e.libelle }}</span>{% endfor %}{% for e in profil.technologies %}<span>{{ e.libelle }}</span>{% endfor %}
+        </div>
+    </details>
+    {% endif %}
+</div>
+<div class="reco-chiffres">
+    <div>{% include "entreprise/_icone.html" with nom="users" %}<p><b>{{ nb_total }}</b>Correspondance{{ nb_total|pluralize }} possible{{ nb_total|pluralize }}</p></div>
+    <div class="est-solide">{% include "entreprise/_icone.html" with nom="identite" %}<p><b>{{ nb_solides }}</b>Forte{{ nb_solides|pluralize }} ou moyenne{{ nb_solides|pluralize }}</p></div>
+</div>
+</section>
+<aside class="plan-fenetre" id="plan-fenetre" aria-labelledby="plan-titre" hidden>
+    <div class="plan-tete reco-sombre">
+        <h2 id="plan-titre" tabindex="-1">Plan d'action</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="plan-refaire" hidden>Refaire</button>
+        <button type="button" class="plan-commande" id="plan-reduire" aria-expanded="true" aria-controls="plan" aria-label="Réduire le plan d'action" title="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plan-moins" d="M5 12h14"/><path class="plan-plus" d="M6 15l6-6 6 6"/></svg></button>
+        <button type="button" class="plan-commande" id="plan-fermer" aria-label="Fermer le plan d'action" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="plan" aria-live="polite">{% csrf_token %}</div>
+</aside>
+
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/plan_action.js' %}?v=3" defer></script>{% endblock %}

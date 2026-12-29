@@ -1,16 +1,31 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}{{ entreprise.nom }}{% endblock %}
+{% block page_class %}module-reco{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{% static 'css/recommandations.css' %}?v=17">{% endblock %}
 
 {% block content %}
 <div class="ext">
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
-    <a href="{% url 'entreprise:entreprise_list' %}">Entreprises</a><span class="sep">/</span><span aria-current="page">{{ entreprise.nom }}</span>
-</nav>
-<div class="page-head">
+<header class="reco-hero reco-sombre">
+{% if projet_courant %}
+<a class="reco-retour" href="{% if relation %}{% url 'entreprise:recommandations_relation' projet_courant.pk relation.code %}{% else %}{% url 'entreprise:recommandations' projet_courant.pk %}{% endif %}">{% include "entreprise/_icone.html" with nom="retour" %}Recommandations pour {{ projet_courant.nom|truncatechars:40 }}{% if relation %} : {{ relation.titre }}{% endif %}</a>
+{% else %}
+<nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="{% url 'entreprise:entreprise_list' %}">Entreprises</a><span class="sep">/</span><span aria-current="page">{{ entreprise.nom }}</span></nav>
+{% endif %}
+<div class="reco-titre reco-entete">
+    <span class="reco-tuile" aria-hidden="true">{{ entreprise.initiales }}</span>
     <div>
-        <span class="eyebrow">Fiche entreprise</span>
         <h1>{{ entreprise.nom }}</h1>
+        <p class="muted">{% firstof entreprise.secteur entreprise.get_type_organisation_display "Activité non renseignée" %}</p>
+        <p class="reco-description">{{ entreprise.description|default:"Description non renseignée."|linebreaksbr }}</p>
+        <p class="reco-lieu">
+            {% if entreprise.lieu %}<span>{% include "entreprise/_icone.html" with nom="pin" %}{{ entreprise.lieu }}</span>{% endif %}
+            {% if entreprise.site_web and not entreprise.site_signale %}<a href="{{ entreprise.site_web }}" target="_blank" rel="noopener">{% include "entreprise/_icone.html" with nom="lien" %}{{ entreprise.domaine }}</a>{% endif %}
+            {% if entreprise.secteur and entreprise.type_organisation %}<span>{% include "entreprise/_icone.html" with nom="building" %}{{ entreprise.get_type_organisation_display }}</span>{% endif %}
+            <span class="reco-identite est-{{ identite.couleur }}">{% include "entreprise/_icone.html" with nom="identite" %}Identité {{ identite.libelle }}</span>
+        </p>
     </div>
+    {% if reco %}<span class="reco-niveau est-{{ reco.force }}"><i aria-hidden="true"></i>Correspondance {{ reco.force }}</span>{% endif %}
     {% if est_admin %}
     <div class="page-actions">
         <a href="{% url 'entreprise:entreprise_delete' entreprise.pk %}" data-confirm-titre="Supprimer l'entreprise" data-confirm="Voulez-vous vraiment supprimer {{ entreprise.nom }} ? Cette action est définitive." class="btn btn-ghost is-danger">
@@ -22,17 +37,41 @@
     </div>
     {% endif %}
 </div>
+</header>
 
-<section class="panel">
-    <dl class="info-strip">
-        <div><dt>Secteur</dt><dd>{{ entreprise.secteur }}</dd></div>
-        <div><dt>Localisation</dt><dd>{{ entreprise.localisation }}</dd></div>
-        <div><dt>Opportunité</dt><dd><span class="badge">{{ entreprise.get_type_opportunite_display }}</span></dd></div>
-        <div><dt>Compétences</dt><dd>{% for c in entreprise.liste_competences %}<span class="badge">{{ c }}</span> {% empty %}—{% endfor %}</dd></div>
-        <div><dt>Site web</dt><dd>{% if entreprise.site_web %}<a href="{{ entreprise.site_web }}" target="_blank" rel="noopener">{{ entreprise.site_web }}</a>{% else %}—{% endif %}</dd></div>
-        <div><dt>Ajoutée le</dt><dd>{{ entreprise.date_creation|date:"d/m/Y" }}</dd></div>
-        <div><dt>Description</dt><dd>{{ entreprise.description|default:"—" }}</dd></div>
-    </dl>
+{% if entreprise.site_signale %}<div class="alert alert-warning" role="status"><p><strong>Adresse signalée</strong> : {{ entreprise.domaine }}. {{ entreprise.motif_suspect }}{% if entreprise.date_suspect %} (le {{ entreprise.date_suspect|date:"d/m/Y" }}){% endif %}</p></div>{% endif %}
+
+{% if reco %}
+<section class="panel reco-bloc">
+    <h2>Pourquoi cette recommandation ?</h2>
+    <ul class="reco-points">
+        {% for r in reco.raisons %}<li>{% if r.titre %}{{ r.titre }} : {% endif %}<strong>{{ r.valeurs|join:", " }}</strong>{% if r.a_confirmer %} <span class="badge badge-warning">À confirmer</span>{% endif %}</li>{% endfor %}
+    </ul>
 </section>
+{% endif %}
+
+{% if declarees or deduites %}
+<section class="panel reco-bloc">
+    <h2>Services et technologies</h2>
+    <div class="reco-profil">{% for c in declarees %}<span>{{ c.libelle }}</span>{% endfor %}{% for c in deduites %}<span class="est-deduit">{{ c.libelle }} (à confirmer)</span>{% endfor %}</div>
+</section>
+{% elif informations.couleur != "success" %}
+<p class="muted reco-peu">Nous avons peu d'informations sur son activité.</p>
+{% endif %}
+
+<details class="reco-groupe">
+    <summary>Plus de détails</summary>
+    {% if entreprise.autres_noms or entreprise.adresse or entreprise.effectif or identifiants or entreprise.presentation %}
+    <dl class="info-strip">
+        {% if entreprise.autres_noms %}<div><dt>Autres noms</dt><dd>{{ entreprise.autres_noms|slice:":4"|join:", " }}</dd></div>{% endif %}
+        {% if entreprise.adresse %}<div><dt>Adresse</dt><dd>{{ entreprise.adresse }}</dd></div>{% endif %}
+        {% if entreprise.effectif %}<div><dt>Effectif</dt><dd>{{ entreprise.effectif }}</dd></div>{% endif %}
+        {% if identifiants %}<div><dt>Identifiants officiels</dt><dd>{% for nom, valeur, lien in identifiants %}{% if lien %}<a href="{{ lien }}" target="_blank" rel="noopener">{{ nom }} {{ valeur }}</a>{% else %}{{ nom }} {{ valeur }}{% endif %}{% if not forloop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
+        {% with p=entreprise.presentation %}{% if p %}<div class="is-wide"><dt>Comment elle se présente</dt><dd>« {{ p.champs.presentation }} »<br><span class="muted small">Copié de <a href="{{ p.url }}" target="_blank" rel="noopener">son site officiel</a>, lu le {{ p.date_collecte|date:"d/m/Y" }}.</span></dd></div>{% endif %}{% endwith %}
+    </dl>
+    {% endif %}
+    {% if capacites %}{% include "entreprise/_capacites.html" %}{% endif %}
+    <p class="reco-vide small">Informations publiques, pas vérifiées une par une.{% if derniere_lecture %} Dernière lecture : {{ derniere_lecture|date:"d/m/Y" }}.{% endif %}</p>
+</details>
 </div>
 {% endblock %}

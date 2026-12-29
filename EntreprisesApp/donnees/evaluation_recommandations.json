@@ -1,0 +1,3600 @@
+{
+ "note": "Projets FICTIFS ou phrases de cahiers des charges publics (« source »), organisations réelles. Réponses attendues écrites en lisant les fiches, AVANT de lancer le moteur. ETABLISSEMENTS = écoles et universités, en client ou en partenaire. « developpement » (45 projets) a servi à régler les règles ; « evaluation » (17 projets) a été écrit avant la correction du filtre et des exclusions, puis lancé le 28/12/2026, règles gelées. Les projets boutique_jeux, reporting et visites en faisaient partie : ils ont ensuite servi à corriger trois règles, donc ils sont passés dans « developpement ».",
+ "developpement": {
+  "recrutement": {
+   "CONCURRENT": {
+    "attendus": [
+     "Tanitjobs",
+     "Fabskill",
+     "Farojob",
+     "Keejob",
+     "SkilinK AI",
+     "Cooptatio"
+    ],
+    "acceptables": [
+     "Indeed",
+     "Glassdoor",
+     "Jooble",
+     "monster.com",
+     "The Stepstone Group",
+     "HackerRank",
+     "FranchiseLab",
+     "Shape"
+    ]
+   },
+   "PARTENAIRE": {
+    "attendus": [
+     "GOMYCODE"
+    ],
+    "acceptables": [
+     "Shape",
+     "OpenClassrooms",
+     "Coursera",
+     "Khan Academy"
+    ]
+   },
+   "ETABLISSEMENTS": {
+    "attendus": [],
+    "acceptables": "*"
+   },
+   "PRESTATAIRE": {
+    "attendus": [
+     "DeepAI"
+    ],
+    "acceptables": [
+     "Satoripop",
+     "Think-it",
+     "InstaDeep",
+     "WeGestU",
+     "Buzzbip"
+    ]
+   },
+   "INVESTISSEUR": {
+    "attendus": [
+     "Medin Fund Management Co"
+    ],
+    "acceptables": []
+   }
+  },
+  "commerce": {
+   "CONCURRENT": {
+    "attendus": [],
+    "acceptables": [
+     "Arkan",
+     "X-Mall",
+     "TUNISIE ENCHERE",
+     "Tunisia Market",
+     "Tomobile Store",
+     "Chill&Lit",
+     "Menutium",
+     "Dabchy",
+     "EGAMarketplace",
+     "Jumia",
+     "Amazon",
+     "eBay",
+     "Alibaba Group",
+     "AliExpress",
+     "Taobao",
+     "tayara.tn"
+    ]
+   },
+   "PARTENAIRE": {
+    "attendus": [
+     "ShippingLog"
+    ],
+    "acceptables": [
+     "TOLLXPRESS",
+     "The Package Center"
+    ]
+   },
+   "PRESTATAIRE": {
+    "attendus": [
+     "Konnect",
+     "Flouci"
+    ],
+    "acceptables": [
+     "Satoripop",
+     "EDATA Warehouse",
+     "Fouita",
+     "khallasli",
+     "PayPal"
+    ]
+   },
+   "INVESTISSEUR": {
+    "attendus": [],
+    "acceptables": []
+   }
+  },
+  "sante": {
+   "CONCURRENT": {
+    "attendus": [
+     "Womia"
+    ],
+    "acceptables": [
+     "ECG Lab"
+    ]
+   },
+   "CLIENT": {
+    "attendus": [
+     "Hôpital Sahloul",
+     "Hôpital Farhat Hached",
+     "Abderrahmane Mami Hospital",
+     "Hopital Universitaire Habib Bourguiba",
+     "Habib hospital Thameur",
+     "Hôpital Charles-Nicolle",
+     "Hopital Universitaire Hedi Chaker",
+     "Children's Hospital",
+     "Hôpital La Rabta",
+     "Hôpital Mongi Slim",
+     "Hôpital Razi de La Manouba",
+     "Hôpital Universitaire Fattouma-Bourguiba de Monastir",
+     "Military Hospital of Tunis",
+     "Institut Salah-Azaïz",
+     "Institut National de Neurologie Mongi-Ben Hamida"
+    ],
+    "acceptables": [
+     "Kaiser Permanente",
+     "Mayo Clinic",
+     "Falck"
+    ]
+   },
+   "PARTENAIRE": {
+    "attendus": [],
+    "acceptables": [
+     "Doctolys",
+     "Docic"
+    ]
+   },
+   "ETABLISSEMENTS": {
+    "attendus": [],
+    "acceptables": [
+     "Faculty of Medicine of Sfax",
+     "Faculté de médecine de Tunis",
+     "Health International Private University"
+    ]
+   },
+   "PRESTATAIRE": {
+    "attendus": [
+     "DeepAI"
+    ],
+    "acceptables": [
+     "InstaDeep",
+     "Focus Corporation",
+     "Sofia Technologies",
+     "Creometry",
+     "FelCloud",
+     "Advancia IT System",
+     "3S",
+     "Think-it",
+     "Satoripop",
+     "OFFENSYLAB",
+     "SECURAS",
+     "Revampr",
+     "GE Healthcare"
+    ]
+   },
+   "INVESTISSEUR": {
+    "attendus": [
+     "Flat6Labs Tunisia",
+     "Connect'Innov",
+     "Medin Fund Management Co"
+    ],
+    "acceptables": [
+     "Tuninvest Gestion Financière",
+     "Amen Capital"
+    ]
+   }
+  },
+  "education": {
+   "CONCURRENT": {
+    "attendus": [
+     "EdTrust"
+    ],
+    "acceptables": [
+     "Pedago",
+     "DIDA MIND",
+     "Blackboard"
+    ]
+   },
+   "PARTENAIRE": {
+    "attendus": [],
+    "acceptables": [
+     "Atome Edtech",
+     "Pedago",
+     "Coursera",
+     "OpenClassrooms",
+     "Khan Academy"
+    ]
+   },
+   "PRESTATAIRE": {
+    "attendus": [],
+    "acceptables": [
+     "DIDA MIND",
+     "Buzzbip"
+    ]
+   },
+   "INVESTISSEUR": {
+    "attendus": [
+     "Flat6Labs Tunisia"
+    ],
+    "acceptables": []
+   }
+  },
+  "finance": {
+   "CONCURRENT": {
+    "attendus": [
+     "Uvey"
+    ],
+    "acceptables": [
+     "SupplyzPro",
+     "Speedy ERP",
+     "Vital Tools"
+    ]
+   },
+   "PARTENAIRE": {
+    "attendus": [
+     "Flouci"
+    ],
+    "acceptables": [
+     "EasyBank",
+     "khallasli",
+     "Konnect"
+    ]
+   },
+   "PRESTATAIRE": {
+    "attendus": [],
+    "acceptables": [
+     "Advancia IT System",
+     "OFFENSYLAB",
+     "SECURAS",
+     "Pwn & Patch",
+     "InstaDeep",
+     "FININFO SOLUTIONS"
+    ]
+   },
+   "INVESTISSEUR": {
+    "attendus": [
+     "Flat6Labs Tunisia"
+    ],
+    "acceptables": []
+   }
+  },
+  "tourisme": {
+   "CONCURRENT": {
+    "attendus": [
+     "Kabylis",
+     "Kinko"
+    ],
+    "acceptables": [
+     "SHYK",
+     "trivago"
+    ]
+   },
+   "CLIENT": {
+    "attendus": [],
+    "acceptables": [
+     "Yadis Hôtels"
+    ]
+   },
+   "PARTENAIRE": {
+    "attendus": [
+     "El Fallega",
+     "Tajrabti",
+     "Travaris"
+    ],
+    "acceptables": []
+   },
+   "PRESTATAIRE": {
+    "attendus": [
+     "Konnect",
+     "Flouci"
+    ],
+    "acceptables": [
+     "khallasli",
+     "PayPal"
+    ]
+   },
+   "INVESTISSEUR": {
+    "attendus": [],
+    "acceptables": [
+     "ATD SICAR",
+     "BTE SICAR",
+     "FRDCM",
+     "SODIS SICAR",
+     "SODIT SICAR"
+    ]
+   }
+  },
+  "agriculture": {
+   "CONCURRENT": {
+    "attendus": [
+     "YAGRI",
+     "Seabex"
+    ],
+    "acceptables": [
+     "RoboCare"
+    ]
+   },
+   "PARTENAIRE": {
+    "attendus": [
+     "RoboCare"
+    ],
+    "acceptables": [
+     "Controlmed",
+     "South fruits Agri",
+     "Seabex"
+    ]
+   },
+   "ETABLISSEMENTS": {
+    "attendus": [
+     "Institut National Agronomique de Tunisie",
+     "Mateur Higher School of Agriculture",
+     "Institut National de la Recherche Agronomique de Tunisie"
+    ],
+    "acceptables": []
+   },
+   "PRESTATAIRE": {
+    "attendus": [
+     "Telnet",
+     "Sofia Technologies",
+     "Industry X.0",
+     "Creometry",
+     "FelCloud"
+    ],
+    "acceptables": [
+     "Focus Corporation",
+     "3S",
+     "Advancia IT System",
+     "Sotetel",
+     "Think-it",
+     "IBM",
+     "RoboCare"
+    ]
+   },
+   "INVESTISSEUR": {
+    "attendus": [
+     "Amen Capital"
+    ],
+    "acceptables": [
+     "CDC Gestion",
+     "ATD SICAR",
+     "Zitouna Capital",
+     "FRDCM",
+     "SODIS SICAR",
+     "SODIT SICAR",
+     "Pole de compétitivité de Gafsa"
+    ]
+   }
+  },
+  "logistique": {
+   "CONCURRENT": {
+    "attendus": [
+     "ShippingLog"
+    ],
+    "acceptables": [
+     "TOLLXPRESS",
+     "Shipzzer",
+     "The Package Center"
+    ]
+   },
+   "CLIENT": {
+    "attendus": [],
+    "acceptables": [
+     "Jumia",
+     "Tomobile Store",
+     "Tunisia Market",
+     "Chill&Lit",
+     "Arkan",
+     "X-Mall",
+     "TUNISIE ENCHERE",
+     "Menutium"
+    ]
+   },
+   "PARTENAIRE": {
+    "attendus": [],
+    "acceptables": [
+     "Jumia",
+     "Tomobile Store",
+     "Tunisia Market",
+     "Chill&Lit",
+     "Arkan",
+     "X-Mall",
+     "TUNISIE ENCHERE",
+     "Menutium"
+    ]
+   },
+   "PRESTATAIRE": {
+    "attendus": [
+     "TMAPS"
+    ],
+    "acceptables": [
+     "Buzzbip",
+     "BUS SOFTWARE"
+    ]
+   },
+   "INVESTISSEUR": {
+    "attendus": [
+     "Tuninvest Gestion Financière"
+    ],
+    "acceptables": []
+   }
+  },
+  "energie": {
+   "CONCURRENT": {
+    "attendus": [
+     "Wattnow",
+     "DIDA MIND"
+    ],
+    "acceptables": [
+     "SmarDac"
+    ]
+   },
+   "CLIENT": {
+    "attendus": [
+     "Société des ciments de Gabès",
+     "Groupe chimique tunisien",
+     "Compagnie des phosphates de Gafsa",
+     "Société tunisienne du sucre",
+     "Poulina",
+     "Société nationale de cellulose et de papier alfa",
+     "Industries chimiques du fluor"
+    ],
+    "acceptables": [
+     "Avionav",
+     "Société tunisienne des industries de raffinage",
+     "Ulysse Trading and Industrial Companies"
+    ]
+   },
+   "PRESTATAIRE": {
+    "attendus": [
+     "Telnet",
+     "Sofia Technologies",
+     "Industry X.0",
+     "Creometry",
+     "FelCloud"
+    ],
+    "acceptables": [
+     "Focus Corporation",
+     "3S",
+     "Advancia IT System",
+     "Sotetel",
+     "Think-it",
+     "IBM"
+    ]
+   },
+   "INVESTISSEUR": {
+    "attendus": [
+     "Flat6Labs Tunisia"
+    ],
+    "acceptables": [
+     "Tuninvest Gestion Financière",
+     "CDC Gestion",
+     "SODIT SICAR"
+    ]
+   }
+  },
+  "pharmacie": {
+   "CONCURRENT": {
+    "attendus": [],
+    "acceptables": [
+     "Saydalid"
+    ]
+   },
+   "CLIENT": {
+    "attendus": [],
+    "acceptables": [
+     "Pharmacie centrale de Tunisie",
+     "Boots"
+    ]
+   },
+   "PARTENAIRE": {
+    "attendus": [
+     "Saydalid"
+    ],
+    "acceptables": [
+     "Docic",
+     "Doctolys"
+    ]
+   },
+   "PRESTATAIRE": {
+    "attendus": [
+     "TMAPS",
+     "Konnect",
+     "Flouci"
+    ],
+    "acceptables": [
+     "khallasli",
+     "PayPal",
+     "OFFENSYLAB",
+     "SECURAS",
+     "Advancia IT System",
+     "Focus Corporation",
+     "Pwn & Patch",
+     "Buzzbip"
+    ]
+   },
+   "INVESTISSEUR": {
+    "attendus": [
+     "Flat6Labs Tunisia",
+     "Connect'Innov"
+    ],
+    "acceptables": [
+     "Tuninvest Gestion Financière",
+     "Medin Fund Management Co",
+     "Amen Capital"
+    ]
+   }
+  },
+  "maintenance": {
+   "CONCURRENT": {
+    "attendus": [
+     "Arcana Soft"
+    ],
+    "acceptables": [
+     "DIDA MIND",
+     "SmarDac"
+    ]
+   },
+   "CLIENT": {
+    "attendus": [
+     "Société des ciments de Gabès",
+     "Groupe chimique tunisien",
+     "Compagnie des phosphates de Gafsa",
+     "Société tunisienne du sucre",
+     "Poulina",
+     "Société nationale de cellulose et de papier alfa",
+     "Industries chimiques du fluor"
+    ],
+    "acceptables": [
+     "Avionav",
+     "Société tunisienne des industries de raffinage",
+     "Ulysse Trading and Industrial Companies"
+    ]
+   },
+   "PARTENAIRE": {
+    "attendus": [],
+    "acceptables": [
+     "Elco Solutions",
+     "bqube",
+     "Wattnow"
+    ]
+   },
+   "PRESTATAIRE": {
+    "attendus": [
+     "Telnet",
+     "Sofia Technologies",
+     "Industry X.0"
+    ],
+    "acceptables": [
+     "InstaDeep",
+     "Focus Corporation",
+     "3S",
+     "Advancia IT System",
+     "Sotetel",
+     "Think-it",
+     "IBM",
+     "DeepAI",
+     "Satoripop"
+    ]
+   },
+   "INVESTISSEUR": {
+    "attendus": [
+     "Tech'Invest"
+    ],
+    "acceptables": [
+     "Tuninvest Gestion Financière"
+    ]
+   }
+  },
+  "cours": {
+   "CONCURRENT": {
+    "attendus": [
+     "GOMYCODE"
+    ],
+    "acceptables": [
+     "OpenClassrooms",
+     "Coursera",
+     "Shape"
+    ]
+   },
+   "ETABLISSEMENTS": {
+    "attendus": [
+     "Institut Supérieur des Technologies de l'Information et de la Communication",
+     "Institut Supérieur d'Informatique et de Mathématiques de Monastir",
+     "École Supérieure Privée d'Ingénierie et de Technologies",
+     "École Supérieure des Communications de Tunis",
+     "Institut Supérieur d'Informatique de Mahdia",
+     "École nationale des sciences de l'informatique",
+     "Institut Supérieur d'Informatique et des Technologies de Communication de Hammam Sousse",
+     "National School of Electronics and Telecommunications of Sfax, Tunisia"
+    ],
+    "acceptables": [
+     "École nationale d'Ingénieurs de Sfax",
+     "Institut Supérieur des Études Technologiques de Gafsa",
+     "École Polytechnique de Tunisie",
+     "Institut Supérieur des Études Technologiques de Nabeul",
+     "Institut Supérieur des Etudes Technologiques de Zaghouan",
+     "Institut Supérieur des Sciences Appliquées et de Technologies de Gafsa",
+     "École Nationale d'Ingénieurs de Gabès",
+     "Institut Supérieur des Études Technologiques en Communications de Tunis",
+     "ENSIT",
+     "École Nationale d'Ingénieurs de Tunis",
+     "Ecole Nationale d'Ingénieurs de Monastir",
+     "Institut Supérieur des Etudes Technologiques de Tozeur",
+     "École Supérieure des Études Administratives et Commerciales",
+     "Université Ibn Khaldoun",
+     "Virtual University of Tunis",
+     "Université Tunis Carthage",
+     "Institut des Hautes Études de Tunis",
+     "Université Centrale de Tunis",
+     "Time Université",
+     "Université Arabe des Sciences",
+     "Université Internationale de Tunis",
+     "Université libre de tunis",
+     "Université Privée d'Enseignement Supérieur El Amel",
+     "Université Méditerranéenne Libre de Tunis",
+     "Université Montplaisir Tunis",
+     "South Mediterranean University",
+     "Université Privée du Sud",
+     "Université de monastir",
+     "Université de Sousse",
+     "Université de jendouba",
+     "Université de gafsa",
+     "Université de kairouan",
+     "Université de Tunis",
+     "Université de gabès",
+     "Université de tunis - el manar",
+     "Université de Sfax",
+     "Université de carthage",
+     "Université de la manouba",
+     "Faculté des Sciences de Sfax",
+     "Institut préparatoire aux études d'ingénieurs de Sfax",
+     "Institut Préparatoire aux Études d'Ingénieurs de Monastir"
+    ]
+   },
+   "PRESTATAIRE": {
+    "attendus": [
+     "Konnect",
+     "Flouci"
+    ],
+    "acceptables": [
+     "DeepAI",
+     "Satoripop",
+     "Think-it",
+     "InstaDeep",
+     "khallasli",
+     "PayPal"
+    ]
+   },
+   "INVESTISSEUR": {
+    "attendus": [
+     "Flat6Labs Tunisia"
+    ],
+    "acceptables": [
+     "Medin Fund Management Co"
+    ]
+   }
+  },
+  "vitrine": {},
+  "langues": {
+   "nom": "Parler anglais",
+   "description": "Application mobile pour apprendre l'anglais et l'espagnol avec de courtes leçons de vocabulaire et de conversation.",
+   "besoins": [
+    [
+     "Corriger la prononciation grâce à la reconnaissance vocale",
+     "must"
+    ],
+    [
+     "Suivre une leçon par jour",
+     "must"
+    ],
+    [
+     "Recevoir un rappel par notification",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "Babbel"
+     ],
+     "acceptables": []
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": [
+      "Faculté des Lettres et des Sciences Humaines de Sfax"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "ElevenLabs"
+     ],
+     "acceptables": [
+      "DeepAI",
+      "Think-it",
+      "Satoripop",
+      "Buzzbip"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Flat6Labs Tunisia"
+     ],
+     "acceptables": [
+      "Medin Fund Management Co"
+     ]
+    }
+   }
+  },
+  "anatomie": {
+   "nom": "Anatomie en vidéo",
+   "description": "Plateforme de cours vidéo pour les étudiants en médecine : anatomie, physiologie et préparation au concours de résidanat. Les enseignants publient leurs cours.",
+   "besoins": [
+    [
+     "Suivre un cours vidéo",
+     "must"
+    ],
+    [
+     "Répondre à un examen blanc",
+     "must"
+    ],
+    [
+     "Payer un abonnement par carte bancaire",
+     "must"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "Meducol"
+     ],
+     "acceptables": []
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [
+      "Faculty of Medicine of Sfax",
+      "Faculté de médecine de Tunis",
+      "Health International Private University"
+     ],
+     "acceptables": [
+      "Université de monastir",
+      "Université de Sousse",
+      "Université de tunis - el manar",
+      "Université de Sfax"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Konnect",
+      "Flouci"
+     ],
+     "acceptables": [
+      "khallasli",
+      "PayPal"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Flat6Labs Tunisia"
+     ],
+     "acceptables": [
+      "Connect'Innov",
+      "Medin Fund Management Co",
+      "Tuninvest Gestion Financière"
+     ]
+    }
+   }
+  },
+  "cyber_formation": {
+   "nom": "CyberLab",
+   "description": "Online training platform where computer science students learn cybersecurity through practical labs. Universities can enrol their classes.",
+   "besoins": [
+    [
+     "Run a practical lab on a cloud virtual machine",
+     "must"
+    ],
+    [
+     "Follow an online cybersecurity course",
+     "must"
+    ],
+    [
+     "Get a certificate",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "GOMYCODE"
+     ],
+     "acceptables": [
+      "OpenClassrooms",
+      "Coursera"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [
+      "Institut Supérieur des Technologies de l'Information et de la Communication",
+      "Institut Supérieur d'Informatique et de Mathématiques de Monastir",
+      "École Supérieure Privée d'Ingénierie et de Technologies",
+      "École Supérieure des Communications de Tunis",
+      "Institut Supérieur d'Informatique de Mahdia",
+      "École nationale des sciences de l'informatique",
+      "Institut Supérieur d'Informatique et des Technologies de Communication de Hammam Sousse",
+      "National School of Electronics and Telecommunications of Sfax, Tunisia"
+     ],
+     "acceptables": [
+      "École nationale d'Ingénieurs de Sfax",
+      "Institut Supérieur des Études Technologiques de Gafsa",
+      "École Polytechnique de Tunisie",
+      "Institut Supérieur des Études Technologiques de Nabeul",
+      "Institut Supérieur des Etudes Technologiques de Zaghouan",
+      "Institut Supérieur des Sciences Appliquées et de Technologies de Gafsa",
+      "École Nationale d'Ingénieurs de Gabès",
+      "Institut Supérieur des Études Technologiques en Communications de Tunis",
+      "ENSIT",
+      "École Nationale d'Ingénieurs de Tunis",
+      "Ecole Nationale d'Ingénieurs de Monastir",
+      "Institut Supérieur des Etudes Technologiques de Tozeur",
+      "École Supérieure des Études Administratives et Commerciales",
+      "Université Ibn Khaldoun",
+      "Virtual University of Tunis",
+      "Université Tunis Carthage",
+      "Institut des Hautes Études de Tunis",
+      "Université Centrale de Tunis",
+      "Time Université",
+      "Université Arabe des Sciences",
+      "Université Internationale de Tunis",
+      "Université libre de tunis",
+      "Université Privée d'Enseignement Supérieur El Amel",
+      "Université Méditerranéenne Libre de Tunis",
+      "Université Montplaisir Tunis",
+      "South Mediterranean University",
+      "Université Privée du Sud",
+      "Université de monastir",
+      "Université de Sousse",
+      "Université de jendouba",
+      "Université de gafsa",
+      "Université de kairouan",
+      "Université de Tunis",
+      "Université de gabès",
+      "Université de tunis - el manar",
+      "Université de Sfax",
+      "Université de carthage",
+      "Université de la manouba",
+      "Faculté des Sciences de Sfax",
+      "Institut préparatoire aux études d'ingénieurs de Sfax",
+      "Institut Préparatoire aux Études d'Ingénieurs de Monastir"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Creometry",
+      "FelCloud"
+     ],
+     "acceptables": [
+      "Focus Corporation",
+      "3S",
+      "Advancia IT System",
+      "Sofia Technologies",
+      "Sotetel",
+      "Think-it",
+      "IBM",
+      "OFFENSYLAB",
+      "SECURAS",
+      "Pwn & Patch"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Flat6Labs Tunisia"
+     ],
+     "acceptables": [
+      "Medin Fund Management Co"
+     ]
+    }
+   }
+  },
+  "fuites": {
+   "nom": "Veille des fuites de données",
+   "description": "Service en ligne de cybersécurité qui aide les banques à savoir si leurs données ont fuité sur le dark web et à détecter les cyberattaques.",
+   "besoins": [
+    [
+     "Surveiller le dark web et les fuites de données",
+     "must"
+    ],
+    [
+     "Alerter le client par e-mail",
+     "must"
+    ],
+    [
+     "Classer les menaces par machine learning",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "Pwn & Patch",
+      "SECURAS"
+     ],
+     "acceptables": [
+      "OFFENSYLAB"
+     ]
+    },
+    "CLIENT": {
+     "attendus": [
+      "Amen Bank",
+      "Banque Zitouna",
+      "Arab Tunisian Bank",
+      "BH Bank",
+      "Banque nationale agricole",
+      "Société tunisienne de banque",
+      "Banque de Tunisie",
+      "Banque internationale arabe de Tunisie",
+      "Tunisian Saudi Bank",
+      "Union bancaire pour le commerce et l'industrie",
+      "Banque de Tunisie et des Émirats",
+      "QNB Tunisia",
+      "Attijari Bank",
+      "BTK Bank",
+      "Tunis International Bank",
+      "Banque de financement des petites et moyennes entreprises",
+      "Banque tuniso-libyenne"
+     ],
+     "acceptables": [
+      "Tunis Re",
+      "Tunisie Leasing & Factoring",
+      "Hannibal Lease"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Satoripop",
+      "Think-it",
+      "DeepAI",
+      "Focus Corporation",
+      "3S",
+      "Advancia IT System",
+      "Sofia Technologies",
+      "Sotetel",
+      "IBM",
+      "InstaDeep",
+      "Buzzbip"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Medin Fund Management Co"
+     ],
+     "acceptables": [
+      "Flat6Labs Tunisia"
+     ]
+    }
+   }
+  },
+  "restaurant": {
+   "nom": "À table",
+   "description": "Application web qui permet aux clients d'un restaurant de réserver une table, de commander depuis la table avec un QR code et de payer l'addition.",
+   "besoins": [
+    [
+     "Réserver une table",
+     "must"
+    ],
+    [
+     "Commander un plat depuis la table",
+     "must"
+    ],
+    [
+     "Payer en ligne",
+     "must"
+    ],
+    [
+     "Tableau de bord des ventes du restaurant",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "Servini"
+     ],
+     "acceptables": []
+    },
+    "CLIENT": {
+     "attendus": [],
+     "acceptables": [
+      "Yadis Hôtels"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Konnect",
+      "Flouci"
+     ],
+     "acceptables": [
+      "khallasli",
+      "PayPal"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": []
+    }
+   }
+  },
+  "avocats": {
+   "nom": "Mon avocat",
+   "description": "Web platform to find a lawyer in Tunisia, book an appointment and sign legal documents electronically.",
+   "besoins": [
+    [
+     "Search the lawyer directory by city",
+     "must"
+    ],
+    [
+     "Book an appointment with a lawyer",
+     "must"
+    ],
+    [
+     "Sign a contract electronically",
+     "should"
+    ],
+    [
+     "Video call with the lawyer",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "AvoConsulte"
+     ],
+     "acceptables": [
+      "E-Tafakna"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "E-Tafakna",
+      "Legaltech"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "E-Tafakna"
+     ],
+     "acceptables": [
+      "Cynoia",
+      "WiseShare"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": []
+    }
+   }
+  },
+  "solaire": {
+   "nom": "Suivi solaire",
+   "description": "Plateforme de supervision des installations photovoltaïques : mesurer la production d'énergie solaire et détecter les panneaux en panne.",
+   "besoins": [
+    [
+     "Collecter les mesures des capteurs en temps réel",
+     "must"
+    ],
+    [
+     "Détecter une panne de panneau solaire",
+     "must"
+    ],
+    [
+     "Afficher la production sur un tableau de bord",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "Provectus Technology"
+     ],
+     "acceptables": [
+      "SmarDac",
+      "Wattnow",
+      "DIDA MIND"
+     ]
+    },
+    "CLIENT": {
+     "attendus": [],
+     "acceptables": [
+      "Société tunisienne de l'électricité et du gaz"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Co-Solar",
+      "HyO-Tec",
+      "Bi'nergy"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": [
+      "École nationale d'Ingénieurs de Sfax",
+      "Institut Supérieur des Études Technologiques de Gafsa",
+      "École Polytechnique de Tunisie",
+      "Institut Supérieur des Études Technologiques de Nabeul",
+      "Institut Supérieur des Etudes Technologiques de Zaghouan",
+      "Institut Supérieur des Sciences Appliquées et de Technologies de Gafsa",
+      "École Nationale d'Ingénieurs de Gabès",
+      "Institut Supérieur des Études Technologiques en Communications de Tunis",
+      "ENSIT",
+      "École Nationale d'Ingénieurs de Tunis",
+      "Ecole Nationale d'Ingénieurs de Monastir",
+      "Institut Supérieur des Etudes Technologiques de Tozeur",
+      "École Supérieure des Études Administratives et Commerciales",
+      "Université Ibn Khaldoun",
+      "Virtual University of Tunis",
+      "Université Tunis Carthage",
+      "Institut des Hautes Études de Tunis",
+      "Université Centrale de Tunis",
+      "Time Université",
+      "Université Arabe des Sciences",
+      "Université Internationale de Tunis",
+      "Université libre de tunis",
+      "Université Privée d'Enseignement Supérieur El Amel",
+      "Université Méditerranéenne Libre de Tunis",
+      "Université Montplaisir Tunis",
+      "South Mediterranean University",
+      "Université Privée du Sud",
+      "Université de monastir",
+      "Université de Sousse",
+      "Université de jendouba",
+      "Université de gafsa",
+      "Université de kairouan",
+      "Université de Tunis",
+      "Université de gabès",
+      "Université de tunis - el manar",
+      "Université de Sfax",
+      "Université de carthage",
+      "Université de la manouba",
+      "Faculté des Sciences de Sfax",
+      "Institut préparatoire aux études d'ingénieurs de Sfax",
+      "Institut Préparatoire aux Études d'Ingénieurs de Monastir"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Telnet",
+      "Sofia Technologies",
+      "Industry X.0"
+     ],
+     "acceptables": [
+      "Focus Corporation",
+      "3S",
+      "Advancia IT System",
+      "Sotetel",
+      "Think-it",
+      "IBM",
+      "Elco Solutions"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Flat6Labs Tunisia"
+     ],
+     "acceptables": [
+      "SODIT SICAR",
+      "Tuninvest Gestion Financière",
+      "CDC Gestion"
+     ]
+    }
+   }
+  },
+  "dattes": {
+   "nom": "Dattes de Kébili",
+   "description": "Place de marché en ligne où les agriculteurs de Kébili vendent leurs dattes directement aux acheteurs.",
+   "besoins": [
+    [
+     "Publier un lot de dattes à vendre",
+     "must"
+    ],
+    [
+     "Payer la commande en ligne",
+     "must"
+    ],
+    [
+     "Organiser la livraison de la commande",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "South fruits Agri"
+     ],
+     "acceptables": [
+      "Tunisia Market"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [
+      "ShippingLog"
+     ],
+     "acceptables": [
+      "TOLLXPRESS",
+      "Jemolio",
+      "RoboCare",
+      "YAGRI",
+      "Seabex"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": [
+      "Institut National Agronomique de Tunisie",
+      "Institut National de la Recherche Agronomique de Tunisie",
+      "Mateur Higher School of Agriculture",
+      "Higher Institute of Food Industries of Tunis"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Konnect",
+      "Flouci"
+     ],
+     "acceptables": [
+      "khallasli",
+      "PayPal"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "SODIK SICAR",
+      "SODIS SICAR",
+      "Pole de compétitivité de Gafsa"
+     ],
+     "acceptables": [
+      "Amen Capital",
+      "ATD SICAR",
+      "CDC Gestion",
+      "SODIT SICAR",
+      "Zitouna Capital",
+      "Tuninvest Gestion Financière"
+     ]
+    }
+   }
+  },
+  "dechets": {
+   "nom": "Tri citoyen",
+   "description": "Application mobile à impact environnemental pour les habitants de Sidi Bouzid : signaler les déchets plastiques, trouver un point de recyclage et gagner des bons.",
+   "besoins": [
+    [
+     "Afficher les points de recyclage sur une carte interactive",
+     "must"
+    ],
+    [
+     "Signaler un dépôt sauvage avec une photo",
+     "must"
+    ],
+    [
+     "Reconnaître le type de déchet par vision par ordinateur",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": []
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "RSE Time",
+      "Bi'nergy"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "TMAPS",
+      "DeepAI"
+     ],
+     "acceptables": [
+      "Revampr",
+      "Satoripop",
+      "Think-it",
+      "InstaDeep"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "SODESIB SICAR",
+      "Impact Partner",
+      "Pole de compétitivité de Gafsa",
+      "SIDCO SICAR"
+     ],
+     "acceptables": [
+      "Lab'ess",
+      "Tunisian center for social entrepreneurship",
+      "CDC Gestion",
+      "Tuninvest Gestion Financière"
+     ]
+    }
+   }
+  },
+  "poterie": {
+   "nom": "Atelier de poterie",
+   "description": "Un atelier de poterie artisanale propose des séances le samedi matin. Il faut acheter un four et repeindre le local.",
+   "besoins": [
+    [
+     "Commander l'argile",
+     "must"
+    ],
+    [
+     "Installer des étagères",
+     "should"
+    ]
+   ],
+   "reponses": {}
+  },
+  "echecs": {
+   "nom": "Club d'échecs",
+   "description": "Petit site web interne, en Python et Django, pour noter les résultats des tournois d'un club d'échecs de quartier. Aucun usage commercial, sans intelligence artificielle.",
+   "besoins": [
+    [
+     "Enregistrer le résultat d'une partie",
+     "must"
+    ],
+    [
+     "Afficher le classement des joueurs",
+     "must"
+    ]
+   ],
+   "reponses": {}
+  },
+  "mariage": {
+   "nom": "Blog de mariage",
+   "description": "Blog personnel avec des photos de mariage. Pas de paiement en ligne, pas de boutique, pas de compte utilisateur.",
+   "besoins": [
+    [
+     "Afficher les photos",
+     "must"
+    ],
+    [
+     "Écrire un message dans le livre d'or",
+     "could"
+    ]
+   ],
+   "reponses": {}
+  },
+  "alfred": {
+   "source": "Mendeley Data, « Requirements data sets (user stories) », doi:10.17632/7zbk8zsd8y — g19 ALFRED",
+   "nom": "ALFRED",
+   "description": "A digital assistant that helps older people stay independent and healthy at home.",
+   "besoins": [
+    [
+     "As an OlderPerson, I want to receive information from ALFRED by speech technology.",
+     "must"
+    ],
+    [
+     "As a developer, I want to have an easy way to read data from health sensors the user is wearing.",
+     "must"
+    ],
+    [
+     "As an OlderPerson, I want to use ALFRED to pay for small amounts.",
+     "should"
+    ],
+    [
+     "As an OlderPerson, I want to insert my meetings into ALFRED using speech.",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "Bambinosit",
+      "Womia"
+     ]
+    },
+    "CLIENT": {
+     "attendus": [],
+     "acceptables": [
+      "Hôpital Sahloul",
+      "Hôpital Farhat Hached",
+      "Abderrahmane Mami Hospital",
+      "Hopital Universitaire Habib Bourguiba",
+      "Habib hospital Thameur",
+      "Hôpital Charles-Nicolle",
+      "Hopital Universitaire Hedi Chaker",
+      "Children's Hospital",
+      "Hôpital La Rabta",
+      "Hôpital Mongi Slim",
+      "Hôpital Razi de La Manouba",
+      "Hôpital Universitaire Fattouma-Bourguiba de Monastir",
+      "Military Hospital of Tunis",
+      "Institut Salah-Azaïz",
+      "Institut National de Neurologie Mongi-Ben Hamida",
+      "Kaiser Permanente",
+      "Mayo Clinic",
+      "Falck"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Bambinosit",
+      "Docic",
+      "Doctolys",
+      "Hôpital Sahloul",
+      "Hôpital Farhat Hached",
+      "Abderrahmane Mami Hospital",
+      "Hopital Universitaire Habib Bourguiba",
+      "Habib hospital Thameur",
+      "Hôpital Charles-Nicolle",
+      "Hopital Universitaire Hedi Chaker",
+      "Children's Hospital",
+      "Hôpital La Rabta",
+      "Hôpital Mongi Slim",
+      "Hôpital Razi de La Manouba",
+      "Hôpital Universitaire Fattouma-Bourguiba de Monastir",
+      "Military Hospital of Tunis",
+      "Institut Salah-Azaïz",
+      "Institut National de Neurologie Mongi-Ben Hamida"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": [
+      "Faculty of Medicine of Sfax",
+      "Faculté de médecine de Tunis",
+      "Health International Private University"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "ElevenLabs",
+      "Telnet",
+      "Sofia Technologies"
+     ],
+     "acceptables": [
+      "Industry X.0",
+      "HSWARE",
+      "InstaDeep",
+      "Satoripop",
+      "DeepAI",
+      "Think-it",
+      "OpenAI",
+      "Anthropic",
+      "SpaceXSI",
+      "Mistral AI",
+      "Focus Corporation",
+      "Konnect",
+      "Flouci",
+      "khallasli",
+      "PayPal"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Flat6Labs Tunisia"
+     ],
+     "acceptables": [
+      "Medin Fund Management Co",
+      "Connect'Innov",
+      "Tuninvest Gestion Financière"
+     ]
+    }
+   }
+  },
+  "recyclage": {
+   "source": "Mendeley Data, « Requirements data sets (user stories) », doi:10.17632/7zbk8zsd8y — g04 Recycling",
+   "nom": "Recycling near me",
+   "description": "Website that helps residents find where to recycle their waste and donate used items.",
+   "besoins": [
+    [
+     "As a user, I want to be able to view a map display of the public recycling bins around my area.",
+     "must"
+    ],
+    [
+     "As a user, I want to click on the address, so that it takes me to a new tab with Google Maps.",
+     "should"
+    ],
+    [
+     "As an admin, I want to have all data encrypted, so that important information will not be stolen during a server breach or an attack.",
+     "should"
+    ],
+    [
+     "As a user, I want to be able to give my email ID, so that I can receive notifications for new events as they are posted.",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "RSE Time",
+      "Bi'nergy"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "TMAPS"
+     ],
+     "acceptables": [
+      "Advancia IT System",
+      "OFFENSYLAB",
+      "SECURAS",
+      "Pwn & Patch",
+      "3S",
+      "Sotetel"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Impact Partner"
+     ],
+     "acceptables": [
+      "CDC Gestion",
+      "Flat6Labs Tunisia",
+      "Tuninvest Gestion Financière",
+      "Lab'ess",
+      "Tunisian center for social entrepreneurship",
+      "SODIT SICAR"
+     ]
+    }
+   }
+  },
+  "conference": {
+   "source": "Mendeley Data, « Requirements data sets (user stories) », doi:10.17632/7zbk8zsd8y — g21 BADCamp",
+   "nom": "BADCamp",
+   "description": "Website of a yearly software conference: trainings, summits, sessions and sponsors.",
+   "besoins": [
+    [
+     "As an attendee, I want to register for a summit, so that I can reserve my seat at the summit.",
+     "must"
+    ],
+    [
+     "As an authenticateduser, I want to Enter payment information and have my card charged for an individual sponsorship, so that I can pay for an individual sponsorship.",
+     "must"
+    ],
+    [
+     "As an attendee, I want to get detailed directions to the summit venue, so that I can get to the summit easily on the day of the event.",
+     "should"
+    ],
+    [
+     "As an administrator, I want to create blog posts, so that I can share the latest information about BADCamp with the public.",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "Ticketchainer",
+      "AIO Events"
+     ]
+    },
+    "CLIENT": {
+     "attendus": [],
+     "acceptables": [
+      "Société des foires internationales de Tunis"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Ticketchainer",
+      "AIO Events",
+      "Société des foires internationales de Tunis"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": "*"
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Konnect",
+      "Flouci"
+     ],
+     "acceptables": [
+      "khallasli",
+      "PayPal",
+      "TMAPS"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Flat6Labs Tunisia"
+     ]
+    }
+   }
+  },
+  "colonie": {
+   "source": "Mendeley Data, « Requirements data sets (user stories) », doi:10.17632/7zbk8zsd8y — g12 CamperPlus",
+   "nom": "CamperPlus",
+   "description": "Software for running a children's summer camp.",
+   "besoins": [
+    [
+     "As a camp administrator, I want to be able to schedule activities for campers, so that camp workers can easily keep track of who is where at all times.",
+     "must"
+    ],
+    [
+     "As a parent, I want to be able to sign and submit consent forms online, so that I don't have to deal with my child losing a consent form.",
+     "must"
+    ],
+    [
+     "As a camp administrator, I want to be able to notify parents all at once, so that they can be notified of any upcoming events.",
+     "should"
+    ],
+    [
+     "As a parent, I want to be able to see if I made all the necessary payments.",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "Bambinosit",
+      "EdTrust"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Bambinosit",
+      "EdTrust"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "E-Tafakna"
+     ],
+     "acceptables": [
+      "Buzzbip",
+      "Cynoia",
+      "Konnect",
+      "Flouci",
+      "khallasli",
+      "PayPal"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Flat6Labs Tunisia"
+     ]
+    }
+   }
+  },
+  "videos": {
+   "source": "Mendeley Data, « Requirements data sets (user stories) », doi:10.17632/7zbk8zsd8y — g28 Zooniverse / médias",
+   "nom": "Video archive",
+   "description": "Online archive of tagged video and audio recordings about news and monuments.",
+   "besoins": [
+    [
+     "As a user, I want to search content items using automatic speech recognition.",
+     "must"
+    ],
+    [
+     "As a user, I want to walk around, access content using a geographical map and be informed if there are videos covering the area, monuments or any other relevant point of interest.",
+     "must"
+    ],
+    [
+     "As a user, I want to identify persons in videos, and receive related information about them.",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "El Fallega",
+      "Travaris",
+      "Tajrabti"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": [
+      "Institut Supérieur des Métiers du Patrimoine de Tunis",
+      "Institut supérieur de documentation",
+      "Institut Supérieur des Technologies de l'Information et de la Communication",
+      "Institut Supérieur d'Informatique et de Mathématiques de Monastir",
+      "École Supérieure Privée d'Ingénierie et de Technologies",
+      "École Supérieure des Communications de Tunis",
+      "Institut Supérieur d'Informatique de Mahdia",
+      "École nationale des sciences de l'informatique",
+      "Institut Supérieur d'Informatique et des Technologies de Communication de Hammam Sousse",
+      "National School of Electronics and Telecommunications of Sfax, Tunisia"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "ElevenLabs",
+      "TMAPS"
+     ],
+     "acceptables": [
+      "DeepAI",
+      "Revampr",
+      "InstaDeep",
+      "Satoripop",
+      "Think-it",
+      "OpenAI",
+      "Anthropic",
+      "SpaceXSI",
+      "Mistral AI"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Flat6Labs Tunisia",
+      "Medin Fund Management Co"
+     ]
+    }
+   }
+  },
+  "gmao": {
+   "source": "Cahier de charge technique, UNFPA Djibouti (progiciel de gestion de la maintenance)",
+   "nom": "Progiciel GMAO",
+   "description": "Acquisition et installation d'un progiciel de gestion de la maintenance pour les hôpitaux.",
+   "besoins": [
+    [
+     "Gérer l'inventaire physique de l'ensemble des équipements biomédicaux, techniques, logistiques et informatique",
+     "must"
+    ],
+    [
+     "Gérer les plannings de la maintenance préventive et des contrôles qualités",
+     "must"
+    ],
+    [
+     "Gérer les consommables, des accessoires et des pièces détachées",
+     "must"
+    ],
+    [
+     "Permettre une intégration avec l'application d'inventaire existante",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "Arcana Soft"
+     ],
+     "acceptables": [
+      "DIDA MIND",
+      "SmarDac",
+      "bqube"
+     ]
+    },
+    "CLIENT": {
+     "attendus": [
+      "Hôpital Sahloul",
+      "Hôpital Farhat Hached",
+      "Abderrahmane Mami Hospital",
+      "Hopital Universitaire Habib Bourguiba",
+      "Habib hospital Thameur",
+      "Hôpital Charles-Nicolle",
+      "Hopital Universitaire Hedi Chaker",
+      "Children's Hospital",
+      "Hôpital La Rabta",
+      "Hôpital Mongi Slim",
+      "Hôpital Razi de La Manouba",
+      "Hôpital Universitaire Fattouma-Bourguiba de Monastir",
+      "Military Hospital of Tunis",
+      "Institut Salah-Azaïz",
+      "Institut National de Neurologie Mongi-Ben Hamida"
+     ],
+     "acceptables": [
+      "Kaiser Permanente",
+      "Mayo Clinic",
+      "Falck",
+      "MedEspoir",
+      "Fresenius Medical Care",
+      "Cardinal Health"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Doctolys",
+      "Docic",
+      "Hôpital Sahloul",
+      "Hôpital Farhat Hached",
+      "Abderrahmane Mami Hospital",
+      "Hopital Universitaire Habib Bourguiba",
+      "Habib hospital Thameur",
+      "Hôpital Charles-Nicolle",
+      "Hopital Universitaire Hedi Chaker",
+      "Children's Hospital",
+      "Hôpital La Rabta",
+      "Hôpital Mongi Slim",
+      "Hôpital Razi de La Manouba",
+      "Hôpital Universitaire Fattouma-Bourguiba de Monastir",
+      "Military Hospital of Tunis",
+      "Institut Salah-Azaïz",
+      "Institut National de Neurologie Mongi-Ben Hamida"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": [
+      "Faculty of Medicine of Sfax",
+      "Faculté de médecine de Tunis",
+      "Health International Private University"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Satoripop",
+      "Think-it",
+      "DeepAI",
+      "Focus Corporation",
+      "Telnet",
+      "3S",
+      "Advancia IT System",
+      "Sofia Technologies",
+      "Industry X.0",
+      "Speedy ERP",
+      "SupplyzPro",
+      "OCTOMIRO",
+      "SAP",
+      "EDATA Warehouse"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Flat6Labs Tunisia"
+     ],
+     "acceptables": [
+      "Medin Fund Management Co",
+      "Tuninvest Gestion Financière",
+      "Amen Capital",
+      "Connect'Innov",
+      "Tech'Invest"
+     ]
+    }
+   }
+  },
+  "rendezvous": {
+   "source": "Cahier des charges ARGITIK (BTS SIO)",
+   "nom": "ARGITIK",
+   "description": "Site web permettant aux utilisateurs d'accéder facilement aux informations de l'entreprise et de prendre rendez-vous avec un professionnel. Pas inclus dans le projet : le paiement en ligne, le développement d'une application mobile.",
+   "besoins": [
+    [
+     "Effectuer une demande de rendez-vous via un formulaire en ligne",
+     "must"
+    ],
+    [
+     "Recevoir une confirmation de la demande de rendez-vous",
+     "must"
+    ],
+    [
+     "Accéder à une interface d'administration sécurisée",
+     "must"
+    ],
+    [
+     "Consulter les services proposés",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "SmartQ"
+     ]
+    }
+   }
+  },
+  "traiteur": {
+   "source": "projet fictif",
+   "nom": "Douceurs du jour",
+   "description": "Une pâtisserie de quartier prend ses commandes de gâteaux sur internet au lieu du téléphone.",
+   "besoins": [
+    [
+     "Choisir un gâteau, une taille et une date de retrait",
+     "must"
+    ],
+    [
+     "Régler un acompte par carte au moment de la commande",
+     "must"
+    ],
+    [
+     "Suivre les commandes à préparer pour la journée",
+     "must"
+    ],
+    [
+     "Prévenir le client par SMS quand sa commande est prête",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "Menutium",
+      "Servini"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Menutium",
+      "ShippingLog",
+      "Lave'rit"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Konnect",
+      "Flouci"
+     ],
+     "acceptables": [
+      "khallasli",
+      "PayPal",
+      "Satoripop",
+      "EDATA Warehouse",
+      "Fouita",
+      "Buzzbip"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": []
+    }
+   }
+  },
+  "grossiste": {
+   "source": "projet fictif",
+   "nom": "Order bridge",
+   "description": "Back-office tool for a hardware wholesaler: incoming customer orders are checked and passed on to stock and accounting.",
+   "besoins": [
+    [
+     "Process purchase orders received by e-mail without retyping them",
+     "must"
+    ],
+    [
+     "Synchronise orders and stock levels with our existing SAP system",
+     "must"
+    ],
+    [
+     "Create the invoice once an order has shipped",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "Speedy ERP"
+     ],
+     "acceptables": [
+      "SupplyzPro",
+      "OCTOMIRO",
+      "Vital Tools"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "SupplyzPro",
+      "Speedy ERP",
+      "ShippingLog"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Focus Corporation",
+      "SAP"
+     ],
+     "acceptables": [
+      "EDATA Warehouse",
+      "SupplyzPro",
+      "OCTOMIRO",
+      "Speedy ERP",
+      "Satoripop",
+      "Telnet",
+      "Sofia Technologies",
+      "Think-it",
+      "DeepAI",
+      "Revampr",
+      "3S",
+      "Advancia IT System",
+      "Microsoft",
+      "Oracle",
+      "IBM",
+      "Automatic Data Processing"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Flat6Labs Tunisia",
+      "Tech'Invest",
+      "Tuninvest Gestion Financière"
+     ]
+    }
+   }
+  },
+  "polyclinique": {
+   "source": "projet fictif",
+   "nom": "Dossier patient partagé",
+   "description": "Les médecins d'une polyclinique consultent le dossier médical de leurs patients depuis tous les services.",
+   "besoins": [
+    [
+     "Consulter le dossier médical d'un patient",
+     "must"
+    ],
+    [
+     "Héberger les dossiers sur des serveurs sécurisés avec une sauvegarde chaque nuit",
+     "must"
+    ],
+    [
+     "Protéger le réseau contre les intrusions et les rançongiciels",
+     "must"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "Doctolys"
+     ],
+     "acceptables": [
+      "ECG Lab",
+      "Linkivia",
+      "Womia",
+      "Docic"
+     ]
+    },
+    "CLIENT": {
+     "attendus": [
+      "Hôpital Sahloul",
+      "Hôpital Farhat Hached",
+      "Abderrahmane Mami Hospital",
+      "Hopital Universitaire Habib Bourguiba",
+      "Habib hospital Thameur",
+      "Hôpital Charles-Nicolle",
+      "Hopital Universitaire Hedi Chaker",
+      "Children's Hospital",
+      "Hôpital La Rabta",
+      "Hôpital Mongi Slim",
+      "Hôpital Razi de La Manouba",
+      "Hôpital Universitaire Fattouma-Bourguiba de Monastir",
+      "Military Hospital of Tunis",
+      "Institut Salah-Azaïz",
+      "Institut National de Neurologie Mongi-Ben Hamida"
+     ],
+     "acceptables": [
+      "MedEspoir",
+      "Kaiser Permanente",
+      "Mayo Clinic",
+      "Falck"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Docic",
+      "Linkivia",
+      "ECG Lab",
+      "Doctolys",
+      "Hôpital Sahloul",
+      "Hôpital Farhat Hached",
+      "Abderrahmane Mami Hospital",
+      "Hopital Universitaire Habib Bourguiba",
+      "Habib hospital Thameur",
+      "Hôpital Charles-Nicolle",
+      "Hopital Universitaire Hedi Chaker",
+      "Children's Hospital",
+      "Hôpital La Rabta",
+      "Hôpital Mongi Slim",
+      "Hôpital Razi de La Manouba",
+      "Hôpital Universitaire Fattouma-Bourguiba de Monastir",
+      "Military Hospital of Tunis",
+      "Institut Salah-Azaïz",
+      "Institut National de Neurologie Mongi-Ben Hamida"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": [
+      "Faculty of Medicine of Sfax",
+      "Faculté de médecine de Tunis",
+      "Health International Private University"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Advancia IT System",
+      "OFFENSYLAB",
+      "SECURAS",
+      "Creometry",
+      "FelCloud"
+     ],
+     "acceptables": [
+      "Focus Corporation",
+      "3S",
+      "Sofia Technologies",
+      "Sotetel",
+      "Think-it",
+      "IBM",
+      "Pwn & Patch",
+      "Telnet"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Flat6Labs Tunisia"
+     ],
+     "acceptables": [
+      "Connect'Innov",
+      "Medin Fund Management Co",
+      "Tuninvest Gestion Financière"
+     ]
+    }
+   }
+  },
+  "ventes": {
+   "source": "projet fictif",
+   "nom": "Shelf planner",
+   "description": "Decision tool for a supermarket chain that wants to waste less fresh food.",
+   "besoins": [
+    [
+     "Predict next week's sales for each store",
+     "must"
+    ],
+    [
+     "Clean and combine the sales files sent by every store",
+     "must"
+    ],
+    [
+     "Warn the manager when a product will run out",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "SupplyzPro"
+     ]
+    },
+    "CLIENT": {
+     "attendus": [
+      "Monoprix",
+      "Magasin général"
+     ],
+     "acceptables": [
+      "Jumia",
+      "Poulina"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "SupplyzPro",
+      "Monoprix",
+      "Magasin général"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "InstaDeep",
+      "Expy.ai"
+     ],
+     "acceptables": [
+      "Satoripop",
+      "DeepAI",
+      "Think-it",
+      "SAS Institute",
+      "EDATA Warehouse",
+      "Focus Corporation",
+      "Industry X.0",
+      "Sofia Technologies",
+      "OpenAI",
+      "Anthropic",
+      "Mistral AI",
+      "Yandex",
+      "OCTOMIRO"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Flat6Labs Tunisia"
+     ],
+     "acceptables": [
+      "Medin Fund Management Co",
+      "Tuninvest Gestion Financière",
+      "CDC Gestion",
+      "Impact Partner"
+     ]
+    }
+   }
+  },
+  "demarches": {
+   "source": "projet fictif",
+   "nom": "Guichet citoyen",
+   "description": "Service d'une municipalité qui répond aux questions des habitants sur les papiers administratifs.",
+   "besoins": [
+    [
+     "Répondre automatiquement aux questions des habitants en langage naturel",
+     "must"
+    ],
+    [
+     "Extraire le nom et l'adresse d'un document arabe scanné",
+     "must"
+    ],
+    [
+     "Transmettre la demande à un agent si la réponse n'est pas trouvée",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "Idaraty.tn"
+     ],
+     "acceptables": []
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Idaraty.tn"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "DeepAI",
+      "Revampr",
+      "Satoripop"
+     ],
+     "acceptables": [
+      "InstaDeep",
+      "Think-it",
+      "OpenAI",
+      "Anthropic",
+      "SpaceXSI",
+      "Mistral AI",
+      "ElevenLabs",
+      "DeepSeek",
+      "Focus Corporation",
+      "Sofia Technologies"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Flat6Labs Tunisia",
+      "Medin Fund Management Co"
+     ]
+    }
+   }
+  },
+  "logement": {
+   "source": "projet fictif",
+   "nom": "Coloc campus",
+   "description": "Trouver une chambre à louer près de son université et régler toutes les formalités à distance.",
+   "besoins": [
+    [
+     "Voir les chambres disponibles sur une carte autour de l'université",
+     "must"
+    ],
+    [
+     "Signer le bail sans se déplacer",
+     "must"
+    ],
+    [
+     "Payer le loyer chaque mois depuis son téléphone",
+     "must"
+    ],
+    [
+     "Laisser un avis sur le propriétaire",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "iMMOTECH"
+     ]
+    },
+    "CLIENT": {
+     "attendus": [],
+     "acceptables": [
+      "Société nationale immobilière de Tunisie",
+      "SIMPAR"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "iMMOTECH"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": "*"
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "TMAPS",
+      "E-Tafakna",
+      "Konnect",
+      "Flouci"
+     ],
+     "acceptables": [
+      "khallasli",
+      "PayPal"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Flat6Labs Tunisia"
+     ]
+    }
+   }
+  },
+  "eau": {
+   "source": "projet fictif",
+   "nom": "Leak watch",
+   "description": "A monitoring service that helps water utilities find leaks in their pipes.",
+   "besoins": [
+    [
+     "Read the flow meters every five minutes",
+     "must"
+    ],
+    [
+     "Alert the technician when the flow is abnormal",
+     "must"
+    ],
+    [
+     "Keep the platform online on hosted servers",
+     "should"
+    ],
+    [
+     "Show the leak on a map",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": []
+    },
+    "CLIENT": {
+     "attendus": [
+      "Société nationale d'exploitation et de distribution des eaux"
+     ],
+     "acceptables": [
+      "Office national de l'assainissement"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": [
+      "École Supérieure des Ingénieurs de l'Équipement Rural",
+      "École Nationale d'Ingénieurs de Tunis",
+      "École nationale d'Ingénieurs de Sfax",
+      "École Nationale d'Ingénieurs de Gabès",
+      "Ecole Nationale d'Ingénieurs de Monastir"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Telnet",
+      "Sofia Technologies",
+      "Industry X.0",
+      "TMAPS"
+     ],
+     "acceptables": [
+      "HSWARE",
+      "Elco Solutions",
+      "Creometry",
+      "FelCloud",
+      "Focus Corporation",
+      "3S",
+      "Advancia IT System",
+      "Sotetel",
+      "Think-it",
+      "IBM",
+      "InstaDeep"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "CDC Gestion",
+      "Flat6Labs Tunisia",
+      "Tuninvest Gestion Financière",
+      "Impact Partner"
+     ]
+    }
+   }
+  },
+  "tricot": {
+   "source": "projet fictif",
+   "nom": "Cercle de tricot",
+   "description": "Un groupe d'amis se retrouve le jeudi pour tricoter. Il faut commander de la laine et payer la salle.",
+   "besoins": [
+    [
+     "Commander vingt pelotes de laine",
+     "must"
+    ],
+    [
+     "Payer la location de la salle en espèces",
+     "must"
+    ]
+   ],
+   "reponses": {}
+  },
+  "cousins": {
+   "source": "projet fictif",
+   "nom": "Family house rota",
+   "description": "Private page that says which cousin is hosting the family at the summer house each week. Only for our family, no payment, no sign-up.",
+   "besoins": [
+    [
+     "Show who is hosting the guests this week",
+     "must"
+    ],
+    [
+     "Swap a week with another cousin",
+     "should"
+    ]
+   ],
+   "reponses": {}
+  },
+  "lectures": {
+   "source": "projet fictif",
+   "nom": "Carnet de lectures",
+   "description": "Cahier personnel, hors ligne et gratuit, pour noter les livres empruntés avec ma carte de bibliothèque.",
+   "besoins": [
+    [
+     "Noter un livre lu et la date de retour",
+     "must"
+    ],
+    [
+     "Ouvrir le cahier avec un mot de passe",
+     "should"
+    ],
+    [
+     "Trier les livres par auteur",
+     "could"
+    ]
+   ],
+   "reponses": {}
+  },
+  "boutique_jeux": {
+   "source": "Cahier des charges Le chat masqué (Google Docs public)",
+   "nom": "Le Chat Masqué",
+   "description": "Création du site internet d'une boutique de jeux de société à Lyon : présentation du magasin, blog et formulaire de contact.",
+   "besoins": [
+    [
+     "Créer, modifier, archiver, supprimer un article de blog",
+     "must"
+    ],
+    [
+     "Mise en place d'un formulaire de contact",
+     "must"
+    ],
+    [
+     "Inscription à une newsletter",
+     "should"
+    ],
+    [
+     "CRM : Intégration future envisagée, non prioritaire au lancement.",
+     "could"
+    ],
+    [
+     "Version française au lancement, version anglaise prévue ultérieurement.",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "PRESTATAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Satoripop",
+      "Fouita",
+      "DeepAI",
+      "Think-it"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": []
+    }
+   }
+  },
+  "reporting": {
+   "source": "Cahier des charges GlobalTrade (portfolio cypherxiii)",
+   "nom": "Application de Reporting",
+   "description": "Fournir un outil de reporting à une startup de commerce international pour analyser ses performances internes.",
+   "besoins": [
+    [
+     "Les données seront extraites, transformées et chargées (ETL) à partir des bases PostgreSQL existantes vers le Datawarehouse.",
+     "must"
+    ],
+    [
+     "Des tableaux de bord dynamiques et des visualisations interactives pour une analyse claire et rapide.",
+     "must"
+    ],
+    [
+     "L'intégration d'un module prédictif pourrait être envisagée pour anticiper les tendances.",
+     "could"
+    ],
+    [
+     "La maintenance évolutive ou corrective ne fait pas partie de ce projet.",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "Expy.ai",
+      "EDATA Warehouse",
+      "SAS Institute"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Expy.ai",
+      "EDATA Warehouse"
+     ],
+     "acceptables": [
+      "Satoripop",
+      "Think-it",
+      "DeepAI",
+      "Focus Corporation",
+      "Sofia Technologies",
+      "SAS Institute",
+      "InstaDeep",
+      "Oracle",
+      "3S",
+      "Telnet"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Flat6Labs Tunisia",
+      "Tuninvest Gestion Financière",
+      "Medin Fund Management Co",
+      "Tech'Invest"
+     ]
+    }
+   }
+  },
+  "visites": {
+   "source": "Cahier des charges GSB (BTS SIO, manorieflavignie)",
+   "nom": "Projet exploitation données terrains",
+   "description": "Gérer les rapports des visites des visiteurs médicaux via une application web pour que le service rédaction et le labo-recherche puissent analyser les données.",
+   "besoins": [
+    [
+     "Pour chaque visite, les visiteurs rédigent un rapport qui doit contenir la date de la visite, le motif, les médicaments présentés et le nombre d'échantillons offerts.",
+     "must"
+    ],
+    [
+     "Générer des indicateurs de performance de suivi de visite",
+     "should"
+    ],
+    [
+     "Les clients et autres partenaires n'auront pas accès à cette application",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "CLIENT": {
+     "attendus": [],
+     "acceptables": [
+      "Pharmacie centrale de Tunisie",
+      "Fresenius Medical Care",
+      "Cardinal Health"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": [
+      "Faculty of Medicine of Sfax",
+      "Faculté de médecine de Tunis",
+      "Health International Private University"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Expy.ai"
+     ],
+     "acceptables": [
+      "EDATA Warehouse",
+      "Focus Corporation",
+      "Satoripop",
+      "DeepAI",
+      "Think-it",
+      "SAS Institute",
+      "Sofia Technologies",
+      "GE Healthcare"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Flat6Labs Tunisia"
+     ],
+     "acceptables": [
+      "Amen Capital",
+      "Medin Fund Management Co",
+      "Tuninvest Gestion Financière",
+      "Connect'Innov"
+     ]
+    }
+   }
+  }
+ },
+ "evaluation": {
+  "parents": {
+   "source": "SRS Colegio De Alicia Parent App (Google Docs public)",
+   "nom": "Colegio De Alicia Parent App",
+   "description": "Colegio De Alicia Parent App is designed to be the single go-to app for parents managing their children's school life.",
+   "besoins": [
+    [
+     "Tuition breakdowns must be visible per semester. The app integrates with a payment gateway for cards/e-wallets.",
+     "must"
+    ],
+    [
+     "Consent for field trips, leave requests, and transcript requests can be filled out and signed digitally.",
+     "must"
+    ],
+    [
+     "A calendar view showing present, absent, or late status. Parents can see why a student was absent and submit absence requests directly through the app.",
+     "must"
+    ],
+    [
+     "The login system should be built so we can add MFA, biometrics, or authenticator apps later without trouble.",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "EdTrust"
+     ],
+     "acceptables": [
+      "Pedago",
+      "DIDA MIND",
+      "Blackboard"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Atome Edtech",
+      "Pedago"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": "*"
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Konnect",
+      "Flouci",
+      "E-Tafakna"
+     ],
+     "acceptables": [
+      "khallasli",
+      "PayPal",
+      "DIDA MIND",
+      "Buzzbip",
+      "WiseShare"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Flat6Labs Tunisia"
+     ],
+     "acceptables": [
+      "Tuninvest Gestion Financière"
+     ]
+    }
+   }
+  },
+  "audit": {
+   "source": "Cahier des charges CyberGuard (épreuve E5, meryemcevik)",
+   "nom": "Analyse des risques",
+   "description": "Fournir aux consultants un outil efficace pour l'analyse des risques cyber lors des audits en entreprise.",
+   "besoins": [
+    [
+     "Permettre aux consultants de recenser et de gérer les actifs numériques et matériels de l'entreprise",
+     "must"
+    ],
+    [
+     "Permettant d'identifier, d'évaluer et de gérer les menaces et les vulnérabilités liées aux actifs de l'entreprise",
+     "must"
+    ],
+    [
+     "Permettre l'intégration de l'application avec d'autres outils et systèmes pertinents, tels que les outils de gestion des incidents",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "Advancia IT System",
+      "OFFENSYLAB",
+      "SECURAS",
+      "Pwn & Patch"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Advancia IT System",
+      "OFFENSYLAB",
+      "SECURAS",
+      "Pwn & Patch"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Advancia IT System"
+     ],
+     "acceptables": [
+      "OFFENSYLAB",
+      "SECURAS",
+      "Pwn & Patch",
+      "Focus Corporation",
+      "3S",
+      "Sotetel",
+      "Sofia Technologies",
+      "Telnet",
+      "Satoripop",
+      "GE Healthcare"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Medin Fund Management Co"
+     ],
+     "acceptables": [
+      "Flat6Labs Tunisia",
+      "Tuninvest Gestion Financière",
+      "Tech'Invest"
+     ]
+    }
+   }
+  },
+  "bde": {
+   "source": "Cahier des charges BDE APP (portfolio dounia2106)",
+   "nom": "BDE APP",
+   "description": "Une application mobile pour réserver les activités de l'association des étudiants : voyages, soirées et rencontres sportives.",
+   "besoins": [
+    [
+     "Les moyens de paiement que on utilisera seront paypal et un propre formulaire de paiement développé avec la plateforme Stripe.",
+     "must"
+    ],
+    [
+     "Réserver les nouvelles activités de la BDE",
+     "must"
+    ],
+    [
+     "Système de notification de nouveaux événements publié sur l'application",
+     "should"
+    ],
+    [
+     "Pourquoi pas plus tard essayer de développer cette application sur IOS",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "AIO Events",
+      "Ticketchainer"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": "*"
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Konnect",
+      "Flouci",
+      "PayPal"
+     ],
+     "acceptables": [
+      "khallasli",
+      "Buzzbip"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Flat6Labs Tunisia"
+     ]
+    }
+   }
+  },
+  "bibliotheque": {
+   "source": "Cahier des charges AP2 (Google Docs public)",
+   "nom": "AP2 Bibliothèque",
+   "description": "Ce projet consiste à créer une application mobile, à l'aide de java, permettant aux consommateurs d'une bibliothèque d'emprunter et de rendre des livres.",
+   "besoins": [
+    [
+     "L'utilisateur entre l'ISBN du livre qu'il veut rendre et un message d'erreur s'affiche lorsqu'il n'existe pas.",
+     "must"
+    ],
+    [
+     "Voir toutes les informations des livres présents dans la base de données",
+     "must"
+    ]
+   ],
+   "reponses": {
+    "CLIENT": {
+     "attendus": [],
+     "acceptables": [
+      "Online Computer Library Center"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Online Computer Library Center"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": "*"
+    },
+    "PRESTATAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Satoripop",
+      "Think-it",
+      "DeepAI",
+      "Focus Corporation"
+     ]
+    }
+   }
+  },
+  "cuisine": {
+   "source": "Cahier des charges Easy Kitchen (Google Docs public)",
+   "nom": "Easy Kitchen",
+   "description": "Cette application va fournir aux mobinautes des différentes recettes selon ce qu'il possède dans son réfrigérateur.",
+   "besoins": [
+    [
+     "L'utilisateur peut aussi ajouter des recettes qui seront approuvées par l'administrateur",
+     "must"
+    ],
+    [
+     "L'application devra être compatible avec les smartphones et disponible en Android et IOS",
+     "must"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "Eat & Fit"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Eat & Fit"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Satoripop",
+      "Think-it",
+      "DeepAI",
+      "Focus Corporation"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Flat6Labs Tunisia"
+     ]
+    }
+   }
+  },
+  "musees": {
+   "source": "projet fictif",
+   "nom": "Nuit des musées",
+   "description": "Aider les visiteurs à préparer leur soirée dans les musées de la ville. Hors périmètre : la vente de billets et le paiement en ligne.",
+   "besoins": [
+    [
+     "Repérer les lieux ouverts sur un plan interactif de la ville",
+     "must"
+    ],
+    [
+     "Garder un créneau de visite gratuit",
+     "must"
+    ],
+    [
+     "Recevoir le programme du soir",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "El Fallega",
+      "Travaris",
+      "Tajrabti",
+      "Tabaani",
+      "Satisfy Insight"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": [
+      "Institut Supérieur des Métiers du Patrimoine de Tunis"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "TMAPS"
+     ],
+     "acceptables": [
+      "Satoripop",
+      "Think-it",
+      "DeepAI",
+      "Focus Corporation"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "ATD SICAR",
+      "BTE SICAR",
+      "FRDCM",
+      "SODIS SICAR",
+      "SODIT SICAR",
+      "Flat6Labs Tunisia"
+     ]
+    }
+   }
+  },
+  "rapport_oral": {
+   "source": "projet fictif",
+   "nom": "Inspection notes",
+   "description": "Elevator technicians talk instead of typing. GPS tracking of the technicians is out of scope.",
+   "besoins": [
+    [
+     "Turn what the technician says into a written report",
+     "must"
+    ],
+    [
+     "Add photos to the report",
+     "should"
+    ],
+    [
+     "Send the finished report to the building manager",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "Arcana Soft",
+      "bqube"
+     ]
+    },
+    "CLIENT": {
+     "attendus": [],
+     "acceptables": [
+      "Société nationale immobilière de Tunisie",
+      "SIMPAR"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "ElevenLabs"
+     ],
+     "acceptables": [
+      "DeepAI",
+      "Think-it",
+      "Satoripop",
+      "InstaDeep",
+      "OpenAI",
+      "Anthropic",
+      "SpaceXSI",
+      "Mistral AI"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Flat6Labs Tunisia",
+      "Tech'Invest",
+      "Tuninvest Gestion Financière"
+     ]
+    }
+   }
+  },
+  "machines": {
+   "source": "projet fictif",
+   "nom": "Machine watch",
+   "description": "Factories want to know which machine will fail next.",
+   "besoins": [
+    [
+     "Collect vibration and temperature readings from every machine",
+     "must"
+    ],
+    [
+     "Warn the maintenance team before a machine breaks down",
+     "must"
+    ],
+    [
+     "Everything runs on our own computers: we do not want cloud hosting",
+     "must"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "Arcana Soft",
+      "DIDA MIND",
+      "Wattnow",
+      "bqube",
+      "Elco Solutions",
+      "Industry X.0"
+     ]
+    },
+    "CLIENT": {
+     "attendus": [
+      "Société des ciments de Gabès",
+      "Groupe chimique tunisien",
+      "Compagnie des phosphates de Gafsa",
+      "Société tunisienne du sucre",
+      "Poulina",
+      "Société nationale de cellulose et de papier alfa",
+      "Industries chimiques du fluor"
+     ],
+     "acceptables": [
+      "Avionav",
+      "Société tunisienne des industries de raffinage",
+      "Ulysse Trading and Industrial Companies",
+      "Electrostar",
+      "Meublatex",
+      "Masmoudi"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Elco Solutions",
+      "Wattnow",
+      "bqube",
+      "Arcana Soft"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": "*"
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Telnet",
+      "Sofia Technologies",
+      "Industry X.0"
+     ],
+     "acceptables": [
+      "HSWARE",
+      "Elco Solutions",
+      "DIDA MIND",
+      "InstaDeep",
+      "DeepAI",
+      "Think-it",
+      "Satoripop",
+      "3S",
+      "Advancia IT System"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Tech'Invest",
+      "Tuninvest Gestion Financière",
+      "Flat6Labs Tunisia",
+      "BTE SICAR",
+      "Zitouna Capital",
+      "ATD SICAR",
+      "Amen Capital"
+     ]
+    }
+   }
+  },
+  "assurance": {
+   "source": "projet fictif",
+   "nom": "Contrat express",
+   "description": "Souscrire une assurance habitation sans passer en agence.",
+   "besoins": [
+    [
+     "Faire signer le contrat au client à distance",
+     "must"
+    ],
+    [
+     "Vérifier la pièce d'identité à partir d'une photo",
+     "should"
+    ],
+    [
+     "Un assistant conversationnel sera ajouté dans une version ultérieure",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "E-Tafakna",
+      "Vermeg",
+      "Proxym Group"
+     ]
+    },
+    "CLIENT": {
+     "attendus": [],
+     "acceptables": [
+      "Tunis Re",
+      "Amen Bank",
+      "Banque Zitouna",
+      "Arab Tunisian Bank",
+      "BH Bank",
+      "Banque nationale agricole",
+      "Société tunisienne de banque",
+      "Banque de Tunisie",
+      "Banque internationale arabe de Tunisie",
+      "Tunisian Saudi Bank",
+      "Union bancaire pour le commerce et l'industrie",
+      "Banque de Tunisie et des Émirats",
+      "QNB Tunisia",
+      "Attijari Bank",
+      "BTK Bank",
+      "Tunis International Bank",
+      "Banque de financement des petites et moyennes entreprises",
+      "Banque tuniso-libyenne"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "E-Tafakna"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "E-Tafakna"
+     ],
+     "acceptables": [
+      "Revampr",
+      "DeepAI",
+      "WiseShare",
+      "Cynoia",
+      "Vermeg",
+      "Proxym Group",
+      "Satoripop"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Flat6Labs Tunisia"
+     ],
+     "acceptables": [
+      "Tuninvest Gestion Financière"
+     ]
+    }
+   }
+  },
+  "dentiste": {
+   "source": "projet fictif",
+   "nom": "Dental desk",
+   "description": "A small dental clinic wants fewer missed appointments.",
+   "besoins": [
+    [
+     "Patients book an appointment online",
+     "must"
+    ],
+    [
+     "Text the patient a reminder the day before",
+     "must"
+    ],
+    [
+     "We might take card payments one day",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "Doctolys",
+      "Docic",
+      "SmartQ",
+      "ECG Lab"
+     ]
+    },
+    "CLIENT": {
+     "attendus": [],
+     "acceptables": [
+      "MedEspoir",
+      "Hôpital Sahloul",
+      "Hôpital Farhat Hached",
+      "Abderrahmane Mami Hospital",
+      "Hopital Universitaire Habib Bourguiba",
+      "Habib hospital Thameur",
+      "Hôpital Charles-Nicolle",
+      "Hopital Universitaire Hedi Chaker",
+      "Children's Hospital",
+      "Hôpital La Rabta",
+      "Hôpital Mongi Slim",
+      "Hôpital Razi de La Manouba",
+      "Hôpital Universitaire Fattouma-Bourguiba de Monastir",
+      "Military Hospital of Tunis",
+      "Institut Salah-Azaïz",
+      "Institut National de Neurologie Mongi-Ben Hamida"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Docic",
+      "Doctolys",
+      "Hôpital Sahloul",
+      "Hôpital Farhat Hached",
+      "Abderrahmane Mami Hospital",
+      "Hopital Universitaire Habib Bourguiba",
+      "Habib hospital Thameur",
+      "Hôpital Charles-Nicolle",
+      "Hopital Universitaire Hedi Chaker",
+      "Children's Hospital",
+      "Hôpital La Rabta",
+      "Hôpital Mongi Slim",
+      "Hôpital Razi de La Manouba",
+      "Hôpital Universitaire Fattouma-Bourguiba de Monastir",
+      "Military Hospital of Tunis",
+      "Institut Salah-Azaïz",
+      "Institut National de Neurologie Mongi-Ben Hamida"
+     ]
+    },
+    "ETABLISSEMENTS": {
+     "attendus": [],
+     "acceptables": [
+      "Faculty of Medicine of Sfax",
+      "Faculté de médecine de Tunis",
+      "Health International Private University"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Buzzbip"
+     ],
+     "acceptables": [
+      "Satoripop",
+      "Think-it",
+      "DeepAI",
+      "Focus Corporation"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Flat6Labs Tunisia"
+     ],
+     "acceptables": [
+      "Connect'Innov",
+      "Medin Fund Management Co",
+      "Tuninvest Gestion Financière"
+     ]
+    }
+   }
+  },
+  "tapis": {
+   "source": "projet fictif",
+   "nom": "Tapis du Kef",
+   "description": "Boutique en ligne d'une coopérative d'artisans du Kef, avec paiement en ligne.",
+   "besoins": [
+    [
+     "Choisir un tapis et l'ajouter au panier",
+     "must"
+    ],
+    [
+     "Le paiement en ligne est exclu : le client paie à la livraison",
+     "must"
+    ],
+    [
+     "Faire livrer la commande chez le client",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "Tunisia Market"
+     ],
+     "acceptables": [
+      "TUNISIE ENCHERE",
+      "Jumia"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [
+      "ShippingLog"
+     ],
+     "acceptables": [
+      "TOLLXPRESS",
+      "The Package Center"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Konnect",
+      "Flouci",
+      "khallasli",
+      "PayPal",
+      "Satoripop",
+      "EDATA Warehouse",
+      "Fouita"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "SODINO SICAR"
+     ],
+     "acceptables": [
+      "Impact Partner",
+      "Lab'ess",
+      "Tunisian center for social entrepreneurship",
+      "BH Equity",
+      "BIAT Capital Risque",
+      "UGFS North Africa"
+     ]
+    }
+   }
+  },
+  "bus": {
+   "source": "projet fictif",
+   "nom": "Next stop",
+   "description": "Passengers want to know when their bus will really arrive.",
+   "besoins": [
+    [
+     "Follow each bus live on a map of the city",
+     "must"
+    ],
+    [
+     "Estimate the arrival time from past trips",
+     "should"
+    ],
+    [
+     "There will be no payment, no advertising and no sign-up",
+     "must"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [
+      "BUS SOFTWARE"
+     ],
+     "acceptables": []
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "TMAPS"
+     ],
+     "acceptables": [
+      "InstaDeep",
+      "DeepAI",
+      "Think-it",
+      "Telnet",
+      "Sofia Technologies",
+      "Industry X.0",
+      "Expy.ai"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Tuninvest Gestion Financière",
+      "Flat6Labs Tunisia",
+      "Tech'Invest"
+     ]
+    }
+   }
+  },
+  "veille": {
+   "source": "projet fictif",
+   "nom": "Sentinelle PME",
+   "description": "Protéger les petites entreprises qui n'ont pas d'informaticien. L'hébergement des serveurs n'est pas compris dans le projet.",
+   "besoins": [
+    [
+     "Surveiller le réseau jour et nuit",
+     "must"
+    ],
+    [
+     "Être prévenu dès qu'une tentative de piratage est repérée",
+     "must"
+    ],
+    [
+     "Expliquer au dirigeant ce qu'il doit corriger",
+     "should"
+    ]
+   ],
+   "reponses": {
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "Advancia IT System",
+      "OFFENSYLAB",
+      "SECURAS",
+      "Pwn & Patch"
+     ]
+    },
+    "PARTENAIRE": {
+     "attendus": [],
+     "acceptables": [
+      "Advancia IT System",
+      "OFFENSYLAB",
+      "SECURAS",
+      "Pwn & Patch"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "Advancia IT System"
+     ],
+     "acceptables": [
+      "OFFENSYLAB",
+      "SECURAS",
+      "Pwn & Patch",
+      "Sotetel",
+      "Focus Corporation",
+      "3S"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [
+      "Medin Fund Management Co"
+     ],
+     "acceptables": [
+      "Flat6Labs Tunisia",
+      "Tech'Invest",
+      "Tuninvest Gestion Financière"
+     ]
+    }
+   }
+  },
+  "avis": {
+   "source": "projet fictif",
+   "nom": "Review digest",
+   "description": "Help an online shop understand what its customers write.",
+   "besoins": [
+    [
+     "Group thousands of customer reviews by topic and mood",
+     "must"
+    ],
+    [
+     "Answer frequent questions in Arabic and French without a human",
+     "must"
+    ],
+    [
+     "Voice calls are excluded from this version",
+     "could"
+    ]
+   ],
+   "reponses": {
+    "CLIENT": {
+     "attendus": [],
+     "acceptables": [
+      "Jumia",
+      "Tomobile Store",
+      "Tunisia Market",
+      "Chill&Lit",
+      "Arkan",
+      "X-Mall",
+      "TUNISIE ENCHERE",
+      "Menutium",
+      "Dabchy",
+      "EGAMarketplace"
+     ]
+    },
+    "CONCURRENT": {
+     "attendus": [],
+     "acceptables": [
+      "Satisfy Insight"
+     ]
+    },
+    "PRESTATAIRE": {
+     "attendus": [
+      "DeepAI"
+     ],
+     "acceptables": [
+      "Satoripop",
+      "Think-it",
+      "InstaDeep",
+      "OpenAI",
+      "Anthropic",
+      "SpaceXSI",
+      "Mistral AI",
+      "Buzzbip",
+      "Fouita",
+      "Revampr",
+      "Expy.ai"
+     ]
+    },
+    "INVESTISSEUR": {
+     "attendus": [],
+     "acceptables": [
+      "Flat6Labs Tunisia",
+      "Medin Fund Management Co",
+      "Tuninvest Gestion Financière"
+     ]
+    }
+   }
+  },
+  "innovante": {
+   "source": "projet fictif",
+   "nom": "Projet innovant",
+   "description": "Une application moderne et intuitive pour améliorer le quotidien des gens.",
+   "besoins": [
+    [
+     "Être simple à utiliser",
+     "must"
+    ],
+    [
+     "Avoir un beau design",
+     "should"
+    ]
+   ],
+   "reponses": {}
+  },
+  "big_thing": {
+   "source": "projet fictif",
+   "nom": "The next big thing",
+   "description": "A smart digital solution that helps everyone work better.",
+   "besoins": [
+    [
+     "It must be fast and reliable",
+     "must"
+    ],
+    [
+     "People should love it",
+     "should"
+    ]
+   ],
+   "reponses": {}
+  },
+  "jardin": {
+   "source": "projet fictif",
+   "nom": "Jardin partagé",
+   "description": "Planter des tomates et des herbes avec les voisins, sans application ni site web.",
+   "besoins": [
+    [
+     "Acheter des graines",
+     "must"
+    ],
+    [
+     "Payer les outils avec la caisse commune",
+     "should"
+    ]
+   ],
+   "reponses": {}
+  }
+ }
+}

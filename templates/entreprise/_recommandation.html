@@ -1,0 +1,21 @@
+{# Une organisation recommandée : l'essentiel sur une ligne, les preuves dépliables. Attend `x`, `relation` et `projet_courant`. #}
+<li class="reco-carte">
+    <span class="reco-tuile" aria-hidden="true">{{ x.entreprise.initiales }}</span>
+    <div class="reco-corps">
+        <h3><a href="{% url 'entreprise:entreprise_detail' x.entreprise.pk %}?projet={{ projet_courant.pk }}&amp;relation={{ relation.code }}">{{ x.entreprise.nom }}</a></h3>
+        <p>{% firstof x.entreprise.description|truncatechars:130 x.entreprise.secteur x.entreprise.get_type_organisation_display "Activité non renseignée" %}</p>
+        <p class="reco-faits">
+            {% if x.entreprise.lieu %}<span>{{ x.entreprise.lieu }}</span>{% endif %}
+            <span class="est-{{ x.identite.couleur }}">Identité {{ x.identite.libelle }}</span>
+            <span class="est-{{ x.informations.couleur }}">Informations {{ x.informations.libelle }}</span>
+        </p>
+    </div>
+    <div class="reco-cote">
+        <span class="reco-niveau est-{{ x.force }}"><i aria-hidden="true"></i>Correspondance {{ x.force }}</span>
+        <a class="btn btn-sm reco-ouvrir" href="{% url 'entreprise:entreprise_detail' x.entreprise.pk %}?projet={{ projet_courant.pk }}&amp;relation={{ relation.code }}">Voir la fiche<span class="sr-only"> de {{ x.entreprise.nom }}</span></a>
+    </div>
+    <details class="reco-pli">
+        <summary>Pourquoi cette recommandation ?</summary>
+        {% include "entreprise/_preuves.html" %}
+    </details>
+</li>

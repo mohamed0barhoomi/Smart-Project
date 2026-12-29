@@ -1,0 +1,30 @@
+{# Les trois étapes proposées par l'IA. Attend `etapes` et `projet_courant`. Les brouillons sont remplis par plan_action.js. #}
+<div class="plan-contenu">
+    <p class="plan-intro">Vos 3 prochaines étapes</p>
+    <ol class="plan-etapes">
+        {% for e in etapes %}
+        <li>
+            <span class="plan-numero" aria-hidden="true">{{ forloop.counter }}</span>
+            <p>{{ e.phrase }}</p>
+            {% if e.message %}
+            <button type="button" class="btn btn-sm reco-voir" data-message="{% url 'entreprise:brouillon_message' projet_courant.pk e.x.entreprise.pk %}" data-relation="{{ e.relation }}" aria-expanded="false" aria-controls="message-{{ forloop.counter }}">Préparer un message<span class="sr-only"> pour {{ e.x.entreprise.nom }}</span></button>
+            <div class="plan-message" id="message-{{ forloop.counter }}" hidden>
+                <label for="objet-{{ forloop.counter }}">Objet</label>
+                <input type="text" id="objet-{{ forloop.counter }}" class="input" autocomplete="off" data-objet>
+                <label for="texte-{{ forloop.counter }}">Message</label>
+                <textarea class="input" id="texte-{{ forloop.counter }}" data-texte></textarea>
+                <div class="plan-actions">
+                    <span class="muted small">Brouillon de l'IA, à relire. Rien n'est envoyé.</span>
+                    <button type="button" class="btn btn-ghost btn-sm" data-fermer>Fermer</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-regenerer>Régénérer</button>
+                    <button type="button" class="btn btn-primary btn-sm" data-copier>Copier</button>
+                </div>
+            </div>
+            {% else %}
+            <a class="btn btn-sm reco-voir" href="{% url 'entreprise:entreprise_detail' e.x.entreprise.pk %}?projet={{ projet_courant.pk }}&amp;relation={{ e.relation }}">Voir la fiche<span class="sr-only"> de {{ e.x.entreprise.nom }}</span></a>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ol>
+    <p class="muted small plan-pied">Suggestions de l'IA, à vérifier. Rien n'est envoyé aux organisations.</p>
+</div>

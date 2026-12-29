@@ -74,7 +74,7 @@
                 {% icone "building-2" %}<span class="nav-text">Entreprises</span>
             </a>
             {% else %}
-            <a href="{% url 'entreprise:entreprise_list' %}" class="nav-link{% if ns == 'entreprise' %} active{% endif %}" title="Recommandations" {% if ns == 'entreprise' %}aria-current="page"{% endif %}>
+            <a href="{% url 'entreprise:recommandations_projets' %}" class="nav-link{% if ns == 'entreprise' %} active{% endif %}" title="Recommandations" {% if ns == 'entreprise' %}aria-current="page"{% endif %}>
                 {% icone "building-2" %}<span class="nav-text">Recommandations</span>
             </a>
             {% endif %}

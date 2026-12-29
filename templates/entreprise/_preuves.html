@@ -1,0 +1,16 @@
+{# Les raisons d'une recommandation, avec ce que dit l'organisation, puis ce qui reste à vérifier. Attend `x`. #}
+<ul class="reco-raisons">
+    {% for m in x.motifs %}
+    <li>
+        <strong>{{ m.explication }}</strong> <span class="badge {% if m.preuve == 'DEDUITE' %}badge-warning{% elif m.preuve == 'VERIFIEE' %}badge-success{% else %}badge-muted{% endif %}">{{ m.niveau_preuve }}</span>
+        <p class="reco-citation">{{ m.organisation }}</p>
+    </li>
+    {% endfor %}
+</ul>
+{% if x.reserves or x.manques %}
+<h4 class="reco-verifier">À vérifier</h4>
+<ul class="reco-reserves">
+    {% for r in x.reserves %}<li>{{ r }}</li>{% endfor %}
+    {% if x.manques %}<li>Non couvert ou inconnu : {{ x.manques|join:", " }}</li>{% endif %}
+</ul>
+{% endif %}

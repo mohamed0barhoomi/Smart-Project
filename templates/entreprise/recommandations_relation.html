@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ relation.titre }} · {{ projet_courant.nom }}{% endblock %}
+{% block page_class %}module-reco{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{% static 'css/recommandations.css' %}?v=17">{% endblock %}
+
+{% block content %}
+<div class="ext">
+<header class="reco-hero reco-sombre">
+<a class="reco-retour" href="{% url 'entreprise:recommandations' projet_courant.pk %}">{% include "entreprise/_icone.html" with nom="retour" %}Retour aux catégories</a>
+<div class="reco-titre">
+    <span class="reco-pastille est-{{ relation.code }}">{% include "entreprise/_icone.html" with nom=relation.icone %}</span>
+    <div>
+        <h1>{{ relation.titre }}</h1>
+        <p class="muted">{{ relation.explication }}</p>
+        <p class="muted small">Projet : {{ projet_courant.nom }}</p>
+    </div>
+</div>
+</header>
+
+<form method="get" class="reco-filtres" role="search" aria-label="Filtrer les organisations" data-envoi-auto>
+    {% for f in filtre %}
+    <div class="reco-filtre{% if f.value %} est-actif{% endif %}">
+        <label for="{{ f.id_for_label }}" class="sr-only">{{ f.label }}</label>
+        {% if f.name == "pays" %}{% include "entreprise/_icone.html" with nom="pin" %}{% elif f.name == "force" %}{% include "entreprise/_icone.html" with nom="correspondance" %}{% else %}{% include "entreprise/_icone.html" with nom=f.name %}{% endif %}
+        {{ f }}
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary btn-sm">Appliquer</button>
+    {% if filtre.criteres %}<a href="{% url 'entreprise:recommandations_relation' projet_courant.pk relation.code %}" class="btn btn-ghost btn-sm">Réinitialiser</a>{% endif %}
+</form>
+
+<h2 class="reco-compte">{{ nombre }} résultat{{ nombre|pluralize }}{% if filtre.actif %} avec ces filtres{% endif %}</h2>
+{% if premieres %}
+<section class="panel"><ul class="reco-liste">{% for x in premieres %}{% include "entreprise/_recommandation.html" %}{% endfor %}</ul></section>
+{% else %}
+<p class="panel reco-vide">{% if filtre.actif %}Aucune correspondance forte ou moyenne avec ces filtres.{% else %}Aucune correspondance forte ou moyenne : nos données ne montrent pas de lien assez solide avec votre projet.{% endif %}</p>
+{% endif %}
+
+{% if suivantes %}
+<details class="reco-groupe">
+    <summary>{{ suivantes|length }} autre{{ suivantes|length|pluralize }} correspondance{{ suivantes|length|pluralize }}</summary>
+    <ul class="reco-liste">{% for x in suivantes %}{% include "entreprise/_recommandation.html" %}{% endfor %}</ul>
+</details>
+{% endif %}
+{% if faibles %}
+<details class="reco-groupe">
+    <summary>{{ faibles|length }} piste{{ faibles|length|pluralize }} faible{{ faibles|length|pluralize }}, à vérifier</summary>
+    <ul class="reco-liste">{% for x in faibles %}{% include "entreprise/_recommandation.html" %}{% endfor %}</ul>
+</details>
+{% endif %}
+{% if generalistes %}
+<details class="reco-groupe">
+    <summary>{{ generalistes|length }} structure{{ generalistes|length|pluralize }} qui aide{{ generalistes|length|pluralize:",nt" }} tout projet au démarrage</summary>
+    <p class="reco-vide">Sans lien particulier avec votre projet : {% for e in generalistes %}<a href="{% url 'entreprise:entreprise_detail' e.pk %}?projet={{ projet_courant.pk }}">{{ e.nom }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+</details>
+{% endif %}
+
+<p class="reco-note">{% include "entreprise/_icone.html" with nom="info" %}<span>{% if faibles %}Les pistes faibles sont repliées : cliquez pour les voir. {% endif %}Ces propositions viennent de règles et de données publiques, sans IA. Aucune organisation n'a confirmé son intérêt : vérifiez avant de la contacter.</span></p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/recommandations.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Recommandations{% endblock %}
+
+{% block page_class %}module-reco{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{% static 'css/recommandations.css' %}?v=17">{% endblock %}
+
+{% block content %}
+<div class="ext">
+<header class="reco-hero reco-sombre">
+<div class="page-head">
+    <div>
+        <span class="eyebrow">Recommandations</span>
+        <h1>Pour quel projet ?</h1>
+        <p class="muted">Les organisations proposées dépendent du contenu du projet, pas de votre profil.</p>
+    </div>
+    <div class="page-actions">
+        <a href="{% url 'entreprise:entreprise_list' %}" class="btn btn-secondary">{% include "components/_icon.html" with name="building" %}Annuaire des entreprises</a>
+    </div>
+</div>
+</header>
+<section class="panel">
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>Projet</th><th>Besoins</th><th>Modifié le</th><th class="col-actions">Actions</th></tr></thead>
+            <tbody>
+                {% for p in projets %}
+                <tr>
+                    <td><a href="{% url 'entreprise:recommandations' p.pk %}"><strong>{{ p.nom }}</strong></a>{% if p.description %}<div class="muted small">{{ p.description|truncatechars:110 }}</div>{% endif %}</td>
+                    <td>{{ p.nb_besoins }}</td>
+                    <td class="nowrap">{{ p.updated_at|date:"d/m/Y" }}</td>
+                    <td class="col-actions"><a href="{% url 'entreprise:recommandations' p.pk %}" class="btn btn-secondary btn-sm">Voir les organisations</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="empty-cell">
+                    <div class="empty-state">
+                        <div class="empty-icon">{% include "components/_icon.html" with name="layers" %}</div>
+                        <h3>Aucun projet</h3>
+                        <p>Créez un projet et décrivez-le : nous chercherons ensuite les organisations qui lui correspondent.</p>
+                        <a href="{% url 'projet_create' %}" class="btn btn-primary btn-sm">Créer un projet</a>
+                    </div>
+                </td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+</div>
+{% endblock %}
